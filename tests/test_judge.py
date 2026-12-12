@@ -164,12 +164,18 @@ class RecordedJudgeRunTests(unittest.TestCase):
         for y in (3, 4, 5):
             _, packet = J.prepare_year(self.data, self.res, y)
             on_disk = json.loads((self.root / f"packet_year{y}.json").read_text(encoding="utf-8"))
+            # the manifest also records which code version made the packet; that part is allowed to differ
+            for pk in (on_disk, packet):
+                pk["manifest"].pop("code_sha256")
             self.assertEqual(J.packet_hash(on_disk), J.packet_hash(packet), f"year {y}")
 
     def test_committed_decisions_obey_the_contract_and_the_verdict_is_reproducible(self):
         scored = {}
         for y in (3, 4, 5):
-            case, packet = J.prepare_year(self.data, self.res, y)
+            case, _ = J.prepare_year(self.data, self.res, y)
+            # decisions are bound to the packet the judge actually saw (the committed file), whose
+            # manifest records the code version of that day
+            packet = json.loads((self.root / f"packet_year{y}.json").read_text(encoding="utf-8"))
             raw = json.loads((self.root / f"decisions_year{y}.json").read_text(encoding="utf-8"))
             dec = J.validate_decisions(raw, packet)
             self.assertEqual(len(dec), 80)

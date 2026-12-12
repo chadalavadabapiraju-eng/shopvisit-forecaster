@@ -37,13 +37,15 @@ def year_start(year_index: int) -> pd.Timestamp:
     return pd.Timestamp(year=FIRST_YEAR + year_index - 1, month=1, day=1)
 
 
-def build_five_year_data(seed: int = SEED, n_engines: int = N_ENGINES) -> dict[str, pd.DataFrame]:
+def build_five_year_data(seed: int = SEED, n_engines: int = N_ENGINES, years: int = N_YEARS) -> dict[str, pd.DataFrame]:
     """Simulate the fleet month by month and return the three sheets as DataFrames.
 
     Engines: esn, aircraft, customer, cycles_per_month, stress_pre, prev_visit_date,
              cslsv_at_start.
     EngineYears: esn, year, avg_stress, cycles_flown.
     Visits: esn, visit_date, year, interval_cycles, avg_stress, workscope, actual_cost_usd_m.
+    ``years`` extends the simulation (used only for development sets that need long follow-up;
+    the frozen workbook uses the default 5, and extra years change draws for later engines).
     A visit's interval_cycles / avg_stress describe the on-wing interval that ENDED there,
     including any part of it that began before Year 1.
     """
@@ -63,7 +65,7 @@ def build_five_year_data(seed: int = SEED, n_engines: int = N_ENGINES) -> dict[s
         engines.append({"esn": esn, "aircraft": f"VT-F{i // 2:02d}", "customer": CUSTOMERS[(i // 2) % 3],
                         "cycles_per_month": round(cpm, 1), "stress_pre": round(s_pre, 3),
                         "prev_visit_date": prev, "cslsv_at_start": int(cyc)})
-        for y in range(1, N_YEARS + 1):
+        for y in range(1, years + 1):
             s_y = float(np.clip(s_pre * np.exp(rng.normal(0, 0.08)), 0.6, 1.7))
             flown = 0.0
             for m in range(12):

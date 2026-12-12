@@ -51,7 +51,7 @@ def track_record(res: dict[str, pd.DataFrame], year_index: int) -> list[dict]:
     on purpose: it looks at removals after that year and would leak the future.
     """
     s = res["summary"]
-    s = s[s["year"] < year_index][["year", "version", "removals_in_year", "mae_days", "median_abs_days",
+    s = s[(s["year"] < year_index) & s["version"].isin(CANDIDATES)][["year", "version", "removals_in_year", "mae_days", "median_abs_days",
                                    "bias_days", "window_hit_rate"]]
     return json.loads(s.to_json(orient="records"))
 

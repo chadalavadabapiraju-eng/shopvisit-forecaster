@@ -15,6 +15,10 @@ Three versions are produced at every checkpoint:
 * ``layer2``        learned every year: the same model refitted on all data recorded so far,
                     i.e. the correction carried into the next year, with prediction windows
                     widened to the error spread observed in earlier years.
+* ``survival``      Weibull survival model (``svf/survival.py``) that also uses engines still
+                    flying (right-censored); the date is its median remaining life and the
+                    window its own 10-90% range; it also gives P(removal within 12 months).
+* ``survival_cal``  the same dates with the window rescaled by cross-fitted calibration.
 * ``layer2_cohort`` layer2 plus a nested categorical cohort adjustment (``svf/cohort.py``),
                     used only when a pre-declared cohort definition beats the base model
                     out-of-time on the last recorded year; otherwise identical to ``layer2``.
@@ -37,12 +41,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import cohort
+from . import cohort, survival
 from .fiveyear import N_YEARS, FIRST_YEAR, asof_view, year_start
 from .predlog import PredictionLog
 
 Z80 = 1.2816
-VERSIONS = ("layer1", "layer2_static", "layer2", "layer2_cohort")
+VERSIONS = ("layer1", "layer2_static", "layer2", "layer2_cohort", "survival", "survival_cal")
 FIRST_CHECKPOINT = 3  # predict from Year 3, using Years 1-2
 OVERDUE_DAYS = 30     # an engine already past its expected life is predicted this soon
 
@@ -132,6 +136,16 @@ def predict_checkpoint(data: dict[str, pd.DataFrame], year_index: int, emp_sd_da
         for ver, (d, lo, hi, over) in out.items():
             rows.append({**row, "version": ver, "predicted": d.normalize(), "window_early": max(lo, t).normalize(),
                          "window_late": hi.normalize(), "overdue": bool(over)})
+    try:
+        sv, _, _ = survival.predict(view, year_index)
+    except ValueError:  # too few finished intervals to fit: no survival rows
+        sv = pd.DataFrame()
+    base = {r["esn"]: {k: r[k] for k in ("esn", "plan_date", "last_visit", "cslsv", "stress_now")}
+            for r in rows if r["version"] == "layer2"}
+    for r in sv.itertuples():
+        for ver, lo, hi in (("survival", r.window_early, r.window_late), ("survival_cal", r.cal_early, r.cal_late)):
+            rows.append({**base[r.esn], "version": ver, "predicted": r.predicted, "window_early": max(lo, t),
+                         "window_late": max(hi, r.predicted), "overdue": False, "p_remove_12m": r.p_remove_12m})
     return pd.DataFrame(rows), fit
 
 
@@ -166,6 +180,10 @@ def summarise(scored: pd.DataFrame, year_index: int) -> pd.DataFrame:
             "window_hit_rate": round(float(happened["hit_window"].mean()), 3) if len(happened) else np.nan,
             "recall": round(float((happened["predicted"] < t_end).mean()), 3) if len(happened) else np.nan,
             "false_alarms": false_alarms,
+            "brier_12m": round(float(((g["p_remove_12m"].fillna((g["predicted"] < t_end).astype(float))
+                                       - (g["actual"].notna() & (g["actual"] < t_end)).astype(float)) ** 2).mean()), 4)
+            if "p_remove_12m" in g else
+            round(float((((g["predicted"] < t_end).astype(float)) - (g["actual"].notna() & (g["actual"] < t_end)).astype(float)).pow(2).mean()), 4),
         })
     return pd.DataFrame(rows)
 

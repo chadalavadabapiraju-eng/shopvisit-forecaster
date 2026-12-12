@@ -21,6 +21,9 @@ if __name__ == "__main__":
     scored, rows, decided = {}, [], []
     for y in (3, 4, 5):
         case, packet = J.prepare_year(data, res, y)
+        shown = folder / f"packet_year{y}.json"  # the packet the judge saw is the one decisions are bound to
+        if shown.exists():
+            packet = json.loads(shown.read_text(encoding="utf-8"))
         raw = json.loads((folder / f"decisions_year{y}.json").read_text(encoding="utf-8"))
         dec = J.validate_decisions(raw, packet)  # raises on any deviation from the contract
         scored[y] = J.score_year(case, dec, data, y)

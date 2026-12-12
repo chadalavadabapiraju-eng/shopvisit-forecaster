@@ -24,7 +24,7 @@ from . import fiveyear, walkforward
 from .fiveyear import asof_view, year_start
 
 GRAIN = {"engine_date": ["esn", "checkpoint"], "structure_risk": ["esn", "position_id", "checkpoint"]}
-CODE_FILES = ("casefile.py", "cohort.py", "fiveyear.py", "walkforward.py")
+CODE_FILES = ("casefile.py", "cohort.py", "fiveyear.py", "survival.py", "walkforward.py")
 _SHORT = {"layer1": "layer1", "layer2_static": "static", "layer2": "layer2", "layer2_cohort": "cohort"}
 
 
@@ -71,6 +71,7 @@ def build_case_files(view: dict[str, pd.DataFrame], year_index: int, emp_sd_days
     check_grain(long, ["esn", "version"], "predictions")
     t = year_start(year_index)
     feats = long[long["version"] == "layer2"].drop(columns=["version", "predicted", "window_early", "window_late"])
+    feats = feats.drop(columns=[c for c in ("p_remove_12m",) if c in feats.columns])  # survival-only column
     wide = feats.copy()
     for ver, short in _SHORT.items():
         g = long[long["version"] == ver].set_index("esn")

@@ -1,0 +1,13 @@
+                             mae  mae_sd    bias  coverage  brier
+checkpoint version                                               
+3          layer1        249.171  22.330  60.711     0.787  0.213
+           layer2        171.553  20.773  36.051     0.727  0.127
+           survival      170.156  23.230 -22.001     0.739  0.092
+           survival_cal  170.156  23.230 -22.001     0.766  0.092
+4          layer1        246.497  23.424  63.624     0.783  0.183
+           layer2        170.474  16.753  40.149     0.753  0.124
+           survival      167.551  18.286  -1.226     0.758  0.081
+           survival_cal  167.551  18.286  -1.226     0.776  0.081
+survival minus layer2: mean MAE diff -2.2 days, better in 24 of 40 seed-checkpoints
+survival minus layer1: mean MAE diff -79.0 days, better in 40 of 40 seed-checkpoints
+layer2 minus layer1: mean MAE diff -76.8 days, better in 40 of 40 seed-checkpoints
