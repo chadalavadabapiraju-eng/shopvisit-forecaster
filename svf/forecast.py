@@ -161,7 +161,7 @@ def forecast_engine(e: Engine, pred_rul_sim: float, today: date, p: Params) -> d
         "min_llp_part": llp["min_llp_part"], "min_llp_remaining": llp["min_llp_remaining"],
         "cycles_to_llp": llp["cycles_to_llp"],
         "health_rul_sim": hl["health_rul_sim"], "cycles_to_health": hl["cycles_to_health"],
-        "driver": driver, "cycles_to_sv": round(cyc),
+        "driver": driver, "cycles_to_sv": round(cyc), "cycles_to_sv_exact": float(cyc),
         "sv_date": _to_date(today, cyc, cpm),
         "sv_date_early": early, "sv_date_late": late,
         "window_basis": "Scenario range: driver uncertainty and +/-10% utilisation; not a confidence interval",

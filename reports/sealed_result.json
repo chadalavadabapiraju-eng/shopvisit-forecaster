@@ -1,0 +1,203 @@
+{
+ "rules": {
+  "brier_survival_below_layer2": true,
+  "coverage_between": [
+   0.65,
+   0.95
+  ],
+  "mae_ratio_max": 1.1
+ },
+ "pooled": {
+  "layer1": {
+   "removals": 73.0,
+   "mae": 160.925,
+   "coverage": 0.781,
+   "brier_12m": 0.2
+  },
+  "layer2": {
+   "removals": 73.0,
+   "mae": 122.329,
+   "coverage": 0.808,
+   "brier_12m": 0.104
+  },
+  "layer2_cohort": {
+   "removals": 73.0,
+   "mae": 121.441,
+   "coverage": 0.822,
+   "brier_12m": 0.096
+  },
+  "layer2_static": {
+   "removals": 73.0,
+   "mae": 116.136,
+   "coverage": 0.712,
+   "brier_12m": 0.112
+  },
+  "survival": {
+   "removals": 73.0,
+   "mae": 132.748,
+   "coverage": 0.699,
+   "brier_12m": 0.084
+  },
+  "survival_cal": {
+   "removals": 73.0,
+   "mae": 132.748,
+   "coverage": 0.712,
+   "brier_12m": 0.084
+  }
+ },
+ "checks": {
+  "brier_survival_below_layer2": true,
+  "coverage_survival_cal_in_range": true,
+  "mae_within_ratio": true
+ },
+ "all_passed": true,
+ "data_sha256": "886e6a918ca3b05b7a08435d1d0849caf78abf048485a3fda0ffe9aae6fadaca",
+ "code_sha256": "33c021948ec1102d4d02c5c88996036fe621311a4b6d17042945814979fa1b1c",
+ "per_year": [
+  {
+   "year": 3,
+   "version": "layer1",
+   "removals_in_year": 28,
+   "mae_days": 170.2,
+   "window_hit_rate": 0.679,
+   "brier_12m": 0.225
+  },
+  {
+   "year": 3,
+   "version": "layer2_static",
+   "removals_in_year": 28,
+   "mae_days": 110.9,
+   "window_hit_rate": 0.714,
+   "brier_12m": 0.0625
+  },
+  {
+   "year": 3,
+   "version": "layer2",
+   "removals_in_year": 28,
+   "mae_days": 110.9,
+   "window_hit_rate": 0.714,
+   "brier_12m": 0.0625
+  },
+  {
+   "year": 3,
+   "version": "layer2_cohort",
+   "removals_in_year": 28,
+   "mae_days": 110.9,
+   "window_hit_rate": 0.714,
+   "brier_12m": 0.0625
+  },
+  {
+   "year": 3,
+   "version": "survival",
+   "removals_in_year": 28,
+   "mae_days": 118.8,
+   "window_hit_rate": 0.714,
+   "brier_12m": 0.0487
+  },
+  {
+   "year": 3,
+   "version": "survival_cal",
+   "removals_in_year": 28,
+   "mae_days": 118.8,
+   "window_hit_rate": 0.714,
+   "brier_12m": 0.0487
+  },
+  {
+   "year": 4,
+   "version": "layer1",
+   "removals_in_year": 21,
+   "mae_days": 175.9,
+   "window_hit_rate": 0.762,
+   "brier_12m": 0.2125
+  },
+  {
+   "year": 4,
+   "version": "layer2_static",
+   "removals_in_year": 21,
+   "mae_days": 131.5,
+   "window_hit_rate": 0.667,
+   "brier_12m": 0.1625
+  },
+  {
+   "year": 4,
+   "version": "layer2",
+   "removals_in_year": 21,
+   "mae_days": 152.0,
+   "window_hit_rate": 0.857,
+   "brier_12m": 0.1125
+  },
+  {
+   "year": 4,
+   "version": "layer2_cohort",
+   "removals_in_year": 21,
+   "mae_days": 152.0,
+   "window_hit_rate": 0.857,
+   "brier_12m": 0.1125
+  },
+  {
+   "year": 4,
+   "version": "survival",
+   "removals_in_year": 21,
+   "mae_days": 174.6,
+   "window_hit_rate": 0.619,
+   "brier_12m": 0.113
+  },
+  {
+   "year": 4,
+   "version": "survival_cal",
+   "removals_in_year": 21,
+   "mae_days": 174.6,
+   "window_hit_rate": 0.619,
+   "brier_12m": 0.113
+  },
+  {
+   "year": 5,
+   "version": "layer1",
+   "removals_in_year": 24,
+   "mae_days": 137.0,
+   "window_hit_rate": 0.917,
+   "brier_12m": 0.1625
+  },
+  {
+   "year": 5,
+   "version": "layer2_static",
+   "removals_in_year": 24,
+   "mae_days": 108.8,
+   "window_hit_rate": 0.75,
+   "brier_12m": 0.1125
+  },
+  {
+   "year": 5,
+   "version": "layer2",
+   "removals_in_year": 24,
+   "mae_days": 109.7,
+   "window_hit_rate": 0.875,
+   "brier_12m": 0.1375
+  },
+  {
+   "year": 5,
+   "version": "layer2_cohort",
+   "removals_in_year": 24,
+   "mae_days": 107.0,
+   "window_hit_rate": 0.917,
+   "brier_12m": 0.1125
+  },
+  {
+   "year": 5,
+   "version": "survival",
+   "removals_in_year": 24,
+   "mae_days": 112.4,
+   "window_hit_rate": 0.75,
+   "brier_12m": 0.0896
+  },
+  {
+   "year": 5,
+   "version": "survival_cal",
+   "removals_in_year": 24,
+   "mae_days": 112.4,
+   "window_hit_rate": 0.792,
+   "brier_12m": 0.0896
+  }
+ ],
+ "results_sha256": "05561316a18632d6b8cd7e0ddb24d246dfd44550f9aa50036542f909b0da63df"
+}

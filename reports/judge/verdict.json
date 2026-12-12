@@ -1,0 +1,52 @@
+{
+ "adopt": false,
+ "vs": {
+  "rule_layer2": {
+   "years_won": 1,
+   "mean_abs_diff_days": -2.4,
+   "ci90": [
+    -11.2,
+    6.0
+   ],
+   "per_year": {
+    "3": {
+     "judge_mae": 139.4,
+     "rule_layer2_mae": 147.7
+    },
+    "4": {
+     "judge_mae": 101.7,
+     "rule_layer2_mae": 99.5
+    },
+    "5": {
+     "judge_mae": 124.5,
+     "rule_layer2_mae": 124.3
+    }
+   },
+   "passes": false
+  },
+  "rule_median": {
+   "years_won": 2,
+   "mean_abs_diff_days": -3.1,
+   "ci90": [
+    -11.8,
+    5.1
+   ],
+   "per_year": {
+    "3": {
+     "judge_mae": 139.4,
+     "rule_median_mae": 147.7
+    },
+    "4": {
+     "judge_mae": 101.7,
+     "rule_median_mae": 100.7
+    },
+    "5": {
+     "judge_mae": 124.5,
+     "rule_median_mae": 125.3
+    }
+   },
+   "passes": false
+  }
+ },
+ "n_removals": 72
+}

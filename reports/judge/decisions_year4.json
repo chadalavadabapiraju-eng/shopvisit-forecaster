@@ -1,0 +1,565 @@
+{
+ "packet_sha256": "490973d6af64cc5d509b57811340082b96fff570a19c1340f9228b492e889b15",
+ "decisions": [
+  {
+   "esn": "FY-700000",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.48 high; L1 is 357d later than L2 (2026 vs 2025-05). Refit L2 and static agree within 3 days, so trust stress model over plain average."
+  },
+  {
+   "esn": "FY-700013",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "thin_history",
+   "reason": "No visit recorded, 6847 cycles; L2 family 72d from L1. Static is latest (07-16), offsets the year-3 early bias (-74d)."
+  },
+  {
+   "esn": "FY-700026",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.23; L1 173d later than L2. Static and refit L2 within 9 days; refit uses newest data."
+  },
+  {
+   "esn": "FY-700039",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.18 on 3615 cycles; L1 216d later. L2 and static within 14d, take refit L2."
+  },
+  {
+   "esn": "FY-700052",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.91; L1 171d earlier than L2 family. Low stress, year-3 bias early, so take later static (2027-10)."
+  },
+  {
+   "esn": "FY-700065",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.975, candidates 76d apart; static latest, counters year-3 early bias."
+  },
+  {
+   "esn": "FY-700078",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.81; L1 378d earlier than L2, static 76d later than refit. Refit L2 is middle ground between L1 and static."
+  },
+  {
+   "esn": "FY-700091",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "6359 cycles since visit, stress 1.09; all within 67d of each other. Static later (03-22), mild correction for early bias."
+  },
+  {
+   "esn": "FY-700104",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.26; L1 273d later than L2 (2027-04 vs 2026-07). High stress favors stress model; L2 and static within 9d."
+  },
+  {
+   "esn": "FY-700117",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.91 low; L1 175d earlier than L2. Static latest (2028-01), fits early-bias track record."
+  },
+  {
+   "esn": "FY-700130",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.81; L1 260d earlier than L2, static a further 57d later. Refit L2 as middle choice."
+  },
+  {
+   "esn": "FY-700143",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 and L2 within 24d, near-consensus around Dec 2025; static 12-25 is latest, small early-bias correction."
+  },
+  {
+   "esn": "FY-700156",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.87; L1 184d earlier than L2 family. Refit L2 balances against static being 45d later."
+  },
+  {
+   "esn": "FY-700169",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.26, 4650 cycles; L1 166d later. L2 and static within 11d; refit preferred."
+  },
+  {
+   "esn": "FY-700182",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.87; L1 230d earlier than L2. Refit L2 (2026-11) between L1 and static (2027-01)."
+  },
+  {
+   "esn": "FY-700195",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.0, candidates 33d apart; static latest (07-15), year-3 early bias."
+  },
+  {
+   "esn": "FY-700208",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "overdue",
+   "reason": "Overdue flag, 7583 cycles since visit; all candidates 2024-01-31 so removal timing near-term but uncertain. Refit L2 has tightest late bound."
+  },
+  {
+   "esn": "FY-700221",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.13; L1 102d later than L2. L2 and static within 16d; refit used."
+  },
+  {
+   "esn": "FY-700234",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.93; L1 112d earlier than L2. Static latest (2026-09), correct early bias."
+  },
+  {
+   "esn": "FY-700247",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.35 high; L1 286d later (2026-12 vs 2026-03). L2 and static within 3d."
+  },
+  {
+   "esn": "FY-700260",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "overdue",
+   "reason": "Overdue, no visit, 11790 cycles; all candidates 2024-01-31. L1 window collapses at 01-31; refit L2 keeps wider late bound."
+  },
+  {
+   "esn": "FY-700273",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.92; L1 145d earlier than L2. Static latest (2025-07-17), offsets early bias."
+  },
+  {
+   "esn": "FY-700286",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.84; L1 214d earlier than L2. Refit L2 as middle ground to static 48d later."
+  },
+  {
+   "esn": "FY-700299",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.93; L1 160d earlier than L2. Refit L2 chosen; static 55d later is plausible alternative."
+  },
+  {
+   "esn": "FY-700312",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "thin_history",
+   "reason": "No visit recorded, 10671 cycles, stress 0.705 low. L1 and refit pinned at 01-31; static 05-13 allows for longer life of low-stress engine."
+  },
+  {
+   "esn": "FY-700325",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.17; L1 179d later (2024-12). L2 and static 12d apart; refit used."
+  },
+  {
+   "esn": "FY-700338",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.715; L1 524d earlier than L2. Stress model fits track record better (MAE 148 vs 206); static 93d later."
+  },
+  {
+   "esn": "FY-700351",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 and L2 within 5d near 2024-11-26; static 12-24 slightly later, mild early-bias offset."
+  },
+  {
+   "esn": "FY-700364",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Candidates within 7d-30d (late Oct to Nov 2024); static latest 11-22, offsets early bias."
+  },
+  {
+   "esn": "FY-700377",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 equals L2 (06-01), consensus; static 30d later, picked for year-3 bias of -74d."
+  },
+  {
+   "esn": "FY-700390",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.11; L1 85d later. L2 and static within 18d; refit L2."
+  },
+  {
+   "esn": "FY-700403",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 and static agree (Jan 2025); refit L2 a month earlier. Static picked given early-bias record."
+  },
+  {
+   "esn": "FY-700416",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.81; L1 413d earlier than L2, static 82d later. Refit L2 as middle estimate."
+  },
+  {
+   "esn": "FY-700429",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.82; L1 399d earlier. Refit L2 (2026-03-30) between L1 and static (2026-06-16)."
+  },
+  {
+   "esn": "FY-700442",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.29; L1 268d later. L2 and static within 7d."
+  },
+  {
+   "esn": "FY-700455",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 and L2 within 15d; static 2026-01-07 latest, early-bias offset."
+  },
+  {
+   "esn": "FY-700468",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.88; L1 233d earlier than L2; static 62d later. Refit L2 chosen as compromise."
+  },
+  {
+   "esn": "FY-700481",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "stress_out_of_range",
+   "reason": "Stress 0.70 at edge; L2 family pushes to 2029-2031, 709d from L1. Extrapolation risky, so use L1 despite its early bias."
+  },
+  {
+   "esn": "FY-700494",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "overdue",
+   "reason": "Overdue, no visit, 1.23 stress; L2 pinned 01-31 while L1 05-27 is later and track record shows early bias."
+  },
+  {
+   "esn": "FY-700507",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 and static within 7d (Jan 2027); refit 12-21 earlier. Static preferred."
+  },
+  {
+   "esn": "FY-700520",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.77; L1 470d earlier than L2. Refit L2 preferred to static 84d later."
+  },
+  {
+   "esn": "FY-700533",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.35 high; L1 267d later (2025-03). L2 and static within 8d."
+  },
+  {
+   "esn": "FY-700546",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "thin_history",
+   "reason": "No visit recorded, 8435 cycles; L1 01-31, refit 04-06, static 05-26. Static latest, early bias."
+  },
+  {
+   "esn": "FY-700559",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.08; L2 and static within 21d; L1 95d later. Refit L2 chosen."
+  },
+  {
+   "esn": "FY-700572",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 and L2 within 3d (early March 2026); static 04-09 later, early-bias offset."
+  },
+  {
+   "esn": "FY-700585",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "overdue",
+   "reason": "Overdue, no visit, 7244 cycles; all candidates 2024-01-31. Refit L2 chosen, near-term removal likely but timing uncertain."
+  },
+  {
+   "esn": "FY-700598",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "stress_out_of_range",
+   "reason": "Stress 0.607 flagged out of range; L2 family 2029-2031 vs L1 2026-05 (1082d apart). Model extrapolation untrustworthy, so fall back to L1."
+  },
+  {
+   "esn": "FY-700611",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.14; L1 110d later. L2 and static within 15d."
+  },
+  {
+   "esn": "FY-700624",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "thin_history",
+   "reason": "No visit recorded, stress 0.90; L1 244d earlier than L2. Refit L2 middle of range."
+  },
+  {
+   "esn": "FY-700637",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.80; L1 402d earlier than L2; static 66d later. Refit L2 chosen."
+  },
+  {
+   "esn": "FY-700650",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 and L2 within 3d (March 2026); static 04-12 a month later, early-bias offset."
+  },
+  {
+   "esn": "FY-700663",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 and L2 within 2d (July 2026); static 08-13 later, early-bias offset."
+  },
+  {
+   "esn": "FY-700676",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.09, 62d spread; static 06-06 between refit 05-14 and L1 07-15."
+  },
+  {
+   "esn": "FY-700689",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.12; L1 112d later. L2 and static within 19d."
+  },
+  {
+   "esn": "FY-700702",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.27; L1 325d later (2026-05). L2 and static within 7d."
+  },
+  {
+   "esn": "FY-700715",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "overdue",
+   "reason": "Overdue, no visit, 8376 cycles; all candidates 2024-01-31. Refit L2 chosen."
+  },
+  {
+   "esn": "FY-700728",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.24; L1 279d later. L2 and static within 5d."
+  },
+  {
+   "esn": "FY-700741",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.90; L1 167d earlier than L2. Refit L2 as compromise with static 46d later."
+  },
+  {
+   "esn": "FY-700754",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "none",
+   "reason": "Stress 0.96; L1 99d earlier than L2, static 44d later than refit. Static picked for early-bias correction."
+  },
+  {
+   "esn": "FY-700767",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.08; static within 18d of L2; L1 85d later. Refit L2."
+  },
+  {
+   "esn": "FY-700780",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.40 high; L1 349d later. L2 and static within 1d."
+  },
+  {
+   "esn": "FY-700793",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.97; 33d L1-L2 gap, static 09-23 latest; early-bias offset."
+  },
+  {
+   "esn": "FY-700806",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.97, 70d spread; static 06-24 latest, early bias."
+  },
+  {
+   "esn": "FY-700819",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.20; L1 228d later. L2 and static within 11d."
+  },
+  {
+   "esn": "FY-700832",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.96, 78d spread; static 2027-04-08 latest, early-bias offset."
+  },
+  {
+   "esn": "FY-700845",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.99, candidates 44d apart; static 02-27 latest."
+  },
+  {
+   "esn": "FY-700858",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.98, 68d spread; static 07-27 latest, early-bias offset."
+  },
+  {
+   "esn": "FY-700871",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.45 high; L1 321d later. L2 and static within 1d."
+  },
+  {
+   "esn": "FY-700884",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.15; L1 174d later. L2 and static within 15d."
+  },
+  {
+   "esn": "FY-700897",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "thin_history",
+   "reason": "No visit recorded, 8005 cycles; L1 01-31, refit 02-19, static 04-04. Static latest, early bias."
+  },
+  {
+   "esn": "FY-700910",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "stress_out_of_range",
+   "reason": "Stress 0.68 out of range, no visit, 9570 cycles. L1 01-31 vs refit 03-11 only 40d apart; refit takes a modest later step."
+  },
+  {
+   "esn": "FY-700923",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "overdue",
+   "reason": "Overdue, no visit, 7627 cycles; all candidates 2024-01-30. Refit L2 chosen."
+  },
+  {
+   "esn": "FY-700936",
+   "choice": "layer2_static",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.92; L1 154d earlier than L2. Static latest (2027-08-31), early bias."
+  },
+  {
+   "esn": "FY-700949",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "overdue",
+   "reason": "Overdue flag, stress 1.29; L2 family pinned at 01-31 while L1 is 07-08. Early-bias track record favors the later date."
+  },
+  {
+   "esn": "FY-700962",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "L1 and L2 within 14d (March 2026); static 04-12 later, early-bias offset."
+  },
+  {
+   "esn": "FY-700975",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "overdue",
+   "reason": "Overdue, no visit, 8377 cycles; all candidates 2024-01-31. Refit L2 chosen."
+  },
+  {
+   "esn": "FY-700988",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "thin_history",
+   "reason": "No visit recorded; L1 109d earlier than L2. Refit L2 middle of spread, static 48d later."
+  },
+  {
+   "esn": "FY-701001",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.06; 51d spread; static 07-24 between L1 and refit extremes of spread."
+  },
+  {
+   "esn": "FY-701014",
+   "choice": "layer2_static",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.08; 59d spread; static 07-02 between refit and L1."
+  },
+  {
+   "esn": "FY-701027",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.85; L1 270d earlier than L2; static 62d later. Refit L2 compromise."
+  }
+ ]
+}

@@ -58,3 +58,17 @@ the three named FD001 files after all checksums pass. Training creates a local m
 manifest. To include optional model tests, set `SVF_TEST_CMAPSS=1` before running tests.
 All reported NASA-mode errors use a RUL target capped at 125 simulated cycles, not flight cycles.
 Synthetic mode is restored by setting `SVF_HEALTH_SOURCE=synthetic` or clearing the variable.
+
+## Synthetic history and prediction research
+
+The docs-and-predictions additions include a frozen synthetic history workbook, a
+separately generated synthetic holdout workbook, and experiment reports. These were
+created by this project's own simulator (svf/fiveyear.py and the associated scripts),
+not supplied by an airline or extracted from NASA measurements. Sidecar hashes identify
+the frozen inputs. These original synthetic fixtures/reports fall within the project's
+original-material license; third-party packages keep their own licenses.
+
+The 20-engine interactive planning fixture and the 80-engine research history are
+separate demonstrations. Multiple seeds and the holdout still use the same simulator;
+reported results are not evidence of accuracy on real operators or independent data.
+The NASA exclusions and separate research setup above remain unchanged.

@@ -7,7 +7,7 @@ Python calculates the plan. An optional Claude copilot explains it. Six read-onl
 tools let an agent query the same scenario. The default app uses a fictional fleet and
 **authored synthetic health fixtures**, and runs without an API key or external dataset.
 
-[Watch the narrated demo](docs/demo.mp4) · [Quick workflow](docs/QUICKSTART.md) · [Handover](docs/HANDOVER.md) · [Architecture](docs/04-architecture.md)
+[Watch the narrated demo](docs/demo.mp4) · [Quick workflow](docs/QUICKSTART.md) · [Handover](docs/HANDOVER.md) · [Spend, structure risk & prediction log](docs/06-insights.md) · [Architecture](docs/04-architecture.md)
 
 ![App overview](docs/screenshot.png)
 

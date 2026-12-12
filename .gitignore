@@ -18,3 +18,4 @@ scripts/deliver.py
 changed-files.json
 delivery-receipt.json
 artifacts/
+var/

@@ -1,6 +1,6 @@
-# Portfolio handover
+# Handover
 
-## What you have
+## What is in this repository
 
 A local Streamlit planning app, six read-only MCP tools, regression tests, a mock/live
 copilot evaluation harness, pinned dependencies, GitHub Actions, an English demo video,
@@ -9,7 +9,8 @@ No NASA data, NASA-trained model or API key is included in the public repository
 
 ## Run
 
-Use Windows x64 and Python 3.14.5. From the repository folder:
+Use Windows x64 and Python 3.14.5 (the tested runtime; install it first). From the repository
+folder (`requirements.txt` installs the exact pins in `requirements.lock.txt`):
 
 ```powershell
 python -m venv .venv
@@ -29,7 +30,8 @@ Set assumptions -> Fleet plan -> Calendar/spare gaps -> Engine detail -> What-if
 
 At the video's fixed date and default assumptions, the synthetic plan has two visits in
 12 months and sixteen in 36 months. The rounded 36-month illustrative budget is USD
-149–181 million. Increasing spares from two to four reduces the first shortage's maximum
+149â€“181 million, computed from synthetic fleet data and placeholder cost assumptions, not
+real quotes. Increasing spares from two to four reduces the first shortage's maximum
 from three engines to one. It does not remove every shortage or move engine removal dates.
 The recording's real exported CSV was checked for all twenty engine rows.
 
@@ -73,3 +75,19 @@ This portfolio demonstrates planning logic, interface design, agent tools and ev
 It is not validated for operational maintenance decisions. It forecasts each engine's
 next visit only; confidence calibration, recurring visits, slot optimization, real quotes,
 authentication and production monitoring are future work.
+
+## Subsequent review
+
+See [RELEASE_REVIEW.md](RELEASE_REVIEW.md) before the next release. The original video
+records the initial public version; the workflow still applies, but fractional assumptions
+now use number inputs and external scenario changes reset the controls automatically.
+
+## Combined branch handover
+
+The integration with docs-and-predictions retains the spend, structure-risk, stress,
+walk-forward and prediction-log tabs, the frozen case files/cohorts, the recorded
+prediction-judge experiment, and the censoring-aware survival model. See
+[INTEGRATION_REVIEW.md](INTEGRATION_REVIEW.md) for the combined results and exact branch IDs.
+The original five-tab video predates these features; refresh it for the combined UI.
+Operational calibration and external validation remain future work even though the
+synthetic survival experiments implement cross-fitted interval calibration.

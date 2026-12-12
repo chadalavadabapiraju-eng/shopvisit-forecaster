@@ -126,10 +126,11 @@ def get_engine_forecast(esn: str) -> dict:
     cycles until each driver forces removal, workscope, LLPs to replace and the cost band."""
     r = snap().row(_check_esn(esn))
     keys = ["esn", "aircraft", "position", "cycles_per_month", "csn", "cslsv", "last_sv", "sv_date", "sv_date_early",
-            "sv_date_late", "window_basis", "driver", "cycles_to_sv", "egt_margin_now", "egt_rate_per_1000", "cycles_to_egt",
+            "sv_date_late", "window_basis", "driver", "cycles_to_sv", "cycles_to_sv_exact", "egt_margin_now", "egt_rate_per_1000", "cycles_to_egt",
             "min_llp_part", "min_llp_remaining", "cycles_to_llp", "health_rul_sim", "cycles_to_health", "workscope",
             "llps_to_replace", "cost_low_usd_m", "cost_high_usd_m"]
     out = {k: _clean(r[k]) for k in keys}
+    out["cycles_to_sv_exact"] = float(r.cycles_to_sv_exact)
     out["note"] = "cycles_to_* = null means that driver gives no removal signal. Costs are illustrative USD millions."
     return out
 
@@ -144,7 +145,7 @@ def get_llp_status(esn: str) -> dict:
     llps = e.llps.sort_values("remaining")
     parts = [{"part": p.part, "life_limit": int(p.life_limit), "cycles_used": int(p.part_csn),
               "cycles_remaining": int(p.remaining),
-              "replace_at_next_sv": bool(p.remaining - r.cycles_to_sv < s.params.build_goal_cycles)}
+              "replace_at_next_sv": bool(p.remaining - r.cycles_to_sv_exact < s.params.build_goal_cycles)}
              for p in llps.itertuples()]
     return {"esn": esn, "next_shop_visit": _clean(r.sv_date), "build_goal_cycles": s.params.build_goal_cycles,
             "parts": parts, "note": "Life limits are illustrative, not from any engine manual."}

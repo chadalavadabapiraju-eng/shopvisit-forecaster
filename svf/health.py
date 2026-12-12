@@ -35,6 +35,8 @@ def health_predictions(source):
 
 @lru_cache(maxsize=2)
 def health_features(source):
+    if source not in ("synthetic", "cmapss"):
+        raise ValueError("Unknown health source")
     from .rul_model import SENSOR_LABELS
     if source == "cmapss":
         from .rul_model import load, add_features
