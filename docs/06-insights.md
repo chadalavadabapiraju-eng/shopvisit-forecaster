@@ -193,3 +193,37 @@ and `layer1` 17 times.
 union of three candidate windows and is much wider. Blindness was instructed and tied to the packet
 hash but cannot be enforced by code; each session reported reading only its folder, which cannot be
 verified. With 22-27 removals a year only a large improvement could have passed this test.
+
+## 9. Survival model and the sealed holdout
+
+`svf/survival.py` adds a censoring-aware model (log-normal accelerated failure time; a Weibull
+version is also implemented). Unlike the stress model, it uses engines still flying: their
+current interval is a censored observation. It gives a median remaining life with no arbitrary
+overdue floor, a probability of removal within 12 months, and windows rescaled by cross-fitting.
+
+**Development evidence** (20 simulated fleets, seeds 111-130, 9 years of follow-up so nearly
+every outcome is known; `reports/multiseed_dev_summary.txt`): date error is about the same as
+the stress model (survival minus layer 2: -2.2 days, better in 24 of 40 cases, so no real
+difference), bias is near zero where layer 2 runs 36-40 days late, and the 12-month Brier score
+is lower (0.081-0.092 vs 0.124-0.127). The family (log-normal over Weibull) was chosen on seeds
+101-110 before these runs.
+
+**Sealed holdout** (`data/sealed_holdout.xlsx`, seed 777, generated after the code was committed
+and scored once; rules were written before the file existed; `reports/sealed_result.json`):
+
+| Version | MAE days | Window coverage | Brier (12 months) |
+|---|---|---|---|
+| layer1 | 160.9 | 0.78 | 0.200 |
+| layer2_static | 116.1 | 0.71 | 0.112 |
+| layer2 | 122.3 | 0.81 | 0.104 |
+| layer2_cohort | 121.4 | 0.82 | 0.096 |
+| survival | 132.7 | 0.70 | 0.084 |
+| survival_cal | 132.7 | 0.71 | 0.084 |
+
+All three pre-declared checks passed (Brier below layer 2; calibrated coverage in 65-95%; date
+error within 1.10 x layer 2). Read this narrowly: the survival model is better at *probability*
+of removal within a year, and its dates are slightly worse than layer 2's (about 8% higher MAE),
+not better. Calibrated windows moved coverage only from 0.70 to 0.71, well short of the nominal
+80%. The sealed set is one fleet of 80 engines from the same simulator, so it checks for
+overfitting to the development seeds but not for a different real-world process. The sealed
+file is spent: a second scoring needs `--burn` and is logged.
