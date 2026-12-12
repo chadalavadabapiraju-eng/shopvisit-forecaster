@@ -1,0 +1,2 @@
+# Reproducible runtime; tested on Windows x64 / Python 3.14.5.
+-r requirements.lock.txt

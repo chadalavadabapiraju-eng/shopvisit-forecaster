@@ -1,0 +1,20 @@
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.venv/
+
+.venv*/
+evals/results/
+
+# Local credentials and unpublished research artifacts
+.env
+.env.*
+!.env.example
+data/cmapss/*.txt
+models/*.joblib
+models/*.json
+# Local delivery tooling and receipts
+scripts/deliver.py
+changed-files.json
+delivery-receipt.json
+artifacts/
