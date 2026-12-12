@@ -14,7 +14,7 @@ import streamlit as st
 from svf import copilot
 from svf.fleet import ENGINE_TYPE, OPERATOR
 from svf.forecast import Params, params_dict, spare_coverage
-from svf.service import build_snapshot, default_plan_date, default_params, sync_chat_scenario
+from svf.service import build_snapshot, default_plan_date, default_params, sync_chat_scenario, scenario_id
 from svf.rul_model import SENSOR_LABELS
 from svf.health import health_source, health_bundle, health_features
 from svf import damage, fiveyear, savings, stress, walkforward
@@ -41,25 +41,39 @@ def fmt_date(d) -> str:
 
 
 # ---------------- Sidebar: planning assumptions ----------------
-defaults = default_params()
+try:
+    defaults = default_params()
+    initial_date = default_plan_date()
+    widget_prefix = scenario_id(initial_date, defaults)
+except (ValueError, TypeError, OSError) as error:
+    st.error("The shared scenario configuration is invalid. Check SVF_PLAN_DATE and SVF_SCENARIO_FILE.")
+    st.stop()
 with st.sidebar:
     st.header("Planning assumptions")
-    today = st.date_input("Planning date", value=default_plan_date())
-    util = st.slider("Utilisation (% of current)", 70, 130, int(defaults.utilisation_factor * 100), 5,
+    today = st.date_input("Planning date", value=initial_date, key=widget_prefix + ":date")
+    util = st.number_input("Utilisation (% of current)", min_value=0.000001,
+                          value=float(defaults.utilisation_factor * 100), step=5.0, key=widget_prefix + ":util",
                      help="What-if: scale every engine's cycles per month.")
-    egt_floor = st.slider("EGT margin floor (°C)", 0.0, 15.0, float(defaults.egt_floor_c), 0.5,
+    egt_floor = st.number_input("EGT margin floor (°C)", min_value=0.0,
+                               value=float(defaults.egt_floor_c), step=0.5, key=widget_prefix + ":egt",
                           help="Plan removal before EGT margin drops below this.")
-    stub = st.slider("LLP stub buffer (cycles)", 0, 2000, defaults.llp_stub_buffer, 100,
+    stub = st.slider("LLP stub buffer (cycles)", 0, max(2000, defaults.llp_stub_buffer), defaults.llp_stub_buffer, 100,
+                     key=widget_prefix + ":stub",
                      help="Remove this many cycles before any LLP reaches its life limit.")
-    build_goal = st.slider("Build goal (cycles)", 5000, 15000, defaults.build_goal_cycles, 500,
+    build_goal = st.number_input("Build goal (cycles)", min_value=1, value=defaults.build_goal_cycles, step=500,
+                           key=widget_prefix + ":build",
                            help="At the shop visit, replace any LLP with less life than this.")
     with st.expander("Spares & shop"):
-        tat = st.slider("Shop turnaround (days)", 45, 120, defaults.shop_tat_days, 5)
-        spares = st.slider("Spare engines", 0, 4, defaults.spare_engines)
+        tat = st.slider("Shop turnaround (days)", 0, max(120, defaults.shop_tat_days), defaults.shop_tat_days, 5,
+                        key=widget_prefix + ":tat")
+        spares = st.slider("Spare engines", 0, max(4, defaults.spare_engines), defaults.spare_engines,
+                           key=widget_prefix + ":spares")
     with st.expander("Health model"):
-        scale = st.slider("Flight cycles per simulated cycle", 50, 150, int(defaults.health_scale), 10,
+        scale = st.number_input("Flight cycles per simulated cycle", min_value=0.000001,
+                                value=float(defaults.health_scale), step=10.0, key=widget_prefix + ":scale",
                           help="C-MAPSS cycles are simulated. This converts them to flight cycles (assumption).")
-        alert = st.slider("Health alert below RUL (sim cycles)", 40, 120, int(defaults.health_alert_rul), 5)
+        alert = st.number_input("Health alert below RUL (sim cycles)", min_value=0.0,
+                                value=float(defaults.health_alert_rul), step=5.0, key=widget_prefix + ":alert")
     st.divider()
     try:
         api_key = st.secrets["ANTHROPIC_API_KEY"]
@@ -71,8 +85,9 @@ with st.sidebar:
 
 source = health_source()
 bundle = get_bundle(source)
+factor = defaults.utilisation_factor if util == defaults.utilisation_factor * 100 else util / 100
 p = Params(egt_floor_c=egt_floor, llp_stub_buffer=stub, build_goal_cycles=build_goal, health_scale=scale,
-           health_alert_rul=alert, utilisation_factor=util / 100, shop_tat_days=tat, spare_engines=spares,
+           health_alert_rul=alert, utilisation_factor=factor, shop_tat_days=tat, spare_engines=spares,
            rul_rmse=bundle["rmse"])
 snapshot = build_snapshot(today, p)
 p = snapshot.params
@@ -85,7 +100,7 @@ sync_chat_scenario(st.session_state, snapshot.scenario_id)
 
 # ---------------- Header & KPIs ----------------
 st.title("✈️ Engine Shop Visit Forecaster")
-st.info("Portfolio demo: fictional fleet, illustrative costs, and " + ("authored synthetic health scenarios. No trained model is used." if source == "synthetic" else "local NASA research model. Not validated for operational use."))
+st.info("Portfolio demo: fictional fleet, illustrative costs, and " + ("authored synthetic health scenarios. Learned models in the analysis tabs use synthetic history." if source == "synthetic" else "local NASA research model. Not validated for operational use."))
 st.caption(f"Scenario {snapshot.scenario_id} · coverage {cov.date.min():%d %b %Y} to {cov.date.max():%d %b %Y}")
 st.sidebar.download_button("Export scenario assumptions", json.dumps(params_dict(p), indent=2), "scenario.json", "application/json")
 st.caption(f"{OPERATOR} · {len(engines)} × {ENGINE_TYPE} · forecast as of {today:%d %b %Y}")
@@ -192,8 +207,8 @@ with tab_eng:
 
     l = e.llps.sort_values("remaining")
     figl = go.Figure([go.Bar(y=l.part, x=l.remaining, orientation="h", marker_color=np.where(
-        l.remaining - r.cycles_to_sv < build_goal, "#C8423B", "#3B6FD4"), name="Cycles remaining")])
-    figl.add_vline(x=build_goal + r.cycles_to_sv, line_dash="dash", annotation_text="Replace if below", annotation_position="bottom right")
+        l.remaining - r.cycles_to_sv_exact < build_goal, "#C8423B", "#3B6FD4"), name="Cycles remaining")])
+    figl.add_vline(x=build_goal + r.cycles_to_sv_exact, line_dash="dash", annotation_text="Replace if below", annotation_position="bottom right")
     figl.update_layout(title="LLP life remaining (red = replace at this SV)", height=380, xaxis_title="Cycles")
     c2.plotly_chart(figl, width="stretch")
 
@@ -230,14 +245,14 @@ with tab_ai:
         else:
             st.session_state.chat.append({"role": "user", "content": prompt})
             st.chat_message("user").markdown(prompt)
-            ctx = copilot.build_context(fc, {e.esn: e.llps for e in engines}, params_dict(p), gaps, today)
+            ctx = copilot.build_context(fc, {e.esn: e.llps for e in engines}, params_dict(p), gaps, today, snapshot.source)
             with st.chat_message("assistant"):
                 try:
                     answer = st.write_stream(copilot.stream_answer(st.session_state.chat, ctx, api_key))
                     st.session_state.chat.append({"role": "assistant", "content": answer})
                 except Exception as ex:  # surface API errors without crashing the app
                     st.session_state.chat.pop()
-                    st.error(f"Copilot error: {ex}")
+                    st.error(copilot.public_error_message(ex))
     if st.session_state.chat and st.button("Clear chat"):
         st.session_state.chat = []
         st.rerun()
@@ -455,11 +470,11 @@ with tab_model:
         else:
             st.subheader("Health model (RUL)")
             st.markdown(f"""
-    Gradient-boosted regressor trained on **NASA C-MAPSS FD001** (100 run-to-failure turbofans,
-    14 informative sensors, 10-cycle rolling mean and std features, RUL capped at 125).
-    
-    On the 100 held-out test engines: **RMSE {bundle['rmse']:.1f} cycles · MAE {bundle['mae']:.1f} cycles**.
-    """)
+Gradient-boosted regressor trained on **NASA C-MAPSS FD001** (100 run-to-failure turbofans,
+14 informative sensors, 10-cycle rolling mean and std features, RUL capped at 125).
+
+On the 100 held-out test engines: **RMSE {bundle['rmse']:.1f} cycles · MAE {bundle['mae']:.1f} cycles**.
+""")
             ev = bundle["eval"]
             figm = px.scatter(ev, x="true_rul", y="pred_rul", labels={"true_rul": "True RUL", "pred_rul": "Predicted RUL"},
                               title="Predicted vs true RUL (test set)")

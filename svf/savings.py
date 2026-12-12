@@ -33,7 +33,10 @@ def _apply(base: Params, change: dict) -> Params:
     kw = {}
     for k, v in change.items():
         cur = getattr(base, k)
-        kw[k] = int(cur // 2) if v == "half" else type(cur)(max(0, cur + v))
+        # Imported build goals may be below the UI's former 5,000-cycle floor.
+        # Preserve Params' positive-life constraint when applying the saving lever.
+        floor = 1 if k == "build_goal_cycles" else 0
+        kw[k] = int(cur // 2) if v == "half" else type(cur)(max(floor, cur + v))
     return replace(base, **kw)
 
 
