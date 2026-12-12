@@ -114,18 +114,25 @@ class PredictionLog:
                         (pid, date.today().isoformat(), source, observed, odate, flag, correct, err, brier))
         self.db.commit()
 
-    def simulate_outcomes(self, seed: int = 0, date_sd_days: float = 45.0, early_bias_days: float = -15.0) -> int:
+    def simulate_outcomes(self, seed: int = 0, date_sd_days: float = 45.0, early_bias_days: float = -15.0,
+                          truth_dates: dict | None = None) -> int:
         """FABRICATE outcomes for unresolved predictions (demo only; source='simulated').
 
-        Dates: predicted + Normal(early_bias, sd). Findings: Bernoulli at the predicted
-        probability perturbed by +/-0.1. Returns the number of outcomes written.
+        Dates: ``truth_dates[subject]`` when given (so several model versions are scored
+        against the same "reality"), else predicted + Normal(early_bias, sd). Findings:
+        Bernoulli at the predicted probability perturbed by +/-0.1. Returns outcomes written.
         """
         rng = np.random.default_rng(seed)
         rows = self.db.execute("SELECT id, kind, predicted_date, probability FROM predictions "
                                "WHERE id NOT IN (SELECT prediction_id FROM outcomes) ORDER BY id").fetchall()
         for pid, kind, pdate, prob in rows:
             if kind == "shop_visit_date":
-                d = date.fromisoformat(pdate) + pd.Timedelta(days=int(round(rng.normal(early_bias_days, date_sd_days))))
+                subject = self.db.execute("SELECT subject FROM predictions WHERE id=?", (pid,)).fetchone()[0]
+                if truth_dates and subject in truth_dates:
+                    d = truth_dates[subject]
+                else:
+                    d = (pd.Timestamp(date.fromisoformat(pdate)) +
+                         pd.Timedelta(days=int(round(rng.normal(early_bias_days, date_sd_days))))).date()
                 self.record_visit_outcome(pid, d, "simulated")
             else:
                 q = float(np.clip(prob + rng.uniform(-0.1, 0.1), 0, 1))
@@ -140,16 +147,16 @@ class PredictionLog:
             " FROM predictions p LEFT JOIN outcomes o ON o.prediction_id = p.id ORDER BY p.id", self.db)
 
     def summary(self) -> pd.DataFrame:
-        """Per kind and outcome source: predictions, resolved, hit rate, MAE days, mean Brier."""
+        """Per kind, model version and outcome source: predictions, resolved, hit rate, MAE days, mean Brier."""
         t = self.table()
         if t.empty:
-            return pd.DataFrame(columns=["kind", "source", "predictions", "resolved", "hit_rate", "mae_days", "mean_brier"])
+            return pd.DataFrame(columns=["kind", "model_version", "source", "predictions", "resolved", "hit_rate", "mae_days", "mean_brier"])
         rows = []
-        for kind, g in t.groupby("kind"):
-            rows.append({"kind": kind, "source": "pending", "predictions": int(g["source"].isna().sum()),
+        for (kind, ver), g in t.groupby(["kind", "model_version"]):
+            rows.append({"kind": kind, "model_version": ver, "source": "pending", "predictions": int(g["source"].isna().sum()),
                          "resolved": 0, "hit_rate": None, "mae_days": None, "mean_brier": None})
             for src, s in g.dropna(subset=["source"]).groupby("source"):
-                rows.append({"kind": kind, "source": src, "predictions": len(s), "resolved": len(s),
+                rows.append({"kind": kind, "model_version": ver, "source": src, "predictions": len(s), "resolved": len(s),
                              "hit_rate": round(float(s["correct"].mean()), 3),
                              "mae_days": None if s["error_days"].isna().all() else round(float(s["error_days"].abs().mean()), 1),
                              "mean_brier": None if s["brier"].isna().all() else round(float(s["brier"].mean()), 3)})

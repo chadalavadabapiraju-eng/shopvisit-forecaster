@@ -45,6 +45,11 @@ _TRUTH = {
 # Given a finding: probability of each disposition, and mean labour hours.
 _DISPOSITION = {"Blend": (0.55, 6.0), "Repair": (0.30, 28.0), "Replace": (0.15, 60.0)}
 _CSN_REF = 30000.0
+# Authored ground truth for the stress layer (hidden from the models that learn it):
+# on-wing interval scales as stress ** -BETA_TRUE; finding odds scale as stress ** FINDING_EXP_TRUE.
+# "Stress rating" 1.0 = fleet-typical conditions (hot/dusty ops, high derate, short sectors > 1.0).
+BETA_TRUE = 1.2
+FINDING_EXP_TRUE = 0.8
 
 
 def customer_of(aircraft: str) -> str:
@@ -56,12 +61,21 @@ def _rng(seed: int, key: str) -> np.random.Generator:
     return np.random.default_rng([seed, zlib.crc32(key.encode())])
 
 
+def engine_stress_truth(esn: str, seed: int = 7) -> float:
+    """Authored long-run stress rating of an engine (fictional; 1.0 = fleet-typical)."""
+    return float(np.clip(np.exp(_rng(seed, "stress" + esn).normal(0, 0.18)), 0.7, 1.5))
+
+
 def build_visit_history(engines: list[Engine], today: date, years: int = 15, seed: int = 7) -> pd.DataFrame:
     """Past shop visits. Columns: esn, aircraft, customer, visit_date, csn_at_visit,
-    workscope, actual_cost_usd_m.
+    workscope, actual_cost_usd_m, stress, interval_cycles, interval_complete.
 
+    ``stress`` is the recorded stress rating over the on-wing interval that ENDED at this
+    visit and ``interval_cycles`` its length; ``interval_complete`` is False when that
+    interval started before the engine's first recorded visit (so it is cut short).
     The most recent visit of each engine is its fleet ``last_sv``; earlier visits are
-    generated backwards at fictional 5,000-9,000 cycle intervals.
+    generated backwards. Intervals are fictional: about 6,000-9,500 cycles at stress 1.0,
+    shorter at higher stress.
     """
     rows = []
     start = pd.Timestamp(today) - pd.DateOffset(years=years)
@@ -69,7 +83,10 @@ def build_visit_history(engines: list[Engine], today: date, years: int = 15, see
     for e in engines:
         rng = _rng(seed, e.esn)
         d, csn = pd.Timestamp(e.last_sv), e.csn - e.cslsv
+        base_stress = engine_stress_truth(e.esn, seed)
         while d >= start and csn > 0:
+            stress = float(np.clip(base_stress * np.exp(rng.normal(0, 0.08)), 0.6, 1.7))
+            interval = rng.uniform(6000, 9500) / stress ** BETA_TRUE * float(np.exp(rng.normal(0, 0.08)))
             scope = rng.choice(names, p=[0.45, 0.40, 0.15])
             lo, hi = WORKSCOPE_COST[scope]
             cost = float(rng.uniform(lo, hi))
@@ -77,8 +94,8 @@ def build_visit_history(engines: list[Engine], today: date, years: int = 15, see
                 cost += float(rng.uniform(1.0, 5.0))  # LLP parts at that visit
             rows.append({"esn": e.esn, "aircraft": e.aircraft, "customer": customer_of(e.aircraft),
                          "visit_date": d.date(), "csn_at_visit": int(csn), "workscope": scope,
-                         "actual_cost_usd_m": round(cost, 2)})
-            interval = rng.uniform(5000, 9000)
+                         "actual_cost_usd_m": round(cost, 2), "stress": round(stress, 3),
+                         "interval_cycles": int(interval), "interval_complete": bool(csn - interval > 0)})
             d -= pd.Timedelta(days=interval / e.cycles_per_month * 30.4)
             csn -= int(interval)
     return pd.DataFrame(rows).sort_values(["esn", "visit_date"]).reset_index(drop=True)
@@ -87,14 +104,14 @@ def build_visit_history(engines: list[Engine], today: date, years: int = 15, see
 def build_log_cards(visits: pd.DataFrame, seed: int = 11) -> pd.DataFrame:
     """Induction log cards, one row per (induction, structural position).
 
-    Columns: esn, visit_date, csn_at_visit, position_id, finding (0/1),
+    Columns: esn, visit_date, csn_at_visit, stress, position_id, finding (0/1),
     disposition ('None'/'Blend'/'Repair'/'Replace'), labour_hours.
     """
     rows = []
     rng = np.random.default_rng(seed)
     for v in visits.itertuples(index=False):
         for pos, (base, slope) in _TRUTH.items():
-            p = min(0.95, base * (1 + slope * v.csn_at_visit / _CSN_REF))
+            p = min(0.95, base * (1 + slope * v.csn_at_visit / _CSN_REF) * v.stress ** FINDING_EXP_TRUE)
             hit = rng.random() < p
             disp, hours = "None", 0.5
             if hit:
@@ -102,7 +119,7 @@ def build_log_cards(visits: pd.DataFrame, seed: int = 11) -> pd.DataFrame:
                 disp = str(rng.choice(names, p=[_DISPOSITION[n][0] for n in names]))
                 hours = float(rng.gamma(4.0, _DISPOSITION[disp][1] / 4.0))
             rows.append({"esn": v.esn, "visit_date": v.visit_date, "csn_at_visit": v.csn_at_visit,
-                         "position_id": pos, "finding": int(hit), "disposition": disp,
+                         "stress": v.stress, "position_id": pos, "finding": int(hit), "disposition": disp,
                          "labour_hours": round(hours, 1)})
     return pd.DataFrame(rows)
 
@@ -113,3 +130,8 @@ def spend_by_customer(visits: pd.DataFrame, start: date, end: date) -> pd.Series
     m = (d >= pd.Timestamp(start)) & (d < pd.Timestamp(end))
     s = visits[m].groupby("customer")["actual_cost_usd_m"].sum()
     return s.reindex(CUSTOMERS, fill_value=0.0).round(2)
+
+
+def baseline_stress(visits: pd.DataFrame) -> dict[str, float]:
+    """Each engine's recorded average stress rating (what its history implicitly assumed)."""
+    return visits.groupby("esn")["stress"].mean().round(3).to_dict()

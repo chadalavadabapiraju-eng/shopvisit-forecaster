@@ -16,8 +16,8 @@ from svf.forecast import Params, params_dict, spare_coverage
 from svf.service import build_snapshot, default_plan_date, default_params, sync_chat_scenario
 from svf.rul_model import SENSOR_LABELS
 from svf.health import health_source, health_bundle, health_features
-from svf import damage, savings
-from svf.history import build_log_cards, build_visit_history
+from svf import damage, savings, stress
+from svf.history import baseline_stress, build_log_cards, build_visit_history
 from svf.predlog import PredictionLog
 
 st.set_page_config(page_title="Engine Shop Visit Forecaster", page_icon="✈️", layout="wide")
@@ -106,9 +106,9 @@ if gaps:
     st.warning(f"**Spare engine shortfall:** {len(gaps)} window(s). First: {g['start']:%d %b %Y} – {g['end']:%d %b %Y}, "
                f"up to {g['max_aog_risk_engines']} engine(s) short. Consider leasing a spare or moving a shop slot.")
 
-tab_plan, tab_cal, tab_eng, tab_spend, tab_risk, tab_log, tab_ai, tab_model = st.tabs(
-    ["Fleet plan", "Calendar", "Engine detail", "Spend vs last year", "Structure risk", "Prediction log",
-     "Copilot", "Model & method"])
+tab_plan, tab_cal, tab_eng, tab_spend, tab_risk, tab_stress, tab_log, tab_ai, tab_model = st.tabs(
+    ["Fleet plan", "Calendar", "Engine detail", "Spend vs last year", "Structure risk", "Stress scenarios",
+     "Prediction log", "Copilot", "Model & method"])
 
 # ---------------- Fleet plan ----------------
 with tab_plan:
@@ -304,6 +304,73 @@ with tab_risk:
     except ValueError as exc:
         st.caption(f"Backtest unavailable: {exc}")
 
+# ---------------- Stress scenarios (layer 2) ----------------
+@st.cache_resource(show_spinner="Fitting stress models...")
+def get_stress_models(today_, n_engines):
+    return stress.fit_interval_model(visits), stress.fit_structure_model(cards)
+
+
+imodel, smodel = get_stress_models(today, len(engines))
+base_stress = baseline_stress(visits)
+
+with tab_stress:
+    st.caption("Layer 1 = the deterministic computation (EGT, LLP, health) already shown in Fleet plan. "
+               "Layer 2 = a model learned from history that moves wear-driven dates when the stress rating changes. "
+               "LLP life is a cycle count and never moves. Synthetic data: the stress effect was authored, so this shows "
+               "the mechanism, not real engine behaviour.")
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Learned stress sensitivity", f"{imodel.beta:.2f}", help="Change in log interval per change in log stress rating")
+    m2.metric("Fit (R²)", f"{imodel.r2:.2f}")
+    m3.metric("Evidence", imodel.evidence(), help=f"{imodel.n} complete intervals; rating range seen "
+              f"{imodel.stress_min:.2f}-{imodel.stress_max:.2f}")
+    fleet_mult = st.slider("Fleet-wide stress change (x each engine's own baseline)", 0.7, 1.5, 1.0, 0.05,
+                           help="1.0 = no change. 1.2 = every engine runs 20% harder than its history.")
+    aircraft = sorted({e.aircraft for e in engines})
+    picked = st.multiselect("Apply an extra multiplier to these aircraft", aircraft)
+    ac_mult = st.slider("Extra multiplier for selected aircraft", 0.7, 1.5, 1.0, 0.05) if picked else 1.0
+    mod_mult = {}
+    with st.expander("Component stress by module (structure risk only)"):
+        cols = st.columns(len(stress.MODULES))
+        for col, mod in zip(cols, stress.MODULES):
+            mod_mult[mod] = col.number_input(mod, 0.5, 2.0, 1.0, 0.1)
+    ratings = {e.esn: base_stress[e.esn] * fleet_mult * (ac_mult if e.aircraft in picked else 1.0) for e in engines}
+    scen = stress.stress_scenario(fc, ratings, base_stress, imodel, p)
+    moved = scen[scen.shift_days != 0]
+    st.subheader("Out-of-service dates: layer 1 vs layer 2")
+    if moved.empty:
+        st.info("No change from the deterministic dates at these ratings. LLP-driven removals never move.")
+    view2 = scen.assign(
+        layer1=scen.layer1_date.map(fmt_date), layer2=scen.layer2_date.map(fmt_date),
+        window=scen.layer2_early.map(fmt_date) + " – " + scen.layer2_late.map(fmt_date),
+        back=scen.back_in_service.map(fmt_date),
+    )[["esn", "aircraft", "baseline_stress", "rating", "layer1", "layer1_driver", "layer2", "window",
+       "layer2_driver", "shift_days", "back", "outside_training_range"]]
+    view2.columns = ["ESN", "Aircraft", "Baseline stress", "Rating", "Layer 1 out", "L1 driver", "Layer 2 out",
+                     "L2 window (80%)", "L2 driver", "Shift (days)", "Back in service", "Outside training range"]
+    st.dataframe(view2, hide_index=True, width="stretch")
+    if scen.outside_training_range.any():
+        st.warning("Some ratings are outside the range seen in history. The model is extrapolating; treat those dates with caution.")
+    st.subheader("Structure positions to prioritise before the planned induction")
+    prio = stress.prioritise_positions(cards, smodel, engines, scen, today, mod_mult)
+    early = prio[prio.inspect_early]
+    st.caption(f"{len(early)} position(s) across {early.esn.nunique()} engine(s) flagged for early inspection "
+               "(scenario probability >= 35% or a rise of >= 10 points). 'Inspect by' is a lead time before the "
+               "layer-2 induction date; the probability range is an 80% bootstrap interval.")
+    pick2 = st.selectbox("Engine", ["Only flagged"] + list(fc.esn), key="stress_engine")
+    shown2 = early if pick2 == "Only flagged" else prio[prio.esn == pick2]
+    st.dataframe(shown2[["esn", "induction_date", "priority_rank", "position_id", "module", "p_base", "p_scenario",
+                         "p_lo80", "p_hi80", "uplift", "expected_extra_hours", "inspect_early", "inspect_by",
+                         "confidence"]], hide_index=True, width="stretch")
+    st.download_button("Download stress scenario (CSV)", scen.to_csv(index=False), "stress_scenario.csv", "text/csv")
+    if st.button("Log layer 1 and layer 2 predictions"):
+        a = PredictionLog()
+        n1 = a.log_plan(fc, today, "layer1-computation-v1", snapshot.scenario_id)
+        n2 = a.log_plan(stress.as_forecast(scen), today, "layer2-stress-v1", snapshot.scenario_id)
+        st.session_state["stress_truth"] = stress.simulate_true_dates(fc, ratings)
+        a.close()
+        st.success(f"Logged {n1} layer-1 and {n2} layer-2 prediction(s) (repeats are ignored). "
+                   "Open the Prediction log tab to score them.")
+
 # ---------------- Prediction log ----------------
 with tab_log:
     st.caption("Append-only log: every prediction is stored once; outcomes are added later. Stored in "
@@ -314,7 +381,7 @@ with tab_log:
                               pred_ops)
         st.success(f"{added} new prediction(s) logged (repeats are ignored).")
     if st.button("Simulate outcomes (demo only)"):
-        n_sim = plog.simulate_outcomes()
+        n_sim = plog.simulate_outcomes(truth_dates=st.session_state.get("stress_truth"))
         st.warning(f"{n_sim} FABRICATED outcome(s) written, tagged 'simulated'. They show the mechanism, "
                    "not real accuracy.")
     st.subheader("Accuracy summary")

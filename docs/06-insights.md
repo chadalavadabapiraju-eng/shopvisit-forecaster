@@ -53,3 +53,39 @@ SQLite file `var/prediction_log.sqlite` (not committed). `predictions` is append
 - Reports: hit rate, mean date error, calibration table, largest deviations.
 - **Simulate outcomes** fabricates results for the demo and tags them `simulated`. They
   show how the log works, not how accurate the model is.
+
+## 5. Two layers: computation first, learned stress layer on top (`svf/stress.py`)
+
+**Layer 1: deterministic.** The EGT / LLP / health arithmetic in `svf/forecast.py`, plus a
+plain historical-average benchmark (`historical_average_table`): remove when cycles since
+the last visit reach the fleet's mean past interval. Same inputs, same dates, no learning.
+
+**Layer 2: learned.** Each aircraft has a **stress rating** (1.0 = fleet-typical; hotter or
+dustier operation, higher derate and shorter sectors push it up). The recorded history gives:
+
+- **Interval model:** `log(interval) = a + b * log(stress)`, fitted by least squares on
+  complete past intervals. Wear-driven cycles (EGT margin, health) are multiplied by
+  `(new rating / engine baseline) ** b`. **LLP life is a cycle count and never moves**, so
+  stress can bring a wear-driven removal ahead of an LLP one but cannot delay an LLP one.
+  The window uses the model's residual spread (80%), and the induction date plus the shop
+  turnaround gives the **out-of-service and back-in-service** dates.
+- **Structure model:** a logistic regression on position, log stress and cycles since new,
+  with bootstrap 80% ranges. Per engine it ranks positions by expected extra hours and flags
+  those to inspect **before** the planned induction (probability >= 35% or a rise of
+  >= 10 points over baseline), with an "inspect by" date (90 days before induction when
+  p >= 0.5, otherwise 45, never earlier than the planning date). Component stress can be
+  set per module (for example HPT 1.2) to test hotter sections.
+
+**Confidence and limits.**
+- The evidence label (High/Medium/Low) comes from sample size and fit; ratings outside the
+  range seen in history are flagged because the model is extrapolating.
+- The synthetic history was generated with an authored stress effect, so recovering it shows
+  the code works, not that real engines behave this way. With real data, check the fitted
+  sensitivity and its fit before trusting any date.
+- Stress is an input you supply or record. The model does not derive it from flight data.
+
+**Scoring the layers.** In the Prediction log tab, log layer 1 and layer 2 for the same
+scenario, then "Simulate outcomes". Both layers are scored against the same fabricated
+"reality" (authored truth plus noise), so the layer-2 advantage under high stress is built
+in. With real outcomes, record them with `record_visit_outcome` and compare hit rate and
+mean date error per model version in the summary.
