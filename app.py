@@ -16,7 +16,7 @@ from svf.forecast import Params, params_dict, spare_coverage
 from svf.service import build_snapshot, default_plan_date, default_params, sync_chat_scenario
 from svf.rul_model import SENSOR_LABELS
 from svf.health import health_source, health_bundle, health_features
-from svf import damage, savings, stress
+from svf import damage, fiveyear, savings, stress, walkforward
 from svf.history import baseline_stress, build_log_cards, build_visit_history
 from svf.predlog import PredictionLog
 
@@ -106,9 +106,9 @@ if gaps:
     st.warning(f"**Spare engine shortfall:** {len(gaps)} window(s). First: {g['start']:%d %b %Y} – {g['end']:%d %b %Y}, "
                f"up to {g['max_aog_risk_engines']} engine(s) short. Consider leasing a spare or moving a shop slot.")
 
-tab_plan, tab_cal, tab_eng, tab_spend, tab_risk, tab_stress, tab_log, tab_ai, tab_model = st.tabs(
+tab_plan, tab_cal, tab_eng, tab_spend, tab_risk, tab_stress, tab_wf, tab_log, tab_ai, tab_model = st.tabs(
     ["Fleet plan", "Calendar", "Engine detail", "Spend vs last year", "Structure risk", "Stress scenarios",
-     "Prediction log", "Copilot", "Model & method"])
+     "Walk-forward test", "Prediction log", "Copilot", "Model & method"])
 
 # ---------------- Fleet plan ----------------
 with tab_plan:
@@ -370,6 +370,47 @@ with tab_stress:
         a.close()
         st.success(f"Logged {n1} layer-1 and {n2} layer-2 prediction(s) (repeats are ignored). "
                    "Open the Prediction log tab to score them.")
+
+# ---------------- Walk-forward test on the frozen five-year workbook ----------------
+@st.cache_data(show_spinner="Running walk-forward test...")
+def get_walkforward():
+    data = fiveyear.load_frozen()  # read-only; raises if the frozen file was altered
+    return fiveyear.data_hash(data), walkforward.run(data)
+
+
+with tab_wf:
+    try:
+        wf_hash, wf = get_walkforward()
+    except Exception as exc:
+        st.error(f"Frozen dataset unavailable: {exc}")
+    else:
+        st.caption("Frozen synthetic 5-year history (data/five_year_history.xlsx, read-only). Predictions start at the "
+                   "beginning of Year 3 using Years 1-2 only, then Year 4 using Years 1-3, then Year 5 using Years 1-4. "
+                   "Earlier predictions are never changed. Checksum " + wf_hash[:12] + "...")
+        summ = wf["summary"]
+        mae = summ.pivot(index="year", columns="version", values="mae_days")
+        st.subheader("Mean absolute error of removal date (days) by year")
+        st.line_chart(mae)
+        st.dataframe(summ.rename(columns={"removals_in_year": "Removals in year", "mae_days": "MAE (days)",
+                                          "median_abs_days": "Median abs (days)", "bias_days": "Bias (days)",
+                                          "window_hit_rate": "In window", "recall": "Recall",
+                                          "false_alarms": "False alarms"}), hide_index=True, width="stretch")
+        trend = mae["layer2"].diff().dropna()
+        st.info("layer1 = historical average; layer2_static = Year-3 model never updated; layer2 = refitted every year. "
+                + ("layer2 error fell every year. " if (trend < 0).all() else
+                   "layer2 error did NOT fall every year: with ~20-30 removals a year the figures are noisy. ")
+                + "Bias is not shifted from past deviations because it depends on how removals are selected. "
+                  "Data are synthetic with an authored stress effect: a learned model beating the average is expected here.")
+        with st.expander("Model fitted at each checkpoint"):
+            st.dataframe(wf["models"], hide_index=True, width="stretch")
+        sc = wf["scored"]
+        st.subheader("Predictions vs what happened")
+        yr = st.selectbox("Checkpoint year", [3, 4, 5], key="wf_year")
+        ver = st.selectbox("Version", list(walkforward.VERSIONS), index=2, key="wf_ver")
+        sel = sc[(sc.plan_date.dt.year == 2020 + yr) & (sc.version == ver) & sc.in_year]
+        st.dataframe(sel[["esn", "predicted", "window_early", "window_late", "actual", "deviation_days", "hit_window"]],
+                     hide_index=True, width="stretch")
+        st.download_button("Download all predictions and outcomes (CSV)", sc.to_csv(index=False), "walkforward_scored.csv", "text/csv")
 
 # ---------------- Prediction log ----------------
 with tab_log:

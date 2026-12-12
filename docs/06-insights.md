@@ -89,3 +89,38 @@ scenario, then "Simulate outcomes". Both layers are scored against the same fabr
 "reality" (authored truth plus noise), so the layer-2 advantage under high stress is built
 in. With real outcomes, record them with `record_visit_outcome` and compare hit rate and
 mean date error per model version in the summary.
+
+## 6. Walk-forward test on a frozen five-year history (`svf/fiveyear.py`, `svf/walkforward.py`)
+
+**Frozen data.** `data/five_year_history.xlsx` holds 80 fictional engines over five calendar
+years (2021-2025 = Year 1-5): Engines, EngineYears (stress rating and cycles per year) and
+Visits (about 23 removals a year, 118 in total). It was generated once from a fixed seed and
+is **read-only**: sheets are protected, its SHA-256 sits in `five_year_history.sha256` and in
+the README sheet, and `load_frozen` refuses a file whose content differs. `write_frozen`
+refuses to overwrite it. The hidden generator truth is not stored in the file.
+
+**The test.** At the start of Year 3 every engine gets a predicted next-removal date from
+Years 1-2 only; at the start of Year 4 from Years 1-3; at the start of Year 5 from Years 1-4.
+After each year the predictions are scored against the removals that really happened
+(deviation in days, hit rate on the predicted window, recall, false alarms) and the model is
+refitted with the new year for the next checkpoint. Predictions already made are never
+changed: a later checkpoint adds new rows, and `scripts/run_walkforward.py` stops if any
+stored prediction would differ from a recomputation.
+
+Three versions: `layer1` (historical average), `layer2_static` (the stress model fitted at
+Year 3 and never updated), `layer2` (refitted every year, windows widened to the observed
+error spread). Comparing the last two shows whether yearly correction helps.
+
+**What happened (this synthetic data).** The learned layer beat the historical average in
+every year (mean absolute error about 150, 100 and 125 days against 205, 145 and 190), but its
+error did **not** fall every year, and refitting did not clearly beat the static model on dates:
+with 22-27 removals a year the yearly figures are noisy. What the yearly correction did help
+is the prediction **window**: the share of removals landing in the window rose from 0.70 in
+Year 3 to 0.96 and 0.91 once windows used the observed spread.
+
+**Why there is no bias shift.** The mean deviation of removals that happened in a year
+changes sign depending on whether they are selected by actual or by predicted date, so
+shifting dates by it is unreliable and made Year 4 worse in a trial. It is not used.
+
+Outputs: `reports/walkforward_results.xlsx` (Summary, Models, PredictionsScored, README) and
+the append-only prediction log. Run it with `python scripts/run_walkforward.py`.
