@@ -16,6 +16,9 @@ from svf.forecast import Params, params_dict, spare_coverage
 from svf.service import build_snapshot, default_plan_date, default_params, sync_chat_scenario
 from svf.rul_model import SENSOR_LABELS
 from svf.health import health_source, health_bundle, health_features
+from svf import damage, savings
+from svf.history import build_log_cards, build_visit_history
+from svf.predlog import PredictionLog
 
 st.set_page_config(page_title="Engine Shop Visit Forecaster", page_icon="✈️", layout="wide")
 
@@ -103,7 +106,9 @@ if gaps:
     st.warning(f"**Spare engine shortfall:** {len(gaps)} window(s). First: {g['start']:%d %b %Y} – {g['end']:%d %b %Y}, "
                f"up to {g['max_aog_risk_engines']} engine(s) short. Consider leasing a spare or moving a shop slot.")
 
-tab_plan, tab_cal, tab_eng, tab_ai, tab_model = st.tabs(["Fleet plan", "Calendar", "Engine detail", "Copilot", "Model & method"])
+tab_plan, tab_cal, tab_eng, tab_spend, tab_risk, tab_log, tab_ai, tab_model = st.tabs(
+    ["Fleet plan", "Calendar", "Engine detail", "Spend vs last year", "Structure risk", "Prediction log",
+     "Copilot", "Model & method"])
 
 # ---------------- Fleet plan ----------------
 with tab_plan:
@@ -235,6 +240,92 @@ with tab_ai:
     if st.session_state.chat and st.button("Clear chat"):
         st.session_state.chat = []
         st.rerun()
+
+# ---------------- Spend vs last year ----------------
+@st.cache_data(show_spinner=False)
+def get_history(today_, n_engines):
+    visits = build_visit_history(engines, today_)
+    return visits, build_log_cards(visits)
+
+
+visits, cards = get_history(today, len(engines))
+
+with tab_spend:
+    st.caption("Synthetic history. Costs are illustrative bands (midpoint). Only each engine's NEXT visit is forecast.")
+    cmp_ = savings.spend_comparison(engines, visits, today, p)
+    base = cmp_[cmp_.scenario == "Baseline"].set_index("customer")
+    st.subheader("Baseline: next 12 months vs last year")
+    st.dataframe(base[["last_year_usd_m", "avg_3y_usd_m", "next_12m_usd_m", "reference_basis", "change_vs_reference_pct"]]
+                 .rename(columns={"last_year_usd_m": "Last 12 mo (USD M)", "avg_3y_usd_m": "3-yr avg / yr",
+                                  "next_12m_usd_m": "Next 12 mo (USD M)", "reference_basis": "Compared with",
+                                  "change_vs_reference_pct": "Change %"}), width="stretch")
+    st.subheader("Actions that lower spend")
+    act = cmp_[cmp_.scenario != "Baseline"]
+    st.dataframe(act[["scenario", "customer", "next_12m_usd_m", "saving_vs_baseline_12m_pct_of_reference",
+                      "next_36m_usd_m", "saving_vs_baseline_36m_usd_m", "effect", "risk"]]
+                 .rename(columns={"saving_vs_baseline_12m_pct_of_reference": "12-mo saving, % of reference",
+                                  "saving_vs_baseline_36m_usd_m": "36-mo saving (USD M)"}),
+                 hide_index=True, width="stretch")
+    st.info("**effect**: 'saves' means 36-month cost falls; 'timing only' means a visit just moves out of the 12-month "
+            "window (spend deferred, not removed); 'costs more' means the lever raises 36-month cost. Every lever "
+            "trades cost for risk. Review the risk column before acting.")
+
+# ---------------- Structure risk ----------------
+with tab_risk:
+    st.caption("Synthetic log cards and part master. Flags show where findings are frequent, not why.")
+    c1, c2 = st.columns(2)
+    thr = c1.slider("Flag threshold (finding rate)", 0.10, 0.60, 0.25, 0.05)
+    min_n = c2.slider("Minimum inductions to flag High", 5, 60, 20, 5)
+    stats = damage.position_stats(cards, threshold=thr, min_inductions=min_n)
+    st.subheader("Positions by finding rate")
+    st.dataframe(stats[["position_id", "description", "module", "material", "inductions", "findings", "rate",
+                        "rate_lo80", "rate_hi80", "cycle_ratio", "flag", "confidence"]],
+                 hide_index=True, width="stretch")
+    st.caption("High = enough inductions and the 80% interval's lower bound is at or above the threshold. "
+               "Watch = the shrunk rate reaches the threshold but evidence is thin. "
+               "Cycle ratio = finding rate at high vs low cycles-since-new.")
+    pred_ops = damage.predict_next_inductions(cards, stats, fc, engines)
+    st.subheader("Predicted work at the next induction")
+    if pred_ops.empty:
+        st.write("No flagged positions at this threshold.")
+    else:
+        pick = st.selectbox("Engine", ["All"] + list(fc.esn))
+        shown = pred_ops if pick == "All" else pred_ops[pred_ops.esn == pick]
+        st.dataframe(shown, hide_index=True, width="stretch")
+    try:
+        bt = damage.backtest(cards, threshold=thr, min_inductions=min_n)
+        st.subheader("Backtest on held-out inductions (last 3 years)")
+        b1, b2, b3 = st.columns(3)
+        b1.metric("Skill vs fleet average", f"{bt['skill_vs_fleet_average']:+.0%}")
+        b2.metric("Flag precision", "-" if bt["flag_precision"] is None else f"{bt['flag_precision']:.0%}")
+        b3.metric("Flag recall", "-" if bt["flag_recall"] is None else f"{bt['flag_recall']:.0%}")
+        st.caption(f"Learned on {bt['train_inductions']} inductions, scored on {bt['test_inductions']}. "
+                   "Small test sample and synthetic data: indicative only.")
+    except ValueError as exc:
+        st.caption(f"Backtest unavailable: {exc}")
+
+# ---------------- Prediction log ----------------
+with tab_log:
+    st.caption("Append-only log: every prediction is stored once; outcomes are added later. Stored in "
+               "var/prediction_log.sqlite (not committed).")
+    plog = PredictionLog()
+    if st.button("Log this plan's predictions"):
+        added = plog.log_plan(fc, today, "rules-v1", snapshot.scenario_id,
+                              pred_ops)
+        st.success(f"{added} new prediction(s) logged (repeats are ignored).")
+    if st.button("Simulate outcomes (demo only)"):
+        n_sim = plog.simulate_outcomes()
+        st.warning(f"{n_sim} FABRICATED outcome(s) written, tagged 'simulated'. They show the mechanism, "
+                   "not real accuracy.")
+    st.subheader("Accuracy summary")
+    st.dataframe(plog.summary(), hide_index=True, width="stretch")
+    st.subheader("Calibration of finding probabilities")
+    st.dataframe(plog.calibration(), hide_index=True, width="stretch")
+    st.subheader("Largest deviations")
+    st.dataframe(plog.deviations(), hide_index=True, width="stretch")
+    with st.expander("All predictions"):
+        st.dataframe(plog.table(), hide_index=True, width="stretch")
+    plog.close()
 
 # ---------------- Model & method ----------------
 with tab_model:
