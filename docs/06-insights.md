@@ -163,3 +163,33 @@ no date changed.
 **Not built yet:** the judging session. The case files, manifests and sealed outcomes are the
 interface it will use, and it should be kept only if it beats a fixed rule (such as the median
 of the candidates) in the walk-forward years.
+
+## 8. The judge session (`svf/judge.py`, `scripts/score_judge.py`)
+
+**How it ran.** For each checkpoint year the code wrote a packet from the as-of case file
+(candidate dates and windows of every layer, flags, cohort information and the track record of
+earlier years; no outcomes, no later data) plus a brief and the packet's hash. A fresh session
+per year (Years 3, 4 and 5, run separately and not forked from this conversation) read only that
+folder and wrote one decision per engine: a candidate, a confidence, a flag and a reason. It could
+not write a date of its own. Code then validated every file strictly (all engines exactly once,
+legal values, packet hash echoed back), took the chosen candidate's date and window, and scored
+it against two fixed rules chosen beforehand: always `layer2`, and the median of the candidate
+dates. The packets, the decisions and the verdict are in `reports/judge/`; tests regenerate the
+packets and re-derive the verdict from the decisions.
+
+**Pre-declared test.** Keep the judge only if, against each fixed rule, it has the lower error in
+at least two of the three years and a paired bootstrap 90% interval of the pooled difference
+lies wholly below zero.
+
+**Result: not adopted.** Mean absolute error (days) of judge / always-layer2 / median:
+Year 3 139 / 148 / 148; Year 4 102 / 99 / 101; Year 5 125 / 124 / 125. Pooled over 72 removals the
+judge was 2.4 days better than always-layer2 (90% interval -11.2 to +6.0) and 3.1 days better than
+the median rule (-11.8 to +5.1): indistinguishable from zero. Its stated confidence did not track
+its error: the share of removals within 90 days was 0.43 for "high", 0.41 for "medium" and 0.39
+for "low". The judge mostly chose `layer2` (172 of 240), with `layer2_static` 51 times
+and `layer1` 17 times.
+
+**Caveats.** The median rule's window hit rate (0.96-1.0) is not comparable: its window is the
+union of three candidate windows and is much wider. Blindness was instructed and tied to the packet
+hash but cannot be enforced by code; each session reported reading only its folder, which cannot be
+verified. With 22-27 removals a year only a large improvement could have passed this test.

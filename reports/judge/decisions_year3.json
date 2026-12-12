@@ -1,0 +1,565 @@
+{
+ "packet_sha256": "5d7cbd80ebddc4dffa8da483a0c767ced8ed9ad5e708dd3b34c0341d8a529077",
+ "decisions": [
+  {
+   "esn": "FY-700000",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.288 is high, so the stress model's earlier 2023-06 beats the plain average 2024-04 (304 days apart); 4584 cycles since 2021 visit supports earlier removal."
+  },
+  {
+   "esn": "FY-700013",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.976 near 1 so the layers agree within 20 days; layer2 chosen, but no visit recorded keeps confidence medium."
+  },
+  {
+   "esn": "FY-700026",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "overdue",
+   "reason": "Overdue flag set; layer2 2023-01-31 has a tight window ending 2023-05 while layer1 drifts to 2023-06; 6359 cycles since visit, stress 1.175."
+  },
+  {
+   "esn": "FY-700039",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.283 elevated; layer2 2025-01 about 337 days before layer1 2025-12; wear model preferred, only 1601 cycles since recent visit."
+  },
+  {
+   "esn": "FY-700052",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.932 slightly mild; layer2 2024-06 vs layer1 2024-01 (155 apart); no visit recorded so low confidence."
+  },
+  {
+   "esn": "FY-700065",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.148 above 1 and layers only 66 days apart, so layer2 2024-03 is a modest refinement of layer1."
+  },
+  {
+   "esn": "FY-700078",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.795 mild and just 950 cycles since 2022 visit; layer2 2027-08 is 436 days past layer1 so very uncertain."
+  },
+  {
+   "esn": "FY-700091",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.12 with layers 107 days apart; layer2 2024-03 earlier with a narrower window than layer1."
+  },
+  {
+   "esn": "FY-700104",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.399 high; layer2 2023-04 narrow window vs layer1 2024-06 (443 apart); 4785 cycles since 2020 supports earlier."
+  },
+  {
+   "esn": "FY-700117",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.973 near neutral, 5895 cycles since 2020; layer1 2023-11 prefered over layer2 2024-03 as long usage argues earlier; no visit recorded."
+  },
+  {
+   "esn": "FY-700130",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.941 and layers 85 days apart; layer2 2025-09 chosen with narrower window than layer1."
+  },
+  {
+   "esn": "FY-700143",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.893 mild; layer2 2026-10 vs layer1 2026-02 (231 apart); 2187 cycles since visit, long horizon."
+  },
+  {
+   "esn": "FY-700156",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.806 mild; layer2 2026-06 is 291 days after layer1; only 506 cycles since visit so long horizon is uncertain."
+  },
+  {
+   "esn": "FY-700169",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.085 modestly above 1; layers 94 days apart; layer2 2024-12 earlier with narrower window."
+  },
+  {
+   "esn": "FY-700182",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 1.03 near 1; layers only 36 days apart; layer2 2026-04 near layer1 2026-06."
+  },
+  {
+   "esn": "FY-700195",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.101; layers 59 days apart; layer2 2023-12 has narrower window than layer1; no visit recorded."
+  },
+  {
+   "esn": "FY-700208",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 0.972 near 1 and layers only 15 days apart, so both agree on late Dec 2023 / Jan 2024; layer2 narrower window."
+  },
+  {
+   "esn": "FY-700221",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.163 above 1; layer2 2023-10 is 151 days before layer1 2024-03; wear model preferred."
+  },
+  {
+   "esn": "FY-700234",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "thin_history",
+   "reason": "Stress 0.868 mild but 6222 cycles since 2020 visit with no visit recorded; layer1 2023-07 favoured over layer2 2024-01 (176 apart)."
+  },
+  {
+   "esn": "FY-700247",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.49 is high; layer2 2024-04 about 420 days earlier than layer1 and has a narrow window."
+  },
+  {
+   "esn": "FY-700260",
+   "choice": "layer1",
+   "confidence": "medium",
+   "flag": "stress_out_of_range",
+   "reason": "Stress 0.676 flagged out of range so layer2 extrapolates; layer1 2023-01-31 with 10056 cycles since a 2017 visit is overdue-like."
+  },
+  {
+   "esn": "FY-700273",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.885 mild; layer2 2025-09 vs layer1 2025-03 (182 apart); 2691 cycles since visit."
+  },
+  {
+   "esn": "FY-700286",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.921, layers 107 days apart; layer2 2025-10 with narrower window than layer1."
+  },
+  {
+   "esn": "FY-700299",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.914; 7373 cycles since 2018 visit with no visit recorded; layer1 2023-02 over layer2 2023-07 (133 apart) as long usage argues earlier."
+  },
+  {
+   "esn": "FY-700312",
+   "choice": "layer1",
+   "confidence": "medium",
+   "flag": "stress_out_of_range",
+   "reason": "Stress 0.666 out of range, layers 503 days apart; layer2 extrapolates so layer1 2023-01-30 chosen, 8552 cycles since 2018."
+  },
+  {
+   "esn": "FY-700325",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.252; layer2 2024-05 about 263 days before layer1 2025-02; wear model preferred."
+  },
+  {
+   "esn": "FY-700338",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.769 low but in range; layer2 2026-03 vs layer1 2024-11 (461 apart); 3420 cycles since visit; low confidence."
+  },
+  {
+   "esn": "FY-700351",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.965 near 1; layers only 47 days apart; layer2 2025-02 narrower window."
+  },
+  {
+   "esn": "FY-700364",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 1.017 near 1; layers 15 days apart; layer2 2024-12-07 narrower window than layer1."
+  },
+  {
+   "esn": "FY-700377",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.971; layers 48 days apart; layer2 2025-09 with narrower window."
+  },
+  {
+   "esn": "FY-700390",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.121; layers 129 days apart; layer2 2025-05 earlier consistent with higher stress, only 781 cycles since visit."
+  },
+  {
+   "esn": "FY-700403",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.125 above 1; layer2 2024-11 is 141 days before layer1 2025-04."
+  },
+  {
+   "esn": "FY-700416",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.832 mild; layer2 2026-12 is 374 days after layer1 2025-12; long horizon, 2256 cycles since visit."
+  },
+  {
+   "esn": "FY-700429",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.759 lowish; layer2 2026-10 vs layer1 2025-05 (530 apart); wide gap so low confidence."
+  },
+  {
+   "esn": "FY-700442",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.389 high; layer2 2023-03 vs layer1 2024-03 (370 apart); 5032 cycles since 2020; no visit recorded."
+  },
+  {
+   "esn": "FY-700455",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.96; layers 72 days apart; layer2 2026-04 moderate refinement."
+  },
+  {
+   "esn": "FY-700468",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.911; layer2 2026-07 is 182 days after layer1 2026-01; long horizon."
+  },
+  {
+   "esn": "FY-700481",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "thin_history",
+   "reason": "Stress 0.82; 9279 cycles since a 2017 visit, no visit recorded; layer1 2023-01-31 favoured over layer2 2023-05-28 (117 apart)."
+  },
+  {
+   "esn": "FY-700494",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.081; layer2 2024-03 vs layer1 2024-08 (135 apart); no visit recorded."
+  },
+  {
+   "esn": "FY-700507",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.101; layer2 2023-08 is 117 days before layer1 2023-12; no visit recorded; 5396 cycles."
+  },
+  {
+   "esn": "FY-700520",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "stress_out_of_range",
+   "reason": "Stress 0.654 out of range; layer2 2028-09 extrapolates (858 days past layer1 2026-05), so layer1 safer."
+  },
+  {
+   "esn": "FY-700533",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.151; layer2 2024-10 is 213 days before layer1 2025-05."
+  },
+  {
+   "esn": "FY-700546",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.845 mild, 6094 cycles since 2020, no visit; layer1 2023-08 chosen over layer2 2024-07 (336 apart)."
+  },
+  {
+   "esn": "FY-700559",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.128; layer2 2024-07 is 157 days before layer1 2024-12."
+  },
+  {
+   "esn": "FY-700572",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 1.035 near 1; layers only 53 days apart; layer2 2026-03 narrower window."
+  },
+  {
+   "esn": "FY-700585",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "none",
+   "reason": "Stress 1.082; layers 90 days apart; layer2 2023-12 earlier; no visit recorded."
+  },
+  {
+   "esn": "FY-700598",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "stress_out_of_range",
+   "reason": "Stress 0.6 out of range; layer2 2029-11 extrapolation 1218 days past layer1 2026-07; layer1 safer."
+  },
+  {
+   "esn": "FY-700611",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "overdue",
+   "reason": "Overdue flag; stress 1.227; layer2 2023-01-31 narrow window ending 2023-06 vs layer1 2023-05; 6669 cycles since visit."
+  },
+  {
+   "esn": "FY-700624",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.865; layer2 2025-10 vs layer1 2025-01 (284 apart); no visit recorded; low confidence."
+  },
+  {
+   "esn": "FY-700637",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "stress_out_of_range",
+   "reason": "Stress 0.684 out of range; layer2 2026-01 is 607 days after layer1 2024-05; layer1 safer though uncertain."
+  },
+  {
+   "esn": "FY-700650",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.946; layer2 2026-08 vs layer1 2026-05 (103 apart); 1249 cycles since visit."
+  },
+  {
+   "esn": "FY-700663",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 1.038; layers only 6 days apart, near-identical, layer2 narrower window; no visit recorded."
+  },
+  {
+   "esn": "FY-700676",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 0.996 about 1; layers 37 days apart; layer2 2024-08 narrower window."
+  },
+  {
+   "esn": "FY-700689",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.199; layer2 2023-06 is 128 days before layer1 2023-10; no visit recorded."
+  },
+  {
+   "esn": "FY-700702",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.439 high; layer2 2025-03 about 503 days before layer1 2026-07; only 1009 cycles since visit."
+  },
+  {
+   "esn": "FY-700715",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.054; layer2 2023-04 vs layer1 2023-08 (117 apart); 6254 cycles since 2020; no visit recorded."
+  },
+  {
+   "esn": "FY-700728",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.443 high; layer2 2024-04 narrow window vs layer1 2025-06 (417 apart)."
+  },
+  {
+   "esn": "FY-700741",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "overdue",
+   "reason": "Overdue flag; both layers give 2023-01-31 (0 days apart); layer2 narrower window; 7587 cycles since 2019."
+  },
+  {
+   "esn": "FY-700754",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.967; layers 61 days apart; layer2 2024-05 narrower window; no visit recorded."
+  },
+  {
+   "esn": "FY-700767",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.218; layer2 2024-09 is 211 days before layer1 2025-04."
+  },
+  {
+   "esn": "FY-700780",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.505 highest tier; layer2 2023-08 vs layer1 2024-12 (488 apart); wear model clearly favoured."
+  },
+  {
+   "esn": "FY-700793",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.141; layer2 2025-04 is 152 days before layer1 2025-09."
+  },
+  {
+   "esn": "FY-700806",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 0.978; layers 15 days apart, layer2 narrower window; no visit recorded."
+  },
+  {
+   "esn": "FY-700819",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.267; layer2 2024-09 is 314 days before layer1 2025-07."
+  },
+  {
+   "esn": "FY-700832",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 1.006 about 1; layers 15 days apart; layer2 narrower window."
+  },
+  {
+   "esn": "FY-700845",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 1.02; layers only 8 days apart; layer2 2023-09-28 narrower window."
+  },
+  {
+   "esn": "FY-700858",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "thin_history",
+   "reason": "Stress 0.833 mild; 5866 cycles since 2019 visit, no visit recorded; layer1 2023-12 over layer2 2024-05 (168 apart)."
+  },
+  {
+   "esn": "FY-700871",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.28; layer2 2023-06 is 316 days before layer1 2024-04."
+  },
+  {
+   "esn": "FY-700884",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.221; layer2 2024-07 is 256 days before layer1 2025-03."
+  },
+  {
+   "esn": "FY-700897",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.753 lowish; layer2 2024-08 vs layer1 2023-10 (292 apart); no visit recorded; low confidence."
+  },
+  {
+   "esn": "FY-700910",
+   "choice": "layer1",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.718 low but 7193 cycles since 2019, no visit recorded; layer1 2023-03 chosen over layer2 2024-05 (422 apart)."
+  },
+  {
+   "esn": "FY-700923",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.053; layers 29 days apart; layer2 2023-12 narrower window; no visit recorded."
+  },
+  {
+   "esn": "FY-700936",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 0.977; layers 57 days apart; layer2 2024-06 narrower window; no visit recorded."
+  },
+  {
+   "esn": "FY-700949",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.251; layer2 2024-01 is 217 days before layer1 2024-08."
+  },
+  {
+   "esn": "FY-700962",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.212; layer2 2025-08 is 278 days before layer1 2026-05."
+  },
+  {
+   "esn": "FY-700975",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "layers_disagree",
+   "reason": "Stress 1.171; layer2 2023-02 vs layer1 2023-07 (159 apart); 6595 cycles since 2019; no visit recorded."
+  },
+  {
+   "esn": "FY-700988",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.832; layer2 2025-07 vs layer1 2024-11 (228 apart); no visit recorded."
+  },
+  {
+   "esn": "FY-701001",
+   "choice": "layer2",
+   "confidence": "high",
+   "flag": "none",
+   "reason": "Stress 1.026; layers 37 days apart; layer2 2026-09 narrower window."
+  },
+  {
+   "esn": "FY-701014",
+   "choice": "layer2",
+   "confidence": "medium",
+   "flag": "none",
+   "reason": "Stress 1.049; layers 50 days apart; layer2 2024-02 narrower window."
+  },
+  {
+   "esn": "FY-701027",
+   "choice": "layer2",
+   "confidence": "low",
+   "flag": "layers_disagree",
+   "reason": "Stress 0.92; layer2 2026-08 is 141 days after layer1 2026-03; long horizon."
+  }
+ ]
+}

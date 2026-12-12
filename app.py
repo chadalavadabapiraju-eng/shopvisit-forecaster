@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -411,6 +412,14 @@ with tab_wf:
         st.dataframe(sel[["esn", "predicted", "window_early", "window_late", "actual", "deviation_days", "hit_window"]],
                      hide_index=True, width="stretch")
         st.download_button("Download all predictions and outcomes (CSV)", sc.to_csv(index=False), "walkforward_scored.csv", "text/csv")
+        vpath = Path(__file__).resolve().parent / "reports" / "judge" / "verdict.json"
+        if vpath.exists():
+            vd = json.loads(vpath.read_text(encoding="utf-8"))
+            st.subheader("Judge sessions (fresh sessions that only choose among candidate dates)")
+            st.info(("Judge ADOPTED. " if vd["adopt"] else "Judge NOT adopted. ")
+                    + "; ".join(f"vs {k}: won {v['years_won']} of 3 years, pooled MAE difference {v['mean_abs_diff_days']} days "
+                                f"(90% interval {v['ci90'][0]} to {v['ci90'][1]})" for k, v in vd["vs"].items())
+                    + f". {vd['n_removals']} removals. Rule: win at least 2 years and a 90% interval wholly below zero, against both fixed rules.")
 
 # ---------------- Prediction log ----------------
 with tab_log:

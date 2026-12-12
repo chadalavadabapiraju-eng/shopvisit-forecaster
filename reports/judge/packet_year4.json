@@ -1,0 +1,3110 @@
+{
+ "checkpoint": "2024-01-01",
+ "year_index": 4,
+ "candidate_names": [
+  "layer1",
+  "layer2_static",
+  "layer2",
+  "layer2_cohort"
+ ],
+ "confidence_values": [
+  "low",
+  "medium",
+  "high"
+ ],
+ "flag_values": [
+  "none",
+  "overdue",
+  "stress_out_of_range",
+  "layers_disagree",
+  "thin_history",
+  "other"
+ ],
+ "track_record_of_earlier_years": [
+  {
+   "year": 3,
+   "version": "layer1",
+   "removals_in_year": 27,
+   "mae_days": 206.0,
+   "median_abs_days": 189.0,
+   "bias_days": -160.4,
+   "window_hit_rate": 0.852
+  },
+  {
+   "year": 3,
+   "version": "layer2_static",
+   "removals_in_year": 27,
+   "mae_days": 147.7,
+   "median_abs_days": 120.0,
+   "bias_days": -74.4,
+   "window_hit_rate": 0.704
+  },
+  {
+   "year": 3,
+   "version": "layer2",
+   "removals_in_year": 27,
+   "mae_days": 147.7,
+   "median_abs_days": 120.0,
+   "bias_days": -74.4,
+   "window_hit_rate": 0.704
+  },
+  {
+   "year": 3,
+   "version": "layer2_cohort",
+   "removals_in_year": 27,
+   "mae_days": 147.7,
+   "median_abs_days": 120.0,
+   "bias_days": -74.4,
+   "window_hit_rate": 0.704
+  }
+ ],
+ "manifest": {
+  "checkpoint": "2024-01-01",
+  "n_case_rows": 80,
+  "data_sha256": "6de300ecb6c3130c4233c2035daa0ba917dbcacaeb0de74c1bcefdaf28ebe62a",
+  "case_file_sha256": "ce20366aca1c2551eb244b1609a4b20b2cb39352833b43db6c672226ae708572",
+  "code_sha256": "708040b4387d2f53894912737b4c51313855c1f4ef0c593140c20f439306c6e3"
+ },
+ "engines": [
+  {
+   "esn": "FY-700000",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 200.8,
+   "stress_now": 1.479,
+   "cycles_since_last_visit": 1638,
+   "last_visit": "2023-04-28",
+   "candidates": {
+    "layer1": {
+     "date": "2026-05-04",
+     "early": "2025-07-06",
+     "late": "2027-06-24"
+    },
+    "layer2_static": {
+     "date": "2025-05-09",
+     "early": "2024-12-22",
+     "late": "2025-10-27"
+    },
+    "layer2": {
+     "date": "2025-05-12",
+     "early": "2024-09-29",
+     "late": "2025-12-22"
+    },
+    "layer2_cohort": {
+     "date": "2025-05-12",
+     "early": "2024-09-29",
+     "late": "2025-12-22"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 357
+   }
+  },
+  {
+   "esn": "FY-700013",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 163.5,
+   "stress_now": 0.926,
+   "cycles_since_last_visit": 6847,
+   "last_visit": "2020-07-07",
+   "candidates": {
+    "layer1": {
+     "date": "2024-03-22",
+     "early": "2024-01-01",
+     "late": "2025-08-15"
+    },
+    "layer2_static": {
+     "date": "2024-07-16",
+     "early": "2024-01-01",
+     "late": "2025-07-07"
+    },
+    "layer2": {
+     "date": "2024-06-02",
+     "early": "2024-01-01",
+     "late": "2025-02-04"
+    },
+    "layer2_cohort": {
+     "date": "2024-06-02",
+     "early": "2024-01-01",
+     "late": "2025-02-04"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 72
+   }
+  },
+  {
+   "esn": "FY-700026",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 227.7,
+   "stress_now": 1.229,
+   "cycles_since_last_visit": 2577,
+   "last_visit": "2023-01-22",
+   "candidates": {
+    "layer1": {
+     "date": "2025-09-20",
+     "early": "2024-12-28",
+     "late": "2026-09-22"
+    },
+    "layer2_static": {
+     "date": "2025-04-09",
+     "early": "2024-11-09",
+     "late": "2025-10-12"
+    },
+    "layer2": {
+     "date": "2025-03-31",
+     "early": "2024-08-19",
+     "late": "2025-11-11"
+    },
+    "layer2_cohort": {
+     "date": "2025-03-31",
+     "early": "2024-08-19",
+     "late": "2025-11-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 173
+   }
+  },
+  {
+   "esn": "FY-700039",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 167.8,
+   "stress_now": 1.184,
+   "cycles_since_last_visit": 3615,
+   "last_visit": "2022-03-17",
+   "candidates": {
+    "layer1": {
+     "date": "2025-10-26",
+     "early": "2024-10-30",
+     "late": "2027-03-08"
+    },
+    "layer2_static": {
+     "date": "2025-04-07",
+     "early": "2024-09-05",
+     "late": "2025-12-25"
+    },
+    "layer2": {
+     "date": "2025-03-24",
+     "early": "2024-08-04",
+     "late": "2025-11-12"
+    },
+    "layer2_cohort": {
+     "date": "2025-03-24",
+     "early": "2024-08-04",
+     "late": "2025-11-12"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 216
+   }
+  },
+  {
+   "esn": "FY-700052",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 166.6,
+   "stress_now": 0.912,
+   "cycles_since_last_visit": 1003,
+   "last_visit": "2023-07-02",
+   "candidates": {
+    "layer1": {
+     "date": "2027-02-20",
+     "early": "2026-02-21",
+     "late": "2028-07-05"
+    },
+    "layer2_static": {
+     "date": "2027-10-01",
+     "early": "2026-12-15",
+     "late": "2028-09-21"
+    },
+    "layer2": {
+     "date": "2027-08-10",
+     "early": "2026-10-05",
+     "late": "2028-06-14"
+    },
+    "layer2_cohort": {
+     "date": "2027-08-10",
+     "early": "2026-10-05",
+     "late": "2028-06-14"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 171
+   }
+  },
+  {
+   "esn": "FY-700065",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 151.1,
+   "stress_now": 0.975,
+   "cycles_since_last_visit": 820,
+   "last_visit": "2023-07-20",
+   "candidates": {
+    "layer1": {
+     "date": "2027-07-24",
+     "early": "2026-06-18",
+     "late": "2029-01-27"
+    },
+    "layer2_static": {
+     "date": "2027-11-22",
+     "early": "2027-01-30",
+     "late": "2028-11-20"
+    },
+    "layer2": {
+     "date": "2027-10-08",
+     "early": "2026-11-24",
+     "late": "2028-08-20"
+    },
+    "layer2_cohort": {
+     "date": "2027-10-08",
+     "early": "2026-11-24",
+     "late": "2028-08-20"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 76
+   }
+  },
+  {
+   "esn": "FY-700078",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 162.2,
+   "stress_now": 0.814,
+   "cycles_since_last_visit": 2897,
+   "last_visit": "2022-07-07",
+   "candidates": {
+    "layer1": {
+     "date": "2026-04-02",
+     "early": "2025-03-24",
+     "late": "2027-08-30"
+    },
+    "layer2_static": {
+     "date": "2027-06-30",
+     "early": "2026-07-26",
+     "late": "2028-08-19"
+    },
+    "layer2": {
+     "date": "2027-04-15",
+     "early": "2026-04-22",
+     "late": "2028-04-07"
+    },
+    "layer2_cohort": {
+     "date": "2027-04-15",
+     "early": "2026-04-22",
+     "late": "2028-04-07"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 378
+   }
+  },
+  {
+   "esn": "FY-700091",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 217.7,
+   "stress_now": 1.094,
+   "cycles_since_last_visit": 6359,
+   "last_visit": "2021-07-27",
+   "candidates": {
+    "layer1": {
+     "date": "2024-05-09",
+     "early": "2024-01-01",
+     "late": "2025-05-28"
+    },
+    "layer2_static": {
+     "date": "2024-03-22",
+     "early": "2024-01-01",
+     "late": "2024-10-30"
+    },
+    "layer2": {
+     "date": "2024-03-03",
+     "early": "2024-01-01",
+     "late": "2024-10-13"
+    },
+    "layer2_cohort": {
+     "date": "2024-03-03",
+     "early": "2024-01-01",
+     "late": "2024-10-13"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 67
+   }
+  },
+  {
+   "esn": "FY-700104",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 161.1,
+   "stress_now": 1.26,
+   "cycles_since_last_visit": 980,
+   "last_visit": "2023-06-30",
+   "candidates": {
+    "layer1": {
+     "date": "2027-04-04",
+     "early": "2026-03-24",
+     "late": "2028-09-04"
+    },
+    "layer2_static": {
+     "date": "2026-07-14",
+     "early": "2025-12-19",
+     "late": "2027-03-26"
+    },
+    "layer2": {
+     "date": "2026-07-05",
+     "early": "2025-11-20",
+     "late": "2027-02-16"
+    },
+    "layer2_cohort": {
+     "date": "2026-07-05",
+     "early": "2025-11-20",
+     "late": "2027-02-16"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 273
+   }
+  },
+  {
+   "esn": "FY-700117",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 163.5,
+   "stress_now": 0.912,
+   "cycles_since_last_visit": 602,
+   "last_visit": "2023-09-11",
+   "candidates": {
+    "layer1": {
+     "date": "2027-05-27",
+     "early": "2026-05-21",
+     "late": "2028-10-19"
+    },
+    "layer2_static": {
+     "date": "2028-01-09",
+     "early": "2027-03-20",
+     "late": "2029-01-06"
+    },
+    "layer2": {
+     "date": "2027-11-18",
+     "early": "2027-01-07",
+     "late": "2028-09-28"
+    },
+    "layer2_cohort": {
+     "date": "2027-11-18",
+     "early": "2027-01-07",
+     "late": "2028-09-28"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 175
+   }
+  },
+  {
+   "esn": "FY-700130",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 210.2,
+   "stress_now": 0.809,
+   "cycles_since_last_visit": 3997,
+   "last_visit": "2022-06-02",
+   "candidates": {
+    "layer1": {
+     "date": "2025-04-20",
+     "early": "2024-07-06",
+     "late": "2026-05-23"
+    },
+    "layer2_static": {
+     "date": "2026-03-03",
+     "early": "2025-06-12",
+     "late": "2027-01-20"
+    },
+    "layer2": {
+     "date": "2026-01-05",
+     "early": "2025-04-02",
+     "late": "2026-10-10"
+    },
+    "layer2_cohort": {
+     "date": "2026-01-05",
+     "early": "2025-04-02",
+     "late": "2026-10-10"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 260
+   }
+  },
+  {
+   "esn": "FY-700143",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 143.6,
+   "stress_now": 1.1,
+   "cycles_since_last_visit": 3911,
+   "last_visit": "2021-09-25",
+   "candidates": {
+    "layer1": {
+     "date": "2025-12-15",
+     "early": "2024-10-18",
+     "late": "2027-07-19"
+    },
+    "layer2_static": {
+     "date": "2025-12-25",
+     "early": "2025-03-29",
+     "late": "2026-11-24"
+    },
+    "layer2": {
+     "date": "2025-11-21",
+     "early": "2025-02-01",
+     "late": "2026-09-11"
+    },
+    "layer2_cohort": {
+     "date": "2025-11-21",
+     "early": "2025-02-01",
+     "late": "2026-09-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 24
+   }
+  },
+  {
+   "esn": "FY-700156",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 226.1,
+   "stress_now": 0.873,
+   "cycles_since_last_visit": 3220,
+   "last_visit": "2022-10-25",
+   "candidates": {
+    "layer1": {
+     "date": "2025-06-30",
+     "early": "2024-10-05",
+     "late": "2026-07-04"
+    },
+    "layer2_static": {
+     "date": "2026-02-14",
+     "early": "2025-07-04",
+     "late": "2026-11-16"
+    },
+    "layer2": {
+     "date": "2025-12-31",
+     "early": "2025-05-07",
+     "late": "2026-08-27"
+    },
+    "layer2_cohort": {
+     "date": "2025-12-31",
+     "early": "2025-05-07",
+     "late": "2026-08-27"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 184
+   }
+  },
+  {
+   "esn": "FY-700169",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 209.1,
+   "stress_now": 1.26,
+   "cycles_since_last_visit": 4650,
+   "last_visit": "2022-02-24",
+   "candidates": {
+    "layer1": {
+     "date": "2025-01-18",
+     "early": "2024-04-03",
+     "late": "2026-02-21"
+    },
+    "layer2_static": {
+     "date": "2024-08-16",
+     "early": "2024-03-09",
+     "late": "2025-03-01"
+    },
+    "layer2": {
+     "date": "2024-08-05",
+     "early": "2024-01-01",
+     "late": "2025-03-18"
+    },
+    "layer2_cohort": {
+     "date": "2024-08-05",
+     "early": "2024-01-01",
+     "late": "2025-03-18"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 166
+   }
+  },
+  {
+   "esn": "FY-700182",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 182.0,
+   "stress_now": 0.866,
+   "cycles_since_last_visit": 2323,
+   "last_visit": "2022-12-09",
+   "candidates": {
+    "layer1": {
+     "date": "2026-04-08",
+     "early": "2025-05-10",
+     "late": "2027-07-11"
+    },
+    "layer2_static": {
+     "date": "2027-01-19",
+     "early": "2026-04-12",
+     "late": "2027-12-30"
+    },
+    "layer2": {
+     "date": "2026-11-24",
+     "early": "2026-01-30",
+     "late": "2027-09-19"
+    },
+    "layer2_cohort": {
+     "date": "2026-11-24",
+     "early": "2026-01-30",
+     "late": "2027-09-19"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 230
+   }
+  },
+  {
+   "esn": "FY-700195",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 197.8,
+   "stress_now": 0.995,
+   "cycles_since_last_visit": 1672,
+   "last_visit": "2023-04-19",
+   "candidates": {
+    "layer1": {
+     "date": "2026-05-12",
+     "early": "2025-07-10",
+     "late": "2027-07-08"
+    },
+    "layer2_static": {
+     "date": "2026-07-15",
+     "early": "2025-12-07",
+     "late": "2027-04-13"
+    },
+    "layer2": {
+     "date": "2026-06-14",
+     "early": "2025-10-20",
+     "late": "2027-02-06"
+    },
+    "layer2_cohort": {
+     "date": "2026-06-14",
+     "early": "2025-10-20",
+     "late": "2027-02-06"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 33
+   }
+  },
+  {
+   "esn": "FY-700208",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 224.9,
+   "stress_now": 1.254,
+   "cycles_since_last_visit": 7583,
+   "last_visit": "2021-03-12",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-11-27"
+    },
+    "layer2_static": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-03-25"
+    },
+    "layer2": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    },
+    "layer2_cohort": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": true,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 0
+   }
+  },
+  {
+   "esn": "FY-700221",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 218.1,
+   "stress_now": 1.129,
+   "cycles_since_last_visit": 316,
+   "last_visit": "2023-11-18",
+   "candidates": {
+    "layer1": {
+     "date": "2026-08-29",
+     "early": "2025-11-24",
+     "late": "2027-09-16"
+    },
+    "layer2_static": {
+     "date": "2026-06-04",
+     "early": "2025-12-13",
+     "late": "2027-01-04"
+    },
+    "layer2": {
+     "date": "2026-05-19",
+     "early": "2025-10-07",
+     "late": "2026-12-30"
+    },
+    "layer2_cohort": {
+     "date": "2026-05-19",
+     "early": "2025-10-07",
+     "late": "2026-12-30"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 102
+   }
+  },
+  {
+   "esn": "FY-700234",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 204.5,
+   "stress_now": 0.932,
+   "cycles_since_last_visit": 1614,
+   "last_visit": "2023-05-06",
+   "candidates": {
+    "layer1": {
+     "date": "2026-04-22",
+     "early": "2025-06-30",
+     "late": "2027-06-05"
+    },
+    "layer2_static": {
+     "date": "2026-09-20",
+     "early": "2026-02-02",
+     "late": "2027-06-30"
+    },
+    "layer2": {
+     "date": "2026-08-12",
+     "early": "2025-12-09",
+     "late": "2027-04-15"
+    },
+    "layer2_cohort": {
+     "date": "2026-08-12",
+     "early": "2025-12-09",
+     "late": "2027-04-15"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 112
+   }
+  },
+  {
+   "esn": "FY-700247",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 199.5,
+   "stress_now": 1.353,
+   "cycles_since_last_visit": 105,
+   "last_visit": "2023-12-16",
+   "candidates": {
+    "layer1": {
+     "date": "2026-12-30",
+     "early": "2026-03-01",
+     "late": "2028-02-21"
+    },
+    "layer2_static": {
+     "date": "2026-03-22",
+     "early": "2025-10-18",
+     "late": "2026-09-28"
+    },
+    "layer2": {
+     "date": "2026-03-19",
+     "early": "2025-08-06",
+     "late": "2026-10-29"
+    },
+    "layer2_cohort": {
+     "date": "2026-03-19",
+     "early": "2025-08-06",
+     "late": "2026-10-29"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 286
+   }
+  },
+  {
+   "esn": "FY-700260",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 144.4,
+   "stress_now": 0.705,
+   "cycles_since_last_visit": 11790,
+   "last_visit": "2017-03-16",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-01-31"
+    },
+    "layer2_static": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2025-05-28"
+    },
+    "layer2": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    },
+    "layer2_cohort": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": true,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 0
+   }
+  },
+  {
+   "esn": "FY-700273",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 188.9,
+   "stress_now": 0.924,
+   "cycles_since_last_visit": 4959,
+   "last_visit": "2021-10-25",
+   "candidates": {
+    "layer1": {
+     "date": "2025-01-09",
+     "early": "2024-02-23",
+     "late": "2026-03-27"
+    },
+    "layer2_static": {
+     "date": "2025-07-17",
+     "early": "2024-11-08",
+     "late": "2026-05-23"
+    },
+    "layer2": {
+     "date": "2025-06-03",
+     "early": "2024-09-07",
+     "late": "2026-02-26"
+    },
+    "layer2_cohort": {
+     "date": "2025-06-03",
+     "early": "2024-09-07",
+     "late": "2026-02-26"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 145
+   }
+  },
+  {
+   "esn": "FY-700286",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 224.2,
+   "stress_now": 0.843,
+   "cycles_since_last_visit": 3496,
+   "last_visit": "2022-09-14",
+   "candidates": {
+    "layer1": {
+     "date": "2025-05-28",
+     "early": "2024-08-31",
+     "late": "2026-06-05"
+    },
+    "layer2_static": {
+     "date": "2026-02-14",
+     "early": "2025-06-24",
+     "late": "2026-12-01"
+    },
+    "layer2": {
+     "date": "2025-12-28",
+     "early": "2025-04-23",
+     "late": "2026-09-04"
+    },
+    "layer2_cohort": {
+     "date": "2025-12-28",
+     "early": "2025-04-23",
+     "late": "2026-09-04"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 214
+   }
+  },
+  {
+   "esn": "FY-700299",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 153.1,
+   "stress_now": 0.926,
+   "cycles_since_last_visit": 962,
+   "last_visit": "2023-06-24",
+   "candidates": {
+    "layer1": {
+     "date": "2027-06-09",
+     "early": "2026-05-09",
+     "late": "2028-12-06"
+    },
+    "layer2_static": {
+     "date": "2028-01-09",
+     "early": "2027-03-05",
+     "late": "2029-01-23"
+    },
+    "layer2": {
+     "date": "2027-11-16",
+     "early": "2026-12-20",
+     "late": "2028-10-12"
+    },
+    "layer2_cohort": {
+     "date": "2027-11-16",
+     "early": "2026-12-20",
+     "late": "2028-10-12"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 160
+   }
+  },
+  {
+   "esn": "FY-700312",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 176.5,
+   "stress_now": 0.705,
+   "cycles_since_last_visit": 10671,
+   "last_visit": "2018-12-20",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-30",
+     "early": "2024-01-01",
+     "late": "2024-01-30"
+    },
+    "layer2_static": {
+     "date": "2024-05-13",
+     "early": "2024-01-01",
+     "late": "2025-08-07"
+    },
+    "layer2": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-14"
+    },
+    "layer2_cohort": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-14"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 1
+   }
+  },
+  {
+   "esn": "FY-700325",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 196.4,
+   "stress_now": 1.166,
+   "cycles_since_last_visit": 4949,
+   "last_visit": "2021-11-26",
+   "candidates": {
+    "layer1": {
+     "date": "2024-12-27",
+     "early": "2024-02-22",
+     "late": "2026-02-25"
+    },
+    "layer2_static": {
+     "date": "2024-07-13",
+     "early": "2024-01-10",
+     "late": "2025-02-27"
+    },
+    "layer2": {
+     "date": "2024-07-01",
+     "early": "2024-01-01",
+     "late": "2025-02-11"
+    },
+    "layer2_cohort": {
+     "date": "2024-07-01",
+     "early": "2024-01-01",
+     "late": "2025-02-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 179
+   }
+  },
+  {
+   "esn": "FY-700338",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 182.7,
+   "stress_now": 0.715,
+   "cycles_since_last_visit": 5613,
+   "last_visit": "2021-06-11",
+   "candidates": {
+    "layer1": {
+     "date": "2024-10-05",
+     "early": "2024-01-01",
+     "late": "2026-01-05"
+    },
+    "layer2_static": {
+     "date": "2026-06-14",
+     "early": "2025-06-30",
+     "late": "2027-08-16"
+    },
+    "layer2": {
+     "date": "2026-03-13",
+     "early": "2025-03-13",
+     "late": "2027-03-13"
+    },
+    "layer2_cohort": {
+     "date": "2026-03-13",
+     "early": "2025-03-13",
+     "late": "2027-03-13"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 524
+   }
+  },
+  {
+   "esn": "FY-700351",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 227.5,
+   "stress_now": 1.038,
+   "cycles_since_last_visit": 4827,
+   "last_visit": "2022-03-27",
+   "candidates": {
+    "layer1": {
+     "date": "2024-11-24",
+     "early": "2024-03-02",
+     "late": "2025-11-26"
+    },
+    "layer2_static": {
+     "date": "2024-12-24",
+     "early": "2024-06-24",
+     "late": "2025-08-06"
+    },
+    "layer2": {
+     "date": "2024-11-29",
+     "early": "2024-04-19",
+     "late": "2025-07-12"
+    },
+    "layer2_cohort": {
+     "date": "2024-11-29",
+     "early": "2024-04-19",
+     "late": "2025-07-12"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 5
+   }
+  },
+  {
+   "esn": "FY-700364",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 218.7,
+   "stress_now": 1.036,
+   "cycles_since_last_visit": 5057,
+   "last_visit": "2022-01-28",
+   "candidates": {
+    "layer1": {
+     "date": "2024-11-05",
+     "early": "2024-02-02",
+     "late": "2025-11-22"
+    },
+    "layer2_static": {
+     "date": "2024-11-22",
+     "early": "2024-05-15",
+     "late": "2025-07-15"
+    },
+    "layer2": {
+     "date": "2024-10-29",
+     "early": "2024-03-18",
+     "late": "2025-06-10"
+    },
+    "layer2_cohort": {
+     "date": "2024-10-29",
+     "early": "2024-03-18",
+     "late": "2025-06-10"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 7
+   }
+  },
+  {
+   "esn": "FY-700377",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 186.0,
+   "stress_now": 1.04,
+   "cycles_since_last_visit": 4118,
+   "last_visit": "2022-02-27",
+   "candidates": {
+    "layer1": {
+     "date": "2025-06-01",
+     "early": "2024-07-10",
+     "late": "2026-08-24"
+    },
+    "layer2_static": {
+     "date": "2025-07-01",
+     "early": "2024-11-19",
+     "late": "2026-04-02"
+    },
+    "layer2": {
+     "date": "2025-06-01",
+     "early": "2024-10-04",
+     "late": "2026-01-28"
+    },
+    "layer2_cohort": {
+     "date": "2025-06-01",
+     "early": "2024-10-04",
+     "late": "2026-01-28"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 0
+   }
+  },
+  {
+   "esn": "FY-700390",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 212.0,
+   "stress_now": 1.106,
+   "cycles_since_last_visit": 3326,
+   "last_visit": "2022-09-11",
+   "candidates": {
+    "layer1": {
+     "date": "2025-07-21",
+     "early": "2024-10-08",
+     "late": "2026-08-19"
+    },
+    "layer2_static": {
+     "date": "2025-05-15",
+     "early": "2024-11-13",
+     "late": "2025-12-26"
+    },
+    "layer2": {
+     "date": "2025-04-27",
+     "early": "2024-09-14",
+     "late": "2025-12-07"
+    },
+    "layer2_cohort": {
+     "date": "2025-04-27",
+     "early": "2024-09-14",
+     "late": "2025-12-07"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 85
+   }
+  },
+  {
+   "esn": "FY-700403",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 158.0,
+   "stress_now": 1.024,
+   "cycles_since_last_visit": 5244,
+   "last_visit": "2021-03-28",
+   "candidates": {
+    "layer1": {
+     "date": "2025-01-27",
+     "early": "2024-01-09",
+     "late": "2026-07-10"
+    },
+    "layer2_static": {
+     "date": "2025-01-28",
+     "early": "2024-05-05",
+     "late": "2025-12-23"
+    },
+    "layer2": {
+     "date": "2024-12-26",
+     "early": "2024-03-13",
+     "late": "2025-10-10"
+    },
+    "layer2_cohort": {
+     "date": "2024-12-26",
+     "early": "2024-03-13",
+     "late": "2025-10-10"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 32
+   }
+  },
+  {
+   "esn": "FY-700416",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 151.7,
+   "stress_now": 0.806,
+   "cycles_since_last_visit": 4077,
+   "last_visit": "2021-10-06",
+   "candidates": {
+    "layer1": {
+     "date": "2025-10-04",
+     "early": "2024-08-31",
+     "late": "2027-04-08"
+    },
+    "layer2_static": {
+     "date": "2027-02-11",
+     "early": "2026-02-10",
+     "late": "2028-05-06"
+    },
+    "layer2": {
+     "date": "2026-11-21",
+     "early": "2025-10-30",
+     "late": "2027-12-13"
+    },
+    "layer2_cohort": {
+     "date": "2026-11-21",
+     "early": "2025-10-30",
+     "late": "2027-12-13"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 413
+   }
+  },
+  {
+   "esn": "FY-700429",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 157.1,
+   "stress_now": 0.821,
+   "cycles_since_last_visit": 5111,
+   "last_visit": "2021-04-17",
+   "candidates": {
+    "layer1": {
+     "date": "2025-02-24",
+     "early": "2024-02-04",
+     "late": "2026-08-10"
+    },
+    "layer2_static": {
+     "date": "2026-06-16",
+     "early": "2025-07-05",
+     "late": "2027-08-16"
+    },
+    "layer2": {
+     "date": "2026-03-30",
+     "early": "2025-03-29",
+     "late": "2027-04-01"
+    },
+    "layer2_cohort": {
+     "date": "2026-03-30",
+     "early": "2025-03-29",
+     "late": "2027-04-01"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 399
+   }
+  },
+  {
+   "esn": "FY-700442",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 180.6,
+   "stress_now": 1.289,
+   "cycles_since_last_visit": 1503,
+   "last_visit": "2023-04-23",
+   "candidates": {
+    "layer1": {
+     "date": "2026-08-31",
+     "early": "2025-09-29",
+     "late": "2027-12-06"
+    },
+    "layer2_static": {
+     "date": "2025-12-13",
+     "early": "2025-06-16",
+     "late": "2026-07-23"
+    },
+    "layer2": {
+     "date": "2025-12-06",
+     "early": "2025-04-26",
+     "late": "2026-07-19"
+    },
+    "layer2_cohort": {
+     "date": "2025-12-06",
+     "early": "2025-04-26",
+     "late": "2026-07-19"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 268
+   }
+  },
+  {
+   "esn": "FY-700455",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 167.8,
+   "stress_now": 1.025,
+   "cycles_since_last_visit": 3483,
+   "last_visit": "2022-04-10",
+   "candidates": {
+    "layer1": {
+     "date": "2025-11-19",
+     "early": "2024-11-23",
+     "late": "2027-04-01"
+    },
+    "layer2_static": {
+     "date": "2026-01-07",
+     "early": "2025-04-30",
+     "late": "2026-11-12"
+    },
+    "layer2": {
+     "date": "2025-12-04",
+     "early": "2025-03-08",
+     "late": "2026-09-01"
+    },
+    "layer2_cohort": {
+     "date": "2025-12-04",
+     "early": "2025-03-08",
+     "late": "2026-09-01"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 15
+   }
+  },
+  {
+   "esn": "FY-700468",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 150.9,
+   "stress_now": 0.884,
+   "cycles_since_last_visit": 3951,
+   "last_visit": "2021-10-27",
+   "candidates": {
+    "layer1": {
+     "date": "2025-11-02",
+     "early": "2024-09-26",
+     "late": "2027-05-10"
+    },
+    "layer2_static": {
+     "date": "2026-08-24",
+     "early": "2025-09-27",
+     "late": "2027-10-06"
+    },
+    "layer2": {
+     "date": "2026-06-23",
+     "early": "2025-07-05",
+     "late": "2027-06-10"
+    },
+    "layer2_cohort": {
+     "date": "2026-06-23",
+     "early": "2025-07-05",
+     "late": "2027-06-10"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 233
+   }
+  },
+  {
+   "esn": "FY-700481",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 153.3,
+   "stress_now": 0.702,
+   "cycles_since_last_visit": 620,
+   "last_visit": "2023-08-31",
+   "candidates": {
+    "layer1": {
+     "date": "2027-08-14",
+     "early": "2026-07-15",
+     "late": "2029-02-09"
+    },
+    "layer2_static": {
+     "date": "2029-11-19",
+     "early": "2028-09-21",
+     "late": "2031-04-24"
+    },
+    "layer2": {
+     "date": "2029-07-23",
+     "early": "2028-05-05",
+     "late": "2030-10-09"
+    },
+    "layer2_cohort": {
+     "date": "2029-07-23",
+     "early": "2028-05-05",
+     "late": "2030-10-09"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 709
+   }
+  },
+  {
+   "esn": "FY-700494",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 154.6,
+   "stress_now": 1.229,
+   "cycles_since_last_visit": 6535,
+   "last_visit": "2020-06-25",
+   "candidates": {
+    "layer1": {
+     "date": "2024-05-27",
+     "early": "2024-01-01",
+     "late": "2025-11-18"
+    },
+    "layer2_static": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-10-19"
+    },
+    "layer2": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    },
+    "layer2_cohort": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": true,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 117
+   }
+  },
+  {
+   "esn": "FY-700507",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 195.5,
+   "stress_now": 1.051,
+   "cycles_since_last_visit": 96,
+   "last_visit": "2023-12-17",
+   "candidates": {
+    "layer1": {
+     "date": "2027-01-22",
+     "early": "2026-03-18",
+     "late": "2028-03-25"
+    },
+    "layer2_static": {
+     "date": "2027-01-15",
+     "early": "2026-06-19",
+     "late": "2027-09-30"
+    },
+    "layer2": {
+     "date": "2026-12-21",
+     "early": "2026-05-08",
+     "late": "2027-08-04"
+    },
+    "layer2_cohort": {
+     "date": "2026-12-21",
+     "early": "2026-05-08",
+     "late": "2027-08-04"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 32
+   }
+  },
+  {
+   "esn": "FY-700520",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 170.1,
+   "stress_now": 0.774,
+   "cycles_since_last_visit": 2814,
+   "last_visit": "2022-08-16",
+   "candidates": {
+    "layer1": {
+     "date": "2026-03-10",
+     "early": "2025-03-18",
+     "late": "2027-07-14"
+    },
+    "layer2_static": {
+     "date": "2027-09-15",
+     "early": "2026-10-08",
+     "late": "2028-11-09"
+    },
+    "layer2": {
+     "date": "2027-06-23",
+     "early": "2026-06-28",
+     "late": "2028-06-17"
+    },
+    "layer2_cohort": {
+     "date": "2027-06-23",
+     "early": "2026-06-28",
+     "late": "2028-06-17"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 470
+   }
+  },
+  {
+   "esn": "FY-700533",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 170.0,
+   "stress_now": 1.349,
+   "cycles_since_last_visit": 4854,
+   "last_visit": "2021-08-16",
+   "candidates": {
+    "layer1": {
+     "date": "2025-03-10",
+     "early": "2024-03-18",
+     "late": "2026-07-15"
+    },
+    "layer2_static": {
+     "date": "2024-06-24",
+     "early": "2024-01-01",
+     "late": "2025-02-03"
+    },
+    "layer2": {
+     "date": "2024-06-16",
+     "early": "2024-01-01",
+     "late": "2025-01-27"
+    },
+    "layer2_cohort": {
+     "date": "2024-06-16",
+     "early": "2024-01-01",
+     "late": "2025-01-27"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 267
+   }
+  },
+  {
+   "esn": "FY-700546",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 195.0,
+   "stress_now": 0.935,
+   "cycles_since_last_visit": 8435,
+   "last_visit": "2020-05-26",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-06"
+    },
+    "layer2_static": {
+     "date": "2024-05-26",
+     "early": "2024-01-01",
+     "late": "2025-03-18"
+    },
+    "layer2": {
+     "date": "2024-04-06",
+     "early": "2024-01-01",
+     "late": "2024-11-16"
+    },
+    "layer2_cohort": {
+     "date": "2024-04-06",
+     "early": "2024-01-01",
+     "late": "2024-11-16"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 66
+   }
+  },
+  {
+   "esn": "FY-700559",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 187.7,
+   "stress_now": 1.08,
+   "cycles_since_last_visit": 5464,
+   "last_visit": "2021-07-30",
+   "candidates": {
+    "layer1": {
+     "date": "2024-10-21",
+     "early": "2024-01-01",
+     "late": "2026-01-09"
+    },
+    "layer2_static": {
+     "date": "2024-08-08",
+     "early": "2024-01-09",
+     "late": "2025-04-26"
+    },
+    "layer2": {
+     "date": "2024-07-18",
+     "early": "2024-01-01",
+     "late": "2025-03-01"
+    },
+    "layer2_cohort": {
+     "date": "2024-07-18",
+     "early": "2024-01-01",
+     "late": "2025-03-01"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 95
+   }
+  },
+  {
+   "esn": "FY-700572",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 146.8,
+   "stress_now": 1.021,
+   "cycles_since_last_visit": 3448,
+   "last_visit": "2022-01-17",
+   "candidates": {
+    "layer1": {
+     "date": "2026-03-05",
+     "early": "2025-01-16",
+     "late": "2027-09-25"
+    },
+    "layer2_static": {
+     "date": "2026-04-09",
+     "early": "2025-06-24",
+     "late": "2027-03-31"
+    },
+    "layer2": {
+     "date": "2026-03-02",
+     "early": "2025-04-25",
+     "late": "2027-01-07"
+    },
+    "layer2_cohort": {
+     "date": "2026-03-02",
+     "early": "2025-04-25",
+     "late": "2027-01-07"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 3
+   }
+  },
+  {
+   "esn": "FY-700585",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 158.2,
+   "stress_now": 1.167,
+   "cycles_since_last_visit": 7244,
+   "last_visit": "2020-03-10",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2025-06-19"
+    },
+    "layer2_static": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-08-25"
+    },
+    "layer2": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    },
+    "layer2_cohort": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": true,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 0
+   }
+  },
+  {
+   "esn": "FY-700598",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 151.8,
+   "stress_now": 0.607,
+   "cycles_since_last_visit": 3016,
+   "last_visit": "2022-05-07",
+   "candidates": {
+    "layer1": {
+     "date": "2026-05-04",
+     "early": "2025-03-31",
+     "late": "2027-11-06"
+    },
+    "layer2_static": {
+     "date": "2029-10-08",
+     "early": "2028-05-20",
+     "late": "2031-06-21"
+    },
+    "layer2": {
+     "date": "2029-04-20",
+     "early": "2027-11-14",
+     "late": "2030-09-24"
+    },
+    "layer2_cohort": {
+     "date": "2029-04-20",
+     "early": "2027-11-14",
+     "late": "2030-09-24"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": true,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 1082
+   }
+  },
+  {
+   "esn": "FY-700611",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 215.9,
+   "stress_now": 1.138,
+   "cycles_since_last_visit": 1051,
+   "last_visit": "2023-08-06",
+   "candidates": {
+    "layer1": {
+     "date": "2026-05-27",
+     "early": "2025-08-19",
+     "late": "2027-06-18"
+    },
+    "layer2_static": {
+     "date": "2026-02-21",
+     "early": "2025-09-01",
+     "late": "2026-09-23"
+    },
+    "layer2": {
+     "date": "2026-02-06",
+     "early": "2025-06-26",
+     "late": "2026-09-18"
+    },
+    "layer2_cohort": {
+     "date": "2026-02-06",
+     "early": "2025-06-26",
+     "late": "2026-09-18"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 110
+   }
+  },
+  {
+   "esn": "FY-700624",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 148.2,
+   "stress_now": 0.901,
+   "cycles_since_last_visit": 5782,
+   "last_visit": "2020-10-02",
+   "candidates": {
+    "layer1": {
+     "date": "2024-11-04",
+     "early": "2024-01-01",
+     "late": "2026-05-22"
+    },
+    "layer2_static": {
+     "date": "2025-09-06",
+     "early": "2024-10-11",
+     "late": "2026-10-17"
+    },
+    "layer2": {
+     "date": "2025-07-06",
+     "early": "2024-07-19",
+     "late": "2026-06-23"
+    },
+    "layer2_cohort": {
+     "date": "2025-07-06",
+     "early": "2024-07-19",
+     "late": "2026-06-23"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 244
+   }
+  },
+  {
+   "esn": "FY-700637",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 216.0,
+   "stress_now": 0.803,
+   "cycles_since_last_visit": 6622,
+   "last_visit": "2021-06-13",
+   "candidates": {
+    "layer1": {
+     "date": "2024-04-03",
+     "early": "2024-01-01",
+     "late": "2025-04-25"
+    },
+    "layer2_static": {
+     "date": "2025-07-15",
+     "early": "2024-10-30",
+     "late": "2026-05-29"
+    },
+    "layer2": {
+     "date": "2025-05-10",
+     "early": "2024-08-11",
+     "late": "2026-02-07"
+    },
+    "layer2_cohort": {
+     "date": "2025-05-10",
+     "early": "2024-08-11",
+     "late": "2026-02-07"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 402
+   }
+  },
+  {
+   "esn": "FY-700650",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 157.5,
+   "stress_now": 1.04,
+   "cycles_since_last_visit": 3140,
+   "last_visit": "2022-05-05",
+   "candidates": {
+    "layer1": {
+     "date": "2026-03-11",
+     "early": "2025-02-19",
+     "late": "2027-08-23"
+    },
+    "layer2_static": {
+     "date": "2026-04-12",
+     "early": "2025-07-22",
+     "late": "2027-03-02"
+    },
+    "layer2": {
+     "date": "2026-03-08",
+     "early": "2025-05-28",
+     "late": "2026-12-17"
+    },
+    "layer2_cohort": {
+     "date": "2026-03-08",
+     "early": "2025-05-28",
+     "late": "2026-12-17"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 3
+   }
+  },
+  {
+   "esn": "FY-700663",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 205.0,
+   "stress_now": 1.024,
+   "cycles_since_last_visit": 1012,
+   "last_visit": "2023-08-04",
+   "candidates": {
+    "layer1": {
+     "date": "2026-07-19",
+     "early": "2025-09-26",
+     "late": "2027-08-30"
+    },
+    "layer2_static": {
+     "date": "2026-08-13",
+     "early": "2026-01-19",
+     "late": "2027-04-24"
+    },
+    "layer2": {
+     "date": "2026-07-17",
+     "early": "2025-12-04",
+     "late": "2027-02-26"
+    },
+    "layer2_cohort": {
+     "date": "2026-07-17",
+     "early": "2025-12-04",
+     "late": "2027-02-26"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 2
+   }
+  },
+  {
+   "esn": "FY-700676",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 190.7,
+   "stress_now": 1.09,
+   "cycles_since_last_visit": 6053,
+   "last_visit": "2021-05-11",
+   "candidates": {
+    "layer1": {
+     "date": "2024-07-15",
+     "early": "2024-01-01",
+     "late": "2025-09-26"
+    },
+    "layer2_static": {
+     "date": "2024-06-06",
+     "early": "2024-01-01",
+     "late": "2025-02-15"
+    },
+    "layer2": {
+     "date": "2024-05-14",
+     "early": "2024-01-01",
+     "late": "2024-12-24"
+    },
+    "layer2_cohort": {
+     "date": "2024-05-14",
+     "early": "2024-01-01",
+     "late": "2024-12-24"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 62
+   }
+  },
+  {
+   "esn": "FY-700689",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 186.2,
+   "stress_now": 1.122,
+   "cycles_since_last_visit": 533,
+   "last_visit": "2023-10-06",
+   "candidates": {
+    "layer1": {
+     "date": "2027-01-07",
+     "early": "2026-02-15",
+     "late": "2028-03-31"
+    },
+    "layer2_static": {
+     "date": "2026-10-06",
+     "early": "2026-03-16",
+     "late": "2027-06-15"
+    },
+    "layer2": {
+     "date": "2026-09-17",
+     "early": "2026-02-05",
+     "late": "2027-04-30"
+    },
+    "layer2_cohort": {
+     "date": "2026-09-17",
+     "early": "2026-02-05",
+     "late": "2027-04-30"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 112
+   }
+  },
+  {
+   "esn": "FY-700702",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 154.9,
+   "stress_now": 1.274,
+   "cycles_since_last_visit": 2869,
+   "last_visit": "2022-06-17",
+   "candidates": {
+    "layer1": {
+     "date": "2026-05-16",
+     "early": "2025-04-20",
+     "late": "2027-11-07"
+    },
+    "layer2_static": {
+     "date": "2025-07-02",
+     "early": "2024-12-01",
+     "late": "2026-03-21"
+    },
+    "layer2": {
+     "date": "2025-06-25",
+     "early": "2024-11-04",
+     "late": "2026-02-13"
+    },
+    "layer2_cohort": {
+     "date": "2025-06-25",
+     "early": "2024-11-04",
+     "late": "2026-02-13"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 325
+   }
+  },
+  {
+   "esn": "FY-700715",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 176.7,
+   "stress_now": 1.155,
+   "cycles_since_last_visit": 8376,
+   "last_visit": "2020-01-21",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-10-12"
+    },
+    "layer2_static": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-01-31"
+    },
+    "layer2": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    },
+    "layer2_cohort": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": true,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 0
+   }
+  },
+  {
+   "esn": "FY-700728",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 187.7,
+   "stress_now": 1.24,
+   "cycles_since_last_visit": 4415,
+   "last_visit": "2022-01-16",
+   "candidates": {
+    "layer1": {
+     "date": "2025-04-09",
+     "early": "2024-05-21",
+     "late": "2026-06-28"
+    },
+    "layer2_static": {
+     "date": "2024-07-09",
+     "early": "2024-01-09",
+     "late": "2025-02-16"
+    },
+    "layer2": {
+     "date": "2024-07-04",
+     "early": "2024-01-01",
+     "late": "2025-02-13"
+    },
+    "layer2_cohort": {
+     "date": "2024-07-04",
+     "early": "2024-01-01",
+     "late": "2025-02-13"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 279
+   }
+  },
+  {
+   "esn": "FY-700741",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 194.3,
+   "stress_now": 0.899,
+   "cycles_since_last_visit": 1023,
+   "last_visit": "2023-07-25",
+   "candidates": {
+    "layer1": {
+     "date": "2026-09-06",
+     "early": "2025-10-29",
+     "late": "2027-11-10"
+    },
+    "layer2_static": {
+     "date": "2027-04-07",
+     "early": "2026-07-29",
+     "late": "2028-02-12"
+    },
+    "layer2": {
+     "date": "2027-02-20",
+     "early": "2026-05-27",
+     "late": "2027-11-16"
+    },
+    "layer2_cohort": {
+     "date": "2027-02-20",
+     "early": "2026-05-27",
+     "late": "2027-11-16"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 167
+   }
+  },
+  {
+   "esn": "FY-700754",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 167.6,
+   "stress_now": 0.955,
+   "cycles_since_last_visit": 1500,
+   "last_visit": "2023-04-04",
+   "candidates": {
+    "layer1": {
+     "date": "2026-11-15",
+     "early": "2025-11-18",
+     "late": "2028-03-27"
+    },
+    "layer2_static": {
+     "date": "2027-04-07",
+     "early": "2026-07-07",
+     "late": "2028-03-08"
+    },
+    "layer2": {
+     "date": "2027-02-22",
+     "early": "2026-05-06",
+     "late": "2027-12-12"
+    },
+    "layer2_cohort": {
+     "date": "2027-02-22",
+     "early": "2026-05-06",
+     "late": "2027-12-12"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 99
+   }
+  },
+  {
+   "esn": "FY-700767",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 217.2,
+   "stress_now": 1.077,
+   "cycles_since_last_visit": 4180,
+   "last_visit": "2022-05-26",
+   "candidates": {
+    "layer1": {
+     "date": "2025-03-10",
+     "early": "2024-06-04",
+     "late": "2026-03-30"
+    },
+    "layer2_static": {
+     "date": "2025-01-02",
+     "early": "2024-07-02",
+     "late": "2025-08-16"
+    },
+    "layer2": {
+     "date": "2024-12-15",
+     "early": "2024-05-04",
+     "late": "2025-07-27"
+    },
+    "layer2_cohort": {
+     "date": "2024-12-15",
+     "early": "2024-05-04",
+     "late": "2025-07-27"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 85
+   }
+  },
+  {
+   "esn": "FY-700780",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 181.4,
+   "stress_now": 1.404,
+   "cycles_since_last_visit": 561,
+   "last_visit": "2023-09-29",
+   "candidates": {
+    "layer1": {
+     "date": "2027-01-31",
+     "early": "2026-03-03",
+     "late": "2028-05-06"
+    },
+    "layer2_static": {
+     "date": "2026-02-17",
+     "early": "2025-09-07",
+     "late": "2026-09-05"
+    },
+    "layer2": {
+     "date": "2026-02-16",
+     "early": "2025-07-07",
+     "late": "2026-09-29"
+    },
+    "layer2_cohort": {
+     "date": "2026-02-16",
+     "early": "2025-07-07",
+     "late": "2026-09-29"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 349
+   }
+  },
+  {
+   "esn": "FY-700793",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 205.5,
+   "stress_now": 0.972,
+   "cycles_since_last_visit": 3448,
+   "last_visit": "2022-08-09",
+   "candidates": {
+    "layer1": {
+     "date": "2025-07-21",
+     "early": "2024-09-29",
+     "late": "2026-09-01"
+    },
+    "layer2_static": {
+     "date": "2025-09-23",
+     "early": "2025-02-16",
+     "late": "2026-06-18"
+    },
+    "layer2": {
+     "date": "2025-08-23",
+     "early": "2025-01-01",
+     "late": "2026-04-14"
+    },
+    "layer2_cohort": {
+     "date": "2025-08-23",
+     "early": "2025-01-01",
+     "late": "2026-04-14"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 33
+   }
+  },
+  {
+   "esn": "FY-700806",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 173.8,
+   "stress_now": 0.972,
+   "cycles_since_last_visit": 646,
+   "last_visit": "2023-09-10",
+   "candidates": {
+    "layer1": {
+     "date": "2027-03-07",
+     "early": "2026-03-23",
+     "late": "2028-06-29"
+    },
+    "layer2_static": {
+     "date": "2027-06-24",
+     "early": "2026-10-09",
+     "late": "2028-05-07"
+    },
+    "layer2": {
+     "date": "2027-05-16",
+     "early": "2026-08-12",
+     "late": "2028-02-16"
+    },
+    "layer2_cohort": {
+     "date": "2027-05-16",
+     "early": "2026-08-12",
+     "late": "2028-02-16"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 70
+   }
+  },
+  {
+   "esn": "FY-700819",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 172.6,
+   "stress_now": 1.201,
+   "cycles_since_last_visit": 4429,
+   "last_visit": "2021-11-12",
+   "candidates": {
+    "layer1": {
+     "date": "2025-05-18",
+     "early": "2024-05-31",
+     "late": "2026-09-14"
+    },
+    "layer2_static": {
+     "date": "2024-10-13",
+     "early": "2024-03-23",
+     "late": "2025-06-22"
+    },
+    "layer2": {
+     "date": "2024-10-02",
+     "early": "2024-02-20",
+     "late": "2025-05-14"
+    },
+    "layer2_cohort": {
+     "date": "2024-10-02",
+     "early": "2024-02-20",
+     "late": "2025-05-14"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 228
+   }
+  },
+  {
+   "esn": "FY-700832",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 192.4,
+   "stress_now": 0.961,
+   "cycles_since_last_visit": 462,
+   "last_visit": "2023-10-20",
+   "candidates": {
+    "layer1": {
+     "date": "2026-12-14",
+     "early": "2026-02-01",
+     "late": "2028-02-21"
+    },
+    "layer2_static": {
+     "date": "2027-04-08",
+     "early": "2026-08-15",
+     "late": "2028-01-23"
+    },
+    "layer2": {
+     "date": "2027-03-02",
+     "early": "2026-06-22",
+     "late": "2027-11-10"
+    },
+    "layer2_cohort": {
+     "date": "2027-03-02",
+     "early": "2026-06-22",
+     "late": "2027-11-10"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 78
+   }
+  },
+  {
+   "esn": "FY-700845",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 190.5,
+   "stress_now": 0.987,
+   "cycles_since_last_visit": 545,
+   "last_visit": "2023-10-06",
+   "candidates": {
+    "layer1": {
+     "date": "2026-12-11",
+     "early": "2026-01-27",
+     "late": "2028-02-23"
+    },
+    "layer2_static": {
+     "date": "2027-02-27",
+     "early": "2026-07-11",
+     "late": "2027-12-09"
+    },
+    "layer2": {
+     "date": "2027-01-24",
+     "early": "2026-05-21",
+     "late": "2027-09-30"
+    },
+    "layer2_cohort": {
+     "date": "2027-01-24",
+     "early": "2026-05-21",
+     "late": "2027-09-30"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 44
+   }
+  },
+  {
+   "esn": "FY-700858",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 157.8,
+   "stress_now": 0.978,
+   "cycles_since_last_visit": 1090,
+   "last_visit": "2023-06-05",
+   "candidates": {
+    "layer1": {
+     "date": "2027-04-08",
+     "early": "2026-03-20",
+     "late": "2028-09-18"
+    },
+    "layer2_static": {
+     "date": "2027-07-27",
+     "early": "2026-10-18",
+     "late": "2028-07-08"
+    },
+    "layer2": {
+     "date": "2027-06-15",
+     "early": "2026-08-16",
+     "late": "2028-04-13"
+    },
+    "layer2_cohort": {
+     "date": "2027-06-15",
+     "early": "2026-08-16",
+     "late": "2028-04-13"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 68
+   }
+  },
+  {
+   "esn": "FY-700871",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 215.0,
+   "stress_now": 1.452,
+   "cycles_since_last_visit": 1033,
+   "last_visit": "2023-08-08",
+   "candidates": {
+    "layer1": {
+     "date": "2026-06-03",
+     "early": "2025-08-24",
+     "late": "2027-06-26"
+    },
+    "layer2_static": {
+     "date": "2025-07-16",
+     "early": "2025-03-06",
+     "late": "2025-12-25"
+    },
+    "layer2": {
+     "date": "2025-07-17",
+     "early": "2024-12-05",
+     "late": "2026-02-27"
+    },
+    "layer2_cohort": {
+     "date": "2025-07-17",
+     "early": "2024-12-05",
+     "late": "2026-02-27"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 321
+   }
+  },
+  {
+   "esn": "FY-700884",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 181.6,
+   "stress_now": 1.147,
+   "cycles_since_last_visit": 5000,
+   "last_visit": "2021-09-16",
+   "candidates": {
+    "layer1": {
+     "date": "2025-01-17",
+     "early": "2024-02-18",
+     "late": "2026-04-22"
+    },
+    "layer2_static": {
+     "date": "2024-08-11",
+     "early": "2024-01-19",
+     "late": "2025-04-20"
+    },
+    "layer2": {
+     "date": "2024-07-27",
+     "early": "2024-01-01",
+     "late": "2025-03-09"
+    },
+    "layer2_cohort": {
+     "date": "2024-07-27",
+     "early": "2024-01-01",
+     "late": "2025-03-09"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 174
+   }
+  },
+  {
+   "esn": "FY-700897",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 181.6,
+   "stress_now": 0.942,
+   "cycles_since_last_visit": 8005,
+   "last_visit": "2020-05-01",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-12-05"
+    },
+    "layer2_static": {
+     "date": "2024-04-04",
+     "early": "2024-01-01",
+     "late": "2025-02-13"
+    },
+    "layer2": {
+     "date": "2024-02-19",
+     "early": "2024-01-01",
+     "late": "2024-09-30"
+    },
+    "layer2_cohort": {
+     "date": "2024-02-19",
+     "early": "2024-01-01",
+     "late": "2024-09-30"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 19
+   }
+  },
+  {
+   "esn": "FY-700910",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 197.9,
+   "stress_now": 0.678,
+   "cycles_since_last_visit": 9570,
+   "last_visit": "2019-12-23",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-03-12"
+    },
+    "layer2_static": {
+     "date": "2024-06-05",
+     "early": "2024-01-01",
+     "late": "2025-07-30"
+    },
+    "layer2": {
+     "date": "2024-03-11",
+     "early": "2024-01-01",
+     "late": "2024-10-28"
+    },
+    "layer2_cohort": {
+     "date": "2024-03-11",
+     "early": "2024-01-01",
+     "late": "2024-10-28"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": true,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 40
+   }
+  },
+  {
+   "esn": "FY-700923",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 140.7,
+   "stress_now": 1.021,
+   "cycles_since_last_visit": 7627,
+   "last_visit": "2019-06-28",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-30",
+     "early": "2024-01-01",
+     "late": "2025-06-03"
+    },
+    "layer2_static": {
+     "date": "2024-01-30",
+     "early": "2024-01-01",
+     "late": "2024-12-19"
+    },
+    "layer2": {
+     "date": "2024-01-30",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    },
+    "layer2_cohort": {
+     "date": "2024-01-30",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": true,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 0
+   }
+  },
+  {
+   "esn": "FY-700936",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 166.9,
+   "stress_now": 0.922,
+   "cycles_since_last_visit": 1054,
+   "last_visit": "2023-06-23",
+   "candidates": {
+    "layer1": {
+     "date": "2027-02-08",
+     "early": "2026-02-10",
+     "late": "2028-06-23"
+    },
+    "layer2_static": {
+     "date": "2027-08-31",
+     "early": "2026-11-18",
+     "late": "2028-08-16"
+    },
+    "layer2": {
+     "date": "2027-07-12",
+     "early": "2026-09-10",
+     "late": "2028-05-12"
+    },
+    "layer2_cohort": {
+     "date": "2027-07-12",
+     "early": "2026-09-10",
+     "late": "2028-05-12"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 154
+   }
+  },
+  {
+   "esn": "FY-700949",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 222.5,
+   "stress_now": 1.285,
+   "cycles_since_last_visit": 5899,
+   "last_visit": "2021-10-17",
+   "candidates": {
+    "layer1": {
+     "date": "2024-07-08",
+     "early": "2024-01-01",
+     "late": "2025-07-18"
+    },
+    "layer2_static": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-07-06"
+    },
+    "layer2": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    },
+    "layer2_cohort": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": true,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 159
+   }
+  },
+  {
+   "esn": "FY-700962",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 160.3,
+   "stress_now": 1.0,
+   "cycles_since_last_visit": 3006,
+   "last_visit": "2022-06-10",
+   "candidates": {
+    "layer1": {
+     "date": "2026-03-22",
+     "early": "2025-03-09",
+     "late": "2027-08-25"
+    },
+    "layer2_static": {
+     "date": "2026-04-12",
+     "early": "2025-07-15",
+     "late": "2027-03-11"
+    },
+    "layer2": {
+     "date": "2026-03-08",
+     "early": "2025-05-21",
+     "late": "2026-12-24"
+    },
+    "layer2_cohort": {
+     "date": "2026-03-08",
+     "early": "2025-05-21",
+     "late": "2026-12-24"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 14
+   }
+  },
+  {
+   "esn": "FY-700975",
+   "customer": "Customer B (fictional)",
+   "cycles_per_month": 148.4,
+   "stress_now": 1.171,
+   "cycles_since_last_visit": 8377,
+   "last_visit": "2019-04-21",
+   "candidates": {
+    "layer1": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-12-05"
+    },
+    "layer2_static": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-01-31"
+    },
+    "layer2": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    },
+    "layer2_cohort": {
+     "date": "2024-01-31",
+     "early": "2024-01-01",
+     "late": "2024-09-11"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": true,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 0
+   }
+  },
+  {
+   "esn": "FY-700988",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 151.7,
+   "stress_now": 0.961,
+   "cycles_since_last_visit": 5983,
+   "last_visit": "2020-09-19",
+   "candidates": {
+    "layer1": {
+     "date": "2024-09-17",
+     "early": "2024-01-01",
+     "late": "2026-03-22"
+    },
+    "layer2_static": {
+     "date": "2025-02-21",
+     "early": "2024-04-27",
+     "late": "2026-02-24"
+    },
+    "layer2": {
+     "date": "2025-01-04",
+     "early": "2024-02-18",
+     "late": "2025-11-21"
+    },
+    "layer2_cohort": {
+     "date": "2025-01-04",
+     "early": "2024-02-18",
+     "late": "2025-11-21"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": true,
+    "layer1_vs_layer2_days_apart": 109
+   }
+  },
+  {
+   "esn": "FY-701001",
+   "customer": "Customer C (fictional)",
+   "cycles_per_month": 151.4,
+   "stress_now": 1.061,
+   "cycles_since_last_visit": 2530,
+   "last_visit": "2022-08-11",
+   "candidates": {
+    "layer1": {
+     "date": "2026-08-12",
+     "early": "2025-07-08",
+     "late": "2028-02-15"
+    },
+    "layer2_static": {
+     "date": "2026-07-24",
+     "early": "2025-10-28",
+     "late": "2027-06-18"
+    },
+    "layer2": {
+     "date": "2026-06-22",
+     "early": "2025-09-05",
+     "late": "2027-04-07"
+    },
+    "layer2_cohort": {
+     "date": "2026-06-22",
+     "early": "2025-09-05",
+     "late": "2027-04-07"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 51
+   }
+  },
+  {
+   "esn": "FY-701014",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 208.4,
+   "stress_now": 1.079,
+   "cycles_since_last_visit": 761,
+   "last_visit": "2023-09-12",
+   "candidates": {
+    "layer1": {
+     "date": "2026-08-09",
+     "early": "2025-10-22",
+     "late": "2027-09-14"
+    },
+    "layer2_static": {
+     "date": "2026-07-02",
+     "early": "2025-12-23",
+     "late": "2027-02-22"
+    },
+    "layer2": {
+     "date": "2026-06-11",
+     "early": "2025-10-30",
+     "late": "2027-01-22"
+    },
+    "layer2_cohort": {
+     "date": "2026-06-11",
+     "early": "2025-10-30",
+     "late": "2027-01-22"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 59
+   }
+  },
+  {
+   "esn": "FY-701027",
+   "customer": "Customer A (fictional)",
+   "cycles_per_month": 171.4,
+   "stress_now": 0.846,
+   "cycles_since_last_visit": 3101,
+   "last_visit": "2022-06-30",
+   "candidates": {
+    "layer1": {
+     "date": "2026-01-12",
+     "early": "2025-01-23",
+     "late": "2027-05-14"
+    },
+    "layer2_static": {
+     "date": "2026-12-10",
+     "early": "2026-02-07",
+     "late": "2027-12-23"
+    },
+    "layer2": {
+     "date": "2026-10-09",
+     "early": "2025-11-18",
+     "late": "2027-08-30"
+    },
+    "layer2_cohort": {
+     "date": "2026-10-09",
+     "early": "2025-11-18",
+     "late": "2027-08-30"
+    }
+   },
+   "cohort_level": "fleet",
+   "cohort_n": 0,
+   "flags": {
+    "overdue": false,
+    "stress_out_of_range": false,
+    "no_visit_recorded": false,
+    "layer1_vs_layer2_days_apart": 270
+   }
+  }
+ ]
+}
