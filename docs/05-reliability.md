@@ -65,9 +65,9 @@ $env:SVF_SCENARIO_FILE = "C:\path\to\scenario.json"
 python -m streamlit run app.py
 ```
 
-Set the same environment variables in the MCP client's server configuration. The selected health source's measured RMSE or assumed synthetic spread overrides any `rul_rmse` in the file. The app initializes from shared
-assumptions; changing that file during an existing UI session may require clearing widget
-state/restarting the session. UI sliders retain their documented allowed ranges.
+Set the same environment variables in the MCP client's server configuration. The selected health source's measured RMSE or assumed synthetic spread overrides any `rul_rmse` in the file. The app initializes from shared assumptions and resets its widgets when the shared file changes.
+Fractional utilisation and health parameters retain their precision. Integer slider bounds
+expand to include imported values; float parameters and the build goal use number inputs.
 
 ## Reproducible deployment
 
@@ -83,3 +83,8 @@ Use only trusted model files. Retraining is explicit with `python -m svf.rul_mod
 
 The optional research health model remains a NASA simulation demo; default public mode uses authored fixtures. Its simulated-to-flight-cycle multiplier
 is an assumption; these fixes do not validate it for operational engine maintenance.
+
+## Follow-up release review
+
+See [release review](RELEASE_REVIEW.md) for the verified rounding, scenario import,
+copilot context, grading and error-handling fixes after the initial public release.

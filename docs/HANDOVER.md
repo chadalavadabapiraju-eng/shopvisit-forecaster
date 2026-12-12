@@ -73,3 +73,9 @@ This portfolio demonstrates planning logic, interface design, agent tools and ev
 It is not validated for operational maintenance decisions. It forecasts each engine's
 next visit only; confidence calibration, recurring visits, slot optimization, real quotes,
 authentication and production monitoring are future work.
+
+## Subsequent review
+
+See [RELEASE_REVIEW.md](RELEASE_REVIEW.md) before the next release. The original video
+records the initial public version; the workflow still applies, but fractional assumptions
+now use number inputs and external scenario changes reset the controls automatically.
