@@ -61,8 +61,8 @@ class WalkForwardTests(unittest.TestCase):
         p = self.res["predictions"]
         self.assertEqual(sorted(p.plan_date.dt.year.unique()), [2023, 2024, 2025])
         self.assertEqual(set(p.version), set(W.VERSIONS))
-        self.assertEqual(len(p), 3 * 3 * len(self.data["Engines"]))
-        self.assertEqual(len(self.res["summary"]), 9)
+        self.assertEqual(len(p), 3 * len(W.VERSIONS) * len(self.data["Engines"]))
+        self.assertEqual(len(self.res["summary"]), 3 * len(W.VERSIONS))
 
     def test_no_peeking_at_data_from_the_checkpoint_onward(self):
         for year in (3, 4, 5):
@@ -102,7 +102,7 @@ class WalkForwardTests(unittest.TestCase):
 
     def test_windows_are_ordered_and_overdue_engines_are_predicted_soon(self):
         p = self.res["predictions"]
-        self.assertTrue((p.window_early <= p.predicted).all())
+        self.assertTrue(((p.window_early <= p.predicted) & (p.predicted <= p.window_late)).all())
         self.assertTrue((p.window_early <= p.window_late).all())
         over = p[p.overdue & (p.version != "layer1")]
         self.assertTrue(((over.predicted - over.plan_date).dt.days <= W.OVERDUE_DAYS + 1).all())

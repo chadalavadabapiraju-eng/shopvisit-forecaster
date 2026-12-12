@@ -157,3 +157,18 @@ def load_frozen(path: Path = DATA_PATH, verify: bool = True) -> dict[str, pd.Dat
         if data_hash(data) != expected:
             raise ValueError(f"{path.name} does not match its recorded checksum: the frozen data was changed")
     return data
+
+
+def asof_view(data: dict[str, pd.DataFrame], year_index: int) -> dict[str, pd.DataFrame]:
+    """Only what was recorded before the start of Year ``year_index``.
+
+    Visits dated on or after the checkpoint and EngineYears from that year onward are dropped.
+    Engines (static attributes and the pre-Year-1 state) is known at any time. Every predictor
+    must read through this view, never the full workbook. The frozen file records the event
+    date only, so the event date is used as the recorded-on date; real data should carry a
+    separate recorded-on column and filter on it.
+    """
+    t = year_start(year_index)
+    v, ey = data["Visits"], data["EngineYears"]
+    return {"Engines": data["Engines"].copy(), "Visits": v[v["visit_date"] < t].reset_index(drop=True),
+            "EngineYears": ey[ey["year"] < year_index].reset_index(drop=True)}

@@ -15,6 +15,9 @@ Three versions are produced at every checkpoint:
 * ``layer2``        learned every year: the same model refitted on all data recorded so far,
                     i.e. the correction carried into the next year, with prediction windows
                     widened to the error spread observed in earlier years.
+* ``layer2_cohort`` layer2 plus a nested categorical cohort adjustment (``svf/cohort.py``),
+                    used only when a pre-declared cohort definition beats the base model
+                    out-of-time on the last recorded year; otherwise identical to ``layer2``.
 
 Comparing ``layer2`` with ``layer2_static`` shows whether yearly correction helps. A bias
 shift from past deviations is deliberately NOT used: the deviations of removals that happened
@@ -34,11 +37,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .fiveyear import N_YEARS, FIRST_YEAR, year_start
+from . import cohort
+from .fiveyear import N_YEARS, FIRST_YEAR, asof_view, year_start
 from .predlog import PredictionLog
 
 Z80 = 1.2816
-VERSIONS = ("layer1", "layer2_static", "layer2")
+VERSIONS = ("layer1", "layer2_static", "layer2", "layer2_cohort")
 FIRST_CHECKPOINT = 3  # predict from Year 3, using Years 1-2
 OVERDUE_DAYS = 30     # an engine already past its expected life is predicted this soon
 
@@ -67,7 +71,6 @@ def _segments(last: pd.Timestamp, t: pd.Timestamp, stress_by_year: dict[int, flo
     """Yield (months, stress) pieces between the last visit and the checkpoint."""
     cur = last
     while cur < t:
-        ys = pd.Timestamp(year=cur.year, month=1, day=1)
         end = min(t, pd.Timestamp(year=cur.year + 1, month=1, day=1))
         s = s_pre if cur.year < FIRST_YEAR else stress_by_year[cur.year - FIRST_YEAR + 1]
         yield (end - cur).days / 30.4, s
@@ -83,19 +86,27 @@ def predict_checkpoint(data: dict[str, pd.DataFrame], year_index: int, emp_sd_da
     current fit is used for both.
     """
     t = year_start(year_index)
-    visits = data["Visits"][data["Visits"]["visit_date"] < t]
-    ey = data["EngineYears"][data["EngineYears"]["year"] < year_index]
+    view = asof_view(data, year_index)  # the ONLY data a prediction may read
+    visits, ey, engines = view["Visits"], view["EngineYears"], view["Engines"]
     fit = _fit(visits, emp_sd_days)
     sf = static_fit or fit
+    choice = cohort.choose(visits, engines, t)
+    last_ws = visits.sort_values("visit_date").groupby("esn")["workscope"].last()
+    vals = {e.esn: {"customer": e.customer, "util_band": cohort.util_band(e.cycles_per_month),
+                    "prev_workscope": last_ws.get(e.esn, "unknown")} for e in engines.itertuples()}
+    adj = cohort.engine_adjustments(choice, visits, engines, fit.a, fit.b, vals)
     rows = []
-    for e in data["Engines"].itertuples():
+    for e in engines.itertuples():
         past = visits[visits["esn"] == e.esn]["visit_date"]
         last = past.max() if len(past) else pd.Timestamp(e.prev_visit_date)
         sy = dict(zip(ey[ey["esn"] == e.esn]["year"], ey[ey["esn"] == e.esn]["avg_stress"]))
         cpm = float(e.cycles_per_month)
         cslsv = cpm * (t - last).days / 30.4
         s_now = sy[year_index - 1]
-        row = {"esn": e.esn, "plan_date": t, "last_visit": last, "cslsv": round(cslsv), "stress_now": s_now}
+        a_log, level, n_c = adj[e.esn]
+        row = {"esn": e.esn, "plan_date": t, "last_visit": last, "cslsv": round(cslsv), "stress_now": s_now,
+               "cohort_name": choice.name or "none", "cohort_level": level, "cohort_n": n_c,
+               "cohort_adj": round(a_log, 4)}
 
         def at(c):
             return t + pd.Timedelta(days=max(0.0, c) / cpm * 30.4)
@@ -104,18 +115,20 @@ def predict_checkpoint(data: dict[str, pd.DataFrame], year_index: int, emp_sd_da
         # layer 1: mean interval in cycles
         l1_left = fit.mean_interval - cslsv
         s1 = np.exp(Z80 * fit.sd_log_raw)
-        out = {"layer1": (at(max(l1_left, floor)), at(fit.mean_interval / s1 - cslsv), at(fit.mean_interval * s1 - cslsv),
+        d1 = at(max(l1_left, floor))
+        out = {"layer1": (d1, min(at(fit.mean_interval / s1 - cslsv), d1), max(at(fit.mean_interval * s1 - cslsv), d1),
                           l1_left <= 0)}
         # layer 2: wear budget exp(a) at stress 1.0 and slope b; static uses the old parameters
-        for ver, f in (("layer2_static", sf), ("layer2", fit)):
+        for ver, f in (("layer2_static", sf), ("layer2", fit), ("layer2_cohort", fit)):
             wear = sum(m * cpm * s ** -f.b for m, s in _segments(last, t, sy, float(e.stress_pre)))
-            rate, budget, spread = s_now ** -f.b, np.exp(f.a), np.exp(Z80 * f.sd_log)
+            rate, spread = s_now ** -f.b, np.exp(Z80 * f.sd_log)
+            budget = np.exp(f.a + (a_log if ver == "layer2_cohort" else 0.0))
             left = (budget - wear) / rate
             d, lo, hi = at(max(left, floor)), at((budget / spread - wear) / rate), at((budget * spread - wear) / rate)
-            if ver == "layer2" and np.isfinite(fit.emp_sd_days):  # widen to the observed error spread
+            if ver in ("layer2", "layer2_cohort") and np.isfinite(fit.emp_sd_days):  # widen to the observed error spread
                 half = max((hi - lo).days / 2, Z80 * fit.emp_sd_days)
                 lo, hi = d - pd.Timedelta(days=half), d + pd.Timedelta(days=half)
-            out[ver] = (d, lo, hi, left <= 0)
+            out[ver] = (d, min(lo, d), max(hi, d), left <= 0)  # an overdue engine's window must still hold its date
         for ver, (d, lo, hi, over) in out.items():
             rows.append({**row, "version": ver, "predicted": d.normalize(), "window_early": max(lo, t).normalize(),
                          "window_late": hi.normalize(), "overdue": bool(over)})
@@ -179,7 +192,9 @@ def run(data: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
         all_preds.append(preds)
         all_scored.append(scored)
         summaries.append(summarise(scored, y))
-        models.append({"year": y, "data_through": year_start(y) - pd.Timedelta(days=1), **fit.__dict__})
+        ch = cohort.choose(asof_view(data, y)["Visits"], data["Engines"], year_start(y))
+        models.append({"year": y, "data_through": year_start(y) - pd.Timedelta(days=1), **fit.__dict__,
+                       "cohort_choice": ch.name or "none", "cohort_reason": ch.reason})
     return {"predictions": pd.concat(all_preds, ignore_index=True), "scored": pd.concat(all_scored, ignore_index=True),
             "summary": pd.concat(summaries, ignore_index=True), "models": pd.DataFrame(models)}
 

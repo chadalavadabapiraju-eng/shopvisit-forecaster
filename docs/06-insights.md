@@ -124,3 +124,42 @@ shifting dates by it is unreliable and made Year 4 worse in a trial. It is not u
 
 Outputs: `reports/walkforward_results.xlsx` (Summary, Models, PredictionsScored, README) and
 the append-only prediction log. Run it with `python scripts/run_walkforward.py`.
+
+## 7. As-of case files, grain checks and the nested cohort layer (`svf/casefile.py`, `svf/cohort.py`)
+
+This is the coordinator: **code, not a model**. It decides nothing; it assembles, checks and
+records.
+
+- **Grain and joins.** Dates are one row per (engine, checkpoint); structure risk is one row
+  per (engine, position, checkpoint). `check_grain` fails on missing, null or duplicate keys;
+  `safe_merge` fails on key fan-out or any change in row count. The structure grain is declared
+  but the frozen workbook has no part-master or log-card sheets, so only the date case file is built from it.
+- **As-of.** `asof_view` keeps only visits dated before the checkpoint and earlier years' stress.
+  Predictors read only that view. Tests show that corrupting everything after a checkpoint
+  leaves the case file byte-identical. The frozen file records the event date only, so the event date stands
+  in for the recorded-on date; real data should carry a separate recorded-on column.
+- **Case file.** Per engine: features, the candidate dates and windows of each layer side by side
+  (never averaged), flags (overdue, stress outside the trained range, no visit recorded, how far
+  layers disagree) and provenance. `manifest` hashes the data seen, the code and the case file.
+  Outcomes (`sealed_outcomes`) live apart and are held by the scorer only.
+- **Cohort layer.** Candidate columns are fixed in advance: customer, utilisation band, previous
+  workscope, and customer x utilisation. At each checkpoint the last recorded year is held out:
+  cohort adjustments learned on the older data are applied to it, and a definition is kept only if
+  it lowers the error by at least 5%. A cohort is used only with at least 15 cases, otherwise the
+  prediction falls back to its coarser level and then to the fleet; adjustments are shrunk toward zero.
+  The level used is reported on every row. The version is `layer2_cohort`.
+
+**Result on the frozen history:** no cohort definition earned a place in any year (best gains
+0.0%, 0.2% and 1.9%), so `layer2_cohort` equals `layer2` there. That is the correct answer, because
+the generator has no cohort effect. A test plants a Customer A effect (intervals 30% shorter): the
+layer then selects it, moves Customer A dates earlier and the others later.
+
+**Nothing already predicted changed.** A test hashes every Year 3-5 date from `layer1`,
+`layer2_static` and `layer2` and requires the value recorded before this layer existed.
+One defect was fixed on the way: for engines already past their expected life, a window could end
+before its own point date. Windows now always contain the date (4 of the first 720 rows; the one visible effect is layer2_static's Year 4 window hit rate, 0.83 to 0.87);
+no date changed.
+
+**Not built yet:** the judging session. The case files, manifests and sealed outcomes are the
+interface it will use, and it should be kept only if it beats a fixed rule (such as the median
+of the candidates) in the walk-forward years.
