@@ -7,7 +7,13 @@ Python calculates the plan. An optional Claude copilot explains it. Six read-onl
 tools let an agent query the same scenario. The default app uses a fictional fleet and
 **authored synthetic health fixtures**, and runs without an API key or external dataset.
 
-[Watch the narrated demo](docs/demo.mp4) · [Quick workflow](docs/QUICKSTART.md) · [Handover](docs/HANDOVER.md) · [Spend, structure risk & prediction log](docs/06-insights.md) · [Architecture](docs/04-architecture.md)
+[Watch the updated narrated demo](docs/demo-updated.mp4) · [Design and user guide](docs/DESIGN-GUIDE.pdf) · [Synthetic data pack](docs/demo-data.zip) · [Quick workflow](docs/QUICKSTART.md) · [Spend, structure risk & prediction log](docs/06-insights.md)
+
+The updated video covers all ten tabs using actual app screenshots and English synthetic
+narration. It is an edited still-screen walkthrough; no live AI response was recorded.
+The [design guide source](docs/DESIGN-GUIDE.md) includes review findings, AI roles and
+the prediction-audit fixes and remaining deployment work. Regenerate the practice data pack with
+`python scripts/export_demo_data.py` in synthetic mode.
 
 ![App overview](docs/screenshot.png)
 

@@ -47,6 +47,13 @@ scenario ranges, not calibrated intervals.
 SQLite file `var/prediction_log.sqlite` (not committed). `predictions` is append-only
 (database triggers block updates and deletes); `outcomes` records what happened.
 
+Prediction identity includes the scenario and full date/window/probability payload.
+Changed windows or probabilities are retained even when the point date is unchanged.
+Existing logs migrate atomically, preserving IDs and outcomes; legacy full inputs cannot
+be recovered. Corrections append timestamped, immutable `outcome_history` revisions and
+update the current outcome in one transaction. The tab exposes scenario manifests and
+revision history. Summaries and calibration separate scenarios and outcome sources.
+
 - Shop-visit date: correct if the actual induction falls inside the predicted window;
   error in days from the predicted date.
 - Structure finding: correct if (probability >= 0.5) matches the finding; Brier score.
@@ -89,6 +96,13 @@ scenario, then "Simulate outcomes". Both layers are scored against the same fabr
 "reality" (authored truth plus noise), so the layer-2 advantage under high stress is built
 in. With real outcomes, record them with `record_visit_outcome` and compare hit rate and
 mean date error per model version in the summary.
+
+Stress logs persist the full analysis identity (baseline, engine ratings and module
+multipliers) and synthetic truth for both layers. Simulation uses each stored scenario's
+truth after reopening the app; current widget or chat state cannot reassign it. Fabricated
+events are reused across model versions of the same scenario. Logged baseline finding
+controls also receive their own analysis identity. This is demo scoring, not independent
+operational accuracy evidence.
 
 ## 6. Walk-forward test on a frozen five-year history (`svf/fiveyear.py`, `svf/walkforward.py`)
 
@@ -160,9 +174,8 @@ One defect was fixed on the way: for engines already past their expected life, a
 before its own point date. Windows now always contain the date (4 of the first 720 rows; the one visible effect is layer2_static's Year 4 window hit rate, 0.83 to 0.87);
 no date changed.
 
-**Not built yet:** the judging session. The case files, manifests and sealed outcomes are the
-interface it will use, and it should be kept only if it beats a fixed rule (such as the median
-of the candidates) in the walk-forward years.
+The subsequent judging session uses these case files and manifests. Its completed
+experiment and decision not to adopt the judge are described in section 8 below.
 
 ## 8. The judge session (`svf/judge.py`, `scripts/score_judge.py`)
 

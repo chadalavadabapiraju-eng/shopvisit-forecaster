@@ -14,7 +14,7 @@ import streamlit as st
 from svf import copilot
 from svf.fleet import ENGINE_TYPE, OPERATOR
 from svf.forecast import Params, params_dict, spare_coverage
-from svf.service import build_snapshot, default_plan_date, default_params, sync_chat_scenario, scenario_id
+from svf.service import build_snapshot, default_plan_date, default_params, sync_chat_scenario, scenario_id, analysis_scenario
 from svf.rul_model import SENSOR_LABELS
 from svf.health import health_source, health_bundle, health_features
 from svf import damage, fiveyear, savings, stress, walkforward
@@ -380,9 +380,11 @@ with tab_stress:
     st.download_button("Download stress scenario (CSV)", scen.to_csv(index=False), "stress_scenario.csv", "text/csv")
     if st.button("Log layer 1 and layer 2 predictions"):
         a = PredictionLog()
-        n1 = a.log_plan(fc, today, "layer1-computation-v1", snapshot.scenario_id)
-        n2 = a.log_plan(stress.as_forecast(scen), today, "layer2-stress-v1", snapshot.scenario_id)
-        st.session_state["stress_truth"] = stress.simulate_true_dates(fc, ratings)
+        stress_id, stress_manifest = analysis_scenario(snapshot.scenario_id, ratings=ratings, module_multipliers=mod_mult)
+        truth = stress.simulate_true_dates(fc, ratings)
+        n1 = a.log_plan(fc, today, "layer1-computation-v1", stress_id, manifest=stress_manifest, truth_dates=truth)
+        n2 = a.log_plan(stress.as_forecast(scen), today, "layer2-stress-v1", stress_id,
+                        manifest=stress_manifest, truth_dates=truth)
         a.close()
         st.success(f"Logged {n1} layer-1 and {n2} layer-2 prediction(s) (repeats are ignored). "
                    "Open the Prediction log tab to score them.")
@@ -442,13 +444,15 @@ with tab_log:
                "var/prediction_log.sqlite (not committed).")
     plog = PredictionLog()
     if st.button("Log this plan's predictions"):
-        added = plog.log_plan(fc, today, "rules-v1", snapshot.scenario_id,
-                              pred_ops)
+        log_id, log_manifest = analysis_scenario(snapshot.scenario_id, finding_threshold=thr, minimum_inductions=min_n)
+        added = plog.log_plan(fc, today, "rules-v1", log_id, pred_ops, manifest=log_manifest)
         st.success(f"{added} new prediction(s) logged (repeats are ignored).")
     if st.button("Simulate outcomes (demo only)"):
-        n_sim = plog.simulate_outcomes(truth_dates=st.session_state.get("stress_truth"))
+        n_sim = plog.simulate_outcomes()
         st.warning(f"{n_sim} FABRICATED outcome(s) written, tagged 'simulated'. They show the mechanism, "
                    "not real accuracy.")
+    st.caption("Simulation uses each logged scenario's persisted inputs and synthetic truth. "
+               "Scenarios are scored separately; outcome corrections retain their prior revisions.")
     st.subheader("Accuracy summary")
     st.dataframe(plog.summary(), hide_index=True, width="stretch")
     st.subheader("Calibration of finding probabilities")
@@ -457,6 +461,9 @@ with tab_log:
     st.dataframe(plog.deviations(), hide_index=True, width="stretch")
     with st.expander("All predictions"):
         st.dataframe(plog.table(), hide_index=True, width="stretch")
+    with st.expander("Scenario inputs and outcome revision history"):
+        st.dataframe(plog.scenarios(), hide_index=True, width="stretch")
+        st.dataframe(plog.history(), hide_index=True, width="stretch")
     plog.close()
 
 # ---------------- Model & method ----------------

@@ -7,6 +7,32 @@ from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
 
 class AppTests(unittest.TestCase):
+    def test_stress_logging_keeps_scenarios_separate_and_does_not_reuse_session_truth(self):
+        from svf.predlog import PredictionLog
+        with tempfile.TemporaryDirectory() as tmp:
+            path = str(Path(tmp) / "audit.sqlite")
+            with patch.dict(os.environ, {"SVF_PLAN_DATE": "2026-11-15", "SVF_SCENARIO_FILE": "",
+                                         "SVF_HEALTH_SOURCE": "synthetic", "SVF_PREDICTION_LOG": path}):
+                app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=60).run()
+                def click(label):
+                    next(b for b in app.button if b.label == label).click().run()
+                    self.assertEqual(len(app.exception), 0, str(app.exception))
+                click("Log layer 1 and layer 2 predictions")
+                next(s for s in app.slider if s.label.startswith("Fleet-wide stress change")).set_value(1.2).run()
+                click("Log layer 1 and layer 2 predictions")
+                # A stale value from the previous app version must have no influence.
+                app.session_state["stress_truth"] = {"DEMO-890100": "1900-01-01"}
+                click("Simulate outcomes (demo only)")
+                log = PredictionLog(path)
+                try:
+                    self.assertEqual(len(log.table()), 80)
+                    self.assertEqual(log.table().scenario_id.nunique(), 2)
+                    self.assertEqual(len(log.history()), 80)
+                    self.assertNotIn("1900-01-01", set(log.table().observed))
+                    self.assertTrue(log.table().groupby(["scenario_id", "subject"])["observed"].nunique().eq(1).all())
+                finally:
+                    log.close()
+
     def test_app_loads_and_changed_assumptions_clear_chat(self):
         with patch.dict(os.environ, {"SVF_PLAN_DATE": "2026-11-15", "SVF_SCENARIO_FILE": ""}):
             app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=45).run()

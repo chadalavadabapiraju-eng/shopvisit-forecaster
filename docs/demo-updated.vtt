@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.193
+This is the updated Engine Shop Visit Forecaster. It explores engine removals, maintenance costs and spare coverage. We will follow the real application,
+
+00:00:08.193 --> 00:00:16.386
+including the features added in the Claude branch. Every asset and operating record shown here is fictional.
+
+00:00:16.386 --> 00:00:25.727
+Start in the sidebar. Set the planning date, utilisation, temperature margin floor and life limited part buffer. The build goal controls part replacement at the
+
+00:00:25.727 --> 00:00:35.067
+visit. Expand Spares and shop for turnaround and available engines. This walkthrough uses the fixed date shown in the data pack.
+
+00:00:35.067 --> 00:00:44.455
+The fleet plan combines three removal constraints: temperature margin, part life and the health scenario. The earliest one wins. Review the reason, workscope
+
+00:00:44.455 --> 00:00:53.843
+and cost band, then use Download plan to export a CSV. The public health values are authored fixtures, not a trained health model.
+
+00:00:53.843 --> 00:01:03.116
+Open Calendar to see clustered removals, annual budget ranges and spare coverage. Coverage extends through the last planned turnaround. More spares improve
+
+00:01:03.116 --> 00:01:12.389
+coverage; they do not change the underlying wear forecast. These are each engine's next visits, rather than a complete repeated maintenance schedule.
+
+00:01:12.389 --> 00:01:21.410
+Engine detail traces a forecast back to its inputs. Compare the competing constraints, examine the temperature trend and inspect life remaining on each part.
+
+00:01:21.410 --> 00:01:30.430
+Replacement flags use exact remaining cycles. The early and late dates are scenario ranges, not calibrated confidence intervals.
+
+00:01:30.430 --> 00:01:39.583
+Spend versus last year compares customers and planning levers. A customer without a visit last year may use its three year average as reference. Read the effect
+
+00:01:39.583 --> 00:01:48.736
+and risk columns. Moving a visit outside twelve months can defer spend without eliminating it. None of these figures establishes airline savings.
+
+00:01:48.736 --> 00:01:57.509
+Structure risk uses synthetic inspection cards to identify frequent findings. Read the sample size and probability range with each flag. The next induction
+
+00:01:57.509 --> 00:02:06.282
+table suggests work to prepare. A flag shows an association in these generated records, not the physical cause of damage.
+
+00:02:06.282 --> 00:02:13.086
+In Stress scenarios, we changed the fleet multiplier from one to one point two. The learned layer adjusts wear driven dates and ranks structure inspection
+
+00:02:13.086 --> 00:02:19.889
+priorities. Hard part life limits still cap the result. The synthetic generator deliberately contains a stress effect, so learning it demonstrates the
+
+00:02:19.889 --> 00:02:26.692
+mechanism, not real engine behaviour.
+
+00:02:26.692 --> 00:02:34.357
+We logged twenty predictions for each layer, then selected Simulate outcomes in the Prediction log. These forty outcomes are fabricated and labeled simulated.
+
+00:02:34.357 --> 00:02:42.022
+Each scenario now saves its stress inputs and synthetic truth, so reopening the app cannot mix scenarios. Changed windows and probabilities remain separate
+
+00:02:42.022 --> 00:02:49.687
+predictions. Outcome corrections retain timestamped revision history.
+
+00:02:49.687 --> 00:02:56.892
+The Walk forward tab uses a separate frozen history of eighty fictional engines. At each checkpoint, only earlier years are available for training. Compare the
+
+00:02:56.892 --> 00:03:04.098
+historical baseline, stress, cohort and survival versions. The recorded language model judge failed its improvement rule and was not adopted. Passing code
+
+00:03:04.098 --> 00:03:11.303
+checks does not guarantee useful predictions.
+
+00:03:11.303 --> 00:03:19.491
+The previously scored sealed synthetic fleet gives an honest mixed result. Survival improved twelve month removal probability: Brier score fell from zero point
+
+00:03:19.491 --> 00:03:27.679
+one zero four to zero point zero eight four. Date error increased from about one hundred twenty two to one hundred thirty three days. Calibrated window coverage
+
+00:03:27.679 --> 00:03:35.868
+was seventy one percent, below the nominal eighty percent. The holdout was not rescored for this video.
+
+00:03:35.868 --> 00:03:42.849
+The optional copilot explains the baseline Python forecast. It does not generate the maintenance calculations, and it is not automatically connected to every
+
+00:03:42.849 --> 00:03:49.831
+research scenario. Here the application asks for an Anthropic key. No live answer is invented. Six read only MCP tools also expose the shared baseline plan to
+
+00:03:49.831 --> 00:03:56.813
+an agent.
+
+00:03:56.813 --> 00:04:03.721
+Open the supplied demo data zip. Start with the twenty row fleet CSV, join part and temperature records by engine serial number, then inspect the visit ledger
+
+00:04:03.721 --> 00:04:10.630
+and log cards. The pack includes a data dictionary, scenario assumptions, checksums and the unchanged five year development workbook. It deliberately excludes
+
+00:04:10.630 --> 00:04:17.538
+the spent sealed holdout.
+
+00:04:17.538 --> 00:04:25.923
+The refreshed review passed one hundred twenty eight tests, with four optional NASA tests skipped, and two hundred mock harness checks. Eleven regressions cover
+
+00:04:25.923 --> 00:04:34.308
+the new audit and scenario fixes. Share this as a synthetic data portfolio and research demo. Use the design guide for all ten tabs, AI roles and limitations.
+
+00:04:34.308 --> 00:04:42.693
+Before operational use, validate independent data and test a secured hosted deployment.
