@@ -28,6 +28,11 @@ class AppTests(unittest.TestCase):
                     self.assertEqual(len(log.table()), 80)
                     self.assertEqual(log.table().scenario_id.nunique(), 2)
                     self.assertEqual(len(log.history()), 80)
+                    for manifest_json in log.scenarios().manifest_json:
+                        controls = json.loads(manifest_json)["controls"]
+                        self.assertEqual(controls["planning_date"], "2026-11-15")
+                        self.assertEqual(controls["health_source"], "synthetic")
+                        self.assertEqual(controls["baseline_parameters"]["build_goal_cycles"], 10000)
                     self.assertNotIn("1900-01-01", set(log.table().observed))
                     self.assertTrue(log.table().groupby(["scenario_id", "subject"])["observed"].nunique().eq(1).all())
                 finally:

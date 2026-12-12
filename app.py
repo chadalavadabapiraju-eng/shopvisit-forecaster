@@ -380,7 +380,9 @@ with tab_stress:
     st.download_button("Download stress scenario (CSV)", scen.to_csv(index=False), "stress_scenario.csv", "text/csv")
     if st.button("Log layer 1 and layer 2 predictions"):
         a = PredictionLog()
-        stress_id, stress_manifest = analysis_scenario(snapshot.scenario_id, ratings=ratings, module_multipliers=mod_mult)
+        stress_id, stress_manifest = analysis_scenario(
+            snapshot.scenario_id, planning_date=str(today), baseline_parameters=params_dict(p),
+            health_source=snapshot.source, ratings=ratings, module_multipliers=mod_mult)
         truth = stress.simulate_true_dates(fc, ratings)
         n1 = a.log_plan(fc, today, "layer1-computation-v1", stress_id, manifest=stress_manifest, truth_dates=truth)
         n2 = a.log_plan(stress.as_forecast(scen), today, "layer2-stress-v1", stress_id,
@@ -444,7 +446,9 @@ with tab_log:
                "var/prediction_log.sqlite (not committed).")
     plog = PredictionLog()
     if st.button("Log this plan's predictions"):
-        log_id, log_manifest = analysis_scenario(snapshot.scenario_id, finding_threshold=thr, minimum_inductions=min_n)
+        log_id, log_manifest = analysis_scenario(
+            snapshot.scenario_id, planning_date=str(today), baseline_parameters=params_dict(p),
+            health_source=snapshot.source, finding_threshold=thr, minimum_inductions=min_n)
         added = plog.log_plan(fc, today, "rules-v1", log_id, pred_ops, manifest=log_manifest)
         st.success(f"{added} new prediction(s) logged (repeats are ignored).")
     if st.button("Simulate outcomes (demo only)"):
