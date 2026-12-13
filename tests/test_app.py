@@ -7,6 +7,38 @@ from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
 
 class AppTests(unittest.TestCase):
+    def test_engine_support_confirms_persists_and_reloads_reservations(self):
+        import pandas as pd
+        from dataclasses import replace
+        from datetime import timedelta
+        from svf import support
+        from svf.service import build_snapshot
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "support.json"
+            with patch.dict(os.environ, {"SVF_PLAN_DATE": "2026-11-15", "SVF_SCENARIO_FILE": "",
+                                         "SVF_HEALTH_SOURCE": "synthetic", "SVF_SUPPORT_FILE": str(path)}):
+                snap = build_snapshot()
+                records = support.demo_config(snap.forecast, snap.today)
+                revision = support.save_config(path, records, None)
+                app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=90).run()
+                def plan_frame():
+                    self.assertEqual(len(app.exception), 0, str(app.exception))
+                    return next(d.value for d in app.dataframe if "allocated_esn" in d.value.columns)
+                self.assertEqual(plan_frame().query("obligation == 'specific'").iloc[0].status, "gap")
+                records["leases"] = [replace(records["leases"][0], return_date=
+                    pd.Timestamp(snap.forecast.iloc[0].sv_date_early).date()-timedelta(days=30))]
+                support.save_config(path, records, revision)
+                next(b for b in app.button if b.label == "Reload saved engine-support records").click().run()
+                self.assertEqual(plan_frame().query("obligation == 'specific'").iloc[0].status, "proposed")
+                next(b for b in app.button if b.label == "Confirm proposed engine reservations").click().run()
+                saved, _ = support.load_config(path)
+                self.assertGreater(len(saved["reservations"]), 0)
+                self.assertEqual(set(plan_frame().query("status != 'gap'").status), {"confirmed"})
+                # Reopening uses the saved commitments, rather than creating new copies.
+                app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=90).run()
+                self.assertEqual(set(plan_frame().query("status != 'gap'").status), {"confirmed"})
+                self.assertTrue(next(b for b in app.button if b.label == "Confirm proposed engine reservations").disabled)
+
     def test_stress_logging_keeps_scenarios_separate_and_does_not_reuse_session_truth(self):
         from svf.predlog import PredictionLog
         with tempfile.TemporaryDirectory() as tmp:

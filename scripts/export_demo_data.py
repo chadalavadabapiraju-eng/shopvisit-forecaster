@@ -15,6 +15,7 @@ from svf.forecast import Params, params_dict, spare_coverage
 from svf.history import PART_MASTER, build_visit_history, build_log_cards
 from svf.health import health_predictions, health_features
 from svf.fiveyear import load_frozen
+from svf import support
 
 
 def export():
@@ -40,6 +41,15 @@ def export():
         "spare_coverage_OUTPUT": spare_coverage(snap.forecast, snap.params),
     }
     frames.update({"frozen_" + key: value for key, value in load_frozen().items()})
+    support_records = support.demo_config(snap.forecast, snap.today)
+    support_plan = support.plan_support(snap.forecast, support_records, snap.today, snap.params.shop_tat_days)
+    for name, cls in support.TABLES.items():
+        frames["support_" + name] = pd.DataFrame([support.asdict(r) for r in support_records[name]],
+                                                columns=[f.name for f in support.fields(cls)])
+    frames["support_plan_OUTPUT"] = support_plan["plan"]
+    frames["support_eligibility_OUTPUT"] = support_plan["eligibility"]
+    frames["support_lease_deadlines_OUTPUT"] = support_plan["lease_deadlines"]
+    (out / "engine_support.json").write_text(support.encode_config(support_records), encoding="utf-8")
     descriptions = {
         "esn": "Fictional engine serial number; join key, not an actual asset identifier.",
         "aircraft": "Fictional aircraft registration.", "position": "Engine position on aircraft.",
@@ -60,6 +70,25 @@ def export():
         "sv_date": "Calculated next shop-visit date, not an observed outcome.",
         "sv_date_early": "Heuristic early scenario date.", "sv_date_late": "Heuristic late scenario date.",
         "unit": "Synthetic health feed ID.", "cycle": "Simulated health observation index.",
+        "owner": "Entered legal owner of the fictional engine; agreement owner must match for third-party pooling.",
+        "ownership_verified": "Explicit verification flag; false blocks all allocations.",
+        "compatible_specs": "Semicolon-separated fictional approved configuration labels; not OEM evidence.",
+        "serviceable": "Entered technical readiness flag; not independently certified by this app.",
+        "available_from": "Date engine is available for return inspection, transport and preparation.",
+        "pooling": "Owner permission: allowed, prohibited or unverified; third-party use requires allowed.",
+        "permitted_customers": "Semicolon-separated customer allowlist for third-party use.",
+        "valid_from": "First permitted date of the entered agreement or customer support contract.",
+        "valid_to": "Last permitted date, inclusive; must cover the full support occupancy.",
+        "obligation": "eligible allows a qualified substitute; specific requires required_pool_esn.",
+        "required_pool_esn": "Exact replacement engine ESN required by a specific-engine obligation.",
+        "required_spec": "Fictional configuration the replacement must be approved to support.",
+        "return_date": "Scheduled contractual lease return, not evidence of physical return or release.",
+        "start": "Inclusive start of occupied/preparation period.",
+        "end": "Exclusive end: engine can start another occupancy on this date.",
+        "latest_return": "Earliest predicted customer removal minus preparation buffer.",
+        "days_late": "Days scheduled lease return exceeds latest safe preparation-start date.",
+        "allocated_esn": "Proposed or already confirmed replacement engine; empty indicates a gap.",
+        "eligible": "Whether this candidate passes all entered checks for this requirement.",
     }
     dictionary = []
     for name, frame in frames.items():
@@ -105,6 +134,16 @@ Tests also build focused edge cases in Python; this is not every test's universa
 Source definitions: svf/fleet.py, health.py, history.py, forecast.py and fiveyear.py.
 Read data_dictionary.csv for columns. USD M means millions of US dollars. Date ranges
 are scenario ranges, not calibrated confidence intervals. Sensor units are arbitrary.
+
+Engine support: import engine_support.json in the Engine support tab, then click Apply
+imported support configuration. The eight POOL engines, owner permissions, configuration
+labels, support contracts and lease are authored examples. One specific-engine lease
+deliberately returns too late to demonstrate a coverage gap. Permission values are
+allowed/prohibited/unverified; semicolons separate allowed customers/configurations.
+Change the lease return to no later than the displayed latest-return deadline to see
+the owner requirement become eligible. Proposals become reservations only when confirmed
+in the app. Local reservation files are not part of this pack. Compatibility labels
+are fictional and do not establish OEM-approved engine interchangeability.
 
 ## Inventory
 

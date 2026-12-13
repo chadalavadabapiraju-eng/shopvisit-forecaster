@@ -1,6 +1,6 @@
 # Shop Visit Forecaster: design and user guide
 
-Updated with prediction-audit and scenario fixes after merged main `ffd6fac`, 12 December 2026. All examples use fictional data. This guide explains the current ten-tab application, including the research features added in the Claude branch.
+Updated with contract-aware engine support, 13 December 2026, on top of the prediction-audit fixes. All examples use fictional data. This guide explains the current eleven-tab application. The existing video records the earlier ten-tab build; the new Engine support workflow is documented below.
 
 ## 1. What the application does
 
@@ -12,7 +12,7 @@ The simplest flow is: set assumptions, review the fleet, investigate an engine, 
 
 1. Install the pinned dependencies in a virtual environment and run `python -m streamlit run app.py`. See `SETUP-windows.md` for the Windows commands. An API key is unnecessary for the forecasting and research tabs.
 2. Set the planning date and utilisation in the sidebar. EGT floor is the minimum exhaust gas temperature margin; LLP means a life-limited part. The LLP buffer removes an engine before the illustrative limit. Build goal controls which parts would have insufficient remaining life after the next visit.
-3. Read Fleet plan, then Calendar. The warning identifies periods when engines in the shop exceed available spares. Change spares or shop turnaround and compare the warning.
+3. Read Fleet plan, then Calendar. The aggregate warning compares shop occupancy with the sidebar's assumed interchangeable spare count. Open Engine support for named-engine eligibility, agreements and reservations; that register is separate from the aggregate count.
 4. Open Engine detail. Inspect the removal driver, EGT projection and individual LLP replacement flags. The earliest applicable removal constraint determines the baseline date.
 5. Open Spend vs last year and Structure risk. Read the risk and evidence columns alongside the headline numbers. A cost moving outside twelve months is a deferral, not necessarily a saving.
 6. In Stress scenarios, increase the fleet stress multiplier from 1.0 to 1.2. Compare layer 1 and layer 2 dates. A life limit still caps the result. Export the stress CSV if needed.
@@ -26,6 +26,8 @@ The simplest flow is: set assumptions, review the fleet, investigate an engine, 
 Fleet plan shows the twenty-engine baseline plan: next visit, early/late range, removal driver, workscope and illustrative costs. It also provides CSV export. Dates and budget counts are calculated in Python.
 
 Calendar plots the removal windows, annual cost bands and engines in the shop against spares. Coverage extends through the last next-visit turnaround. It counts overlapping next visits; it does not optimize shop slots or forecast repeat visits.
+
+Engine support checks named replacement engines against ownership, pooling consent, configuration eligibility, lease commitments and existing reservations. It supports either a specified engine serial number or any eligible replacement. Proposed allocations require explicit local confirmation before becoming saved reservations. Gaps include a reason per engine; specific-engine requirements include a latest lease-return deadline.
 
 Engine detail explains one engine through its three competing removal constraints, EGT trend, LLP remaining-life chart and synthetic health curves. It is the place to trace a fleet number back to its inputs.
 
@@ -51,9 +53,31 @@ The main path is: fixed-seed synthetic builders → shared snapshot service → 
 
 `svf/history.py` builds synthetic visit records, structural part definitions and inspection log cards. `savings.py`, `damage.py` and `stress.py` consume those records. `predlog.py` stores predictions and outcomes locally. `fiveyear.py`, `casefile.py`, `cohort.py`, `walkforward.py`, `survival.py` and `judge.py` support the frozen-data research workflow.
 
+`svf/support.py` adds a deterministic allocation layer consuming the baseline forecast and five record tables: assets, owner agreements, customer support contracts, leases and reservations. It does not change removal predictions. It uses the demo fleet's fictional customer mapping and entered configuration labels; it does not infer installation eligibility from engine names. The copilot and MCP tools continue to explain the baseline aggregate plan and do not yet query the named support register.
+
 The MCP server exposes six read-only tools: fleet summary, engine list, engine forecast, LLP status, engines due in a date range and spare shortfalls. It does not authorize maintenance actions or write shop plans. A successful transport test establishes tool connectivity, not a successful human-operated Claude Desktop demonstration.
 
 Streamlit caches expensive fits and frozen-data computations. The SQLite log is local mutable state, excluded from Git. Public deployments would need a deliberate persistence, access-control and session-isolation design. Current architecture is suitable for a local portfolio demo.
+
+## 4a. Plan customer engine support
+
+Start in Engine support. Expand the five record editors to inspect or change engine ownership, verification and serviceability, approved configuration labels, owner agreement permissions and customer allowlists, customer support obligations, scheduled lease returns and confirmed reservations. Use semicolons between allowed customers or configuration labels. Dates are calendar dates; agreement and support-contract expiry dates are inclusive.
+
+Pooling permission is allowed, prohibited or unverified. For use by someone other than the verified owner, the engine requires a matching-owner agreement, explicit allowed permission, an eligible customer and validity covering the entire reserved period. Missing consent is blocked. The verified owner may use its own engine without onward-pooling consent, but the customer support contract, configuration, serviceability and scheduling checks still apply.
+
+A customer support contract is attached to one installed engine's next visit. Eligible means any registered engine meeting the required configuration and commercial checks; specific means only the named replacement ESN. The demo seeds twenty support contracts and eight pool engines. POOL-001 has a specific-engine obligation and an intentionally late scheduled lease return, demonstrating an owner coverage gap. Other examples show prohibited pooling, unverified consent, unverified ownership and nonserviceability.
+
+The preparation input combines return inspection, transport and installation preparation. Latest return equals the earliest predicted removal minus preparation days. Reservation occupancy runs from that preparation start through the latest removal plus the sidebar shop turnaround and the recovery buffer. With no turnaround or recovery and a point-date window, at least one installation day is protected. Occupancy intervals are half-open: an engine released on an end date can begin another reservation that day. A missed preparation deadline is a gap, not a claim of immediate readiness.
+
+The planner verifies existing commitments, then protects specific-engine requests before general requests. Within that order it sorts by preparation start and request ID, preferring owner engines and then ESN. It rejects overlapping active leases, confirmed reservations and newly proposed allocations. A cancelled lease or reservation releases its block. This deterministic first-fit method can leave avoidable gaps; it is not a maximum-utilization optimizer.
+
+To try the example, inspect the specific-engine lease-return table, change LEASE-01's return date to no later than its latest-return deadline, and watch that requirement become proposed if its other checks pass. Review the eligibility table before confirming. Click Confirm proposed engine reservations to save proposals as commitments. Click Save edited engine-support records to persist edits without confirming proposals. To release a commitment, change its status to cancelled and save. A commitment invalidated by revised dates or permissions remains visible as a gap requiring review; the app does not silently substitute or cancel it.
+
+Records are saved locally in var/engine_support.json, excluded from Git. SVF_SUPPORT_FILE can select another local file. Reload reads saved records; reopening the app preserves confirmed reservations. JSON import requires Apply imported support configuration and does not write to disk until Save or Confirm. JSON export contains edited records and already confirmed commitments; proposals are available in the plan CSV and are not secretly confirmed by export. Export support JSON separately from the sidebar's baseline-assumptions JSON.
+
+Saves validate the full schema, use a temporary file and atomic replacement, and reject a stale revision under an exclusive local file lock. This prevents two local writers from silently overwriting each other. A process crash can leave a lock requiring operator review. This remains a local single-user prototype, without authenticated approval roles, a lease execution workflow or an immutable contract-change ledger. No contract is signed, lease issued, engine dispatched or customer notified by these buttons.
+
+The planner trusts entered technical approval, ownership verification, serviceability and contractual return dates. It does not read legal agreements, verify OEM eligibility, project pool-engine LLP consumption, track actual shipping/release milestones or guarantee coverage of an earlier unplanned removal. Preparation/recovery buffers are assumptions. Independent real-data validation and qualified technical/commercial approval remain necessary.
 
 ## 5. What AI means in this project
 
@@ -77,11 +101,13 @@ The fleet snapshot uses planning date 15 November 2026, fleet seed 42, visit-his
 
 The frozen workbook is the existing development artifact, not a newly generated replacement. Its Engines, EngineYears and Visits sheets provide eighty engines, four hundred engine-year records and 118 visits. The hash checked by the loader covers canonical sheet contents; a separate manifest records ordinary file SHA-256 hashes for delivered files.
 
+The refreshed pack also contains engine_support.json for import into Engine support, CSVs for its five record tables and calculated allocation, eligibility and return-deadline outputs. These are authored examples, not actual agreements. The reservation input table starts empty; user-confirmed local records are not exported into the public sample pack.
+
 Individual tests also construct small edge-case inputs in code. The data pack is a reproducible representative fixture and the exact frozen development file; it is not a claim that every test reads one universal input file. The sealed holdout is deliberately omitted from this practice pack. Its existing result is preserved and it must not be repeatedly rescored or tuned against.
 
 ## 7. Evidence and honest claims
 
-Fresh post-fix run: 132 tests executed, 128 passed and four optional NASA artifact tests skipped. Eleven regressions were added for the prediction-audit and scenario changes. The skipped tests require intentionally unbundled local research files. Tests cover constraints, scenario consistency, provider errors, MCP transport, histories, logging, as-of filtering, judge contracts and survival behavior. Test logs are retained locally under `artifacts/review/`.
+Fresh engine-support run: 152 tests executed, 148 passed and four optional NASA artifact tests skipped. Twenty tests were added for ownership/consent, contract validity, configuration, lease deadlines, reservation conflicts and persistence, including the Streamlit confirm/reload flow. Eleven earlier regressions cover the prediction-audit fixes. The skipped tests require intentionally unbundled local research files. Test logs are retained locally under `artifacts/review/`.
 
 The post-fix evaluation run passed 200 of 200 mock checks. These check the harness plumbing, not live Claude accuracy or resistance to all prompt attacks. This walkthrough made no paid live copilot calls.
 
@@ -107,7 +133,7 @@ Documentation priority: older handover and integration reports describe earlier 
 
 All fleet values, LLP limits, prices, customer names, costs and stress effects are illustrative. No OEM manual or actual airline history supports them. The baseline date windows are scenario ranges, not calibrated confidence intervals. The conversion from simulated health cycles to flight cycles is an assumption.
 
-The plan covers each engine's next visit. It does not optimize fleet rotation, shop capacity, contracts, repeated visits, parts inventory or maintenance-program compliance. Stress models learned an effect that the generator deliberately created. Small inspection samples and extrapolation require caution. Cohorts and research probabilities do not replace hard life-limit constraints.
+The plan covers each engine's next visit. The named-engine support layer enforces entered contract conditions and produces conservative reservations; it does not optimize fleet rotation, shop capacity, contracts, repeated visits, parts inventory or maintenance-program compliance. Stress models learned an effect that the generator deliberately created. Small inspection samples and extrapolation require caution. Cohorts and research probabilities do not replace hard life-limit constraints.
 
 Original code, documentation and authored synthetic fixtures use the repository MIT license. NASA raw files and NASA-trained artifacts are excluded from the public repository; optional local research inputs have separate provenance requirements described in `DATA_PROVENANCE.md`. Fictional branding does not imply endorsement by an airline, NASA or an engine manufacturer.
 
@@ -119,6 +145,6 @@ Built a Python and Streamlit engine-maintenance planning demo combining EGT tren
 
 Implemented synthetic-history stress and survival research with frozen walk-forward evaluation, prediction logging, checksum validation and explicit limits on interpretation.
 
-Integrated an optional grounded Claude copilot and six read-only MCP tools; verified the updated application with 128 passing tests and four optional research-data skips.
+Integrated an optional grounded Claude copilot and six read-only MCP tools; extended the demo with contract-aware engine support and verified it with 148 passing tests and four optional research-data skips.
 
 Do not claim production deployment, real airline savings, improved removal-date accuracy or measured live AI accuracy. On LinkedIn, call the video a narrated walkthrough using synthetic data and link the repository. The updated video, guide and synthetic practice data accompany the prediction-audit fixes.
