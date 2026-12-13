@@ -1,6 +1,6 @@
 # Shop Visit Forecaster: design and user guide
 
-Updated with contract-aware engine support, 13 December 2026, on top of the prediction-audit fixes. All examples use fictional data. This guide explains the current eleven-tab application. The existing video records the earlier ten-tab build; the new Engine support workflow is documented below.
+Updated with contract-aware engine support, 13 December 2026, on top of the prediction-audit fixes. All examples use fictional data. This guide and the refreshed English video cover the current eleven-tab application, including pooling permission, lease-return corrections, reservation confirmation and reopening the saved plan.
 
 ## 1. What the application does
 

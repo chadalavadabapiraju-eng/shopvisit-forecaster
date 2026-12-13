@@ -9,13 +9,18 @@ tools let an agent query the same scenario. The default app uses a fictional fle
 
 [Watch the updated narrated demo](docs/demo-updated.mp4) · [Design and user guide](docs/DESIGN-GUIDE.pdf) · [Synthetic data pack](docs/demo-data.zip) · [Quick workflow](docs/QUICKSTART.md) · [Spend, structure risk & prediction log](docs/06-insights.md)
 
-The video records the earlier ten-tab build using actual app screenshots and English
-synthetic narration. The new eleventh tab, **Engine support**, is described in the design
-guide: ownership, pooling consent, support obligations, lease-return deadlines and saved
-reservations. The video is an edited still-screen walkthrough; no live AI response was recorded.
+The video covers all eleven tabs using actual app screenshots and English synthetic
+narration. The **Engine support** flow shows ownership/pooling checks, a late-return gap,
+editing the scheduled return, confirming reservations and reopening the saved plan.
+It is an edited still-screen walkthrough; no live AI response was recorded.
 The [design guide source](docs/DESIGN-GUIDE.md) includes review findings, AI roles and
 the prediction-audit fixes and remaining deployment work. Regenerate the practice data pack with
 `python scripts/export_demo_data.py` in synthetic mode.
+
+[Copy-ready LinkedIn post](docs/LINKEDIN-POST.md) · [Five discussion questions and answers](docs/DISCUSSION-QUESTIONS.md)
+
+[Short engine-support demo](docs/demo-engine-support.mp4): pooling permission, lease-return
+correction, reservation confirmation and reopening. Suitable for sharing alongside the post.
 
 ![App overview](docs/screenshot.png)
 
