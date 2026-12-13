@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.193
+This is the updated Engine Shop Visit Forecaster. It explores engine removals, maintenance costs and spare coverage. We will follow the real application,
+
+00:00:08.193 --> 00:00:16.386
+including the features added in the Claude branch. Every asset and operating record shown here is fictional.
+
+00:00:16.386 --> 00:00:25.727
+Start in the sidebar. Set the planning date, utilisation, temperature margin floor and life limited part buffer. The build goal controls part replacement at the
+
+00:00:25.727 --> 00:00:35.067
+visit. Expand Spares and shop for turnaround and available engines. This walkthrough uses the fixed date shown in the data pack.
+
+00:00:35.067 --> 00:00:44.455
+The fleet plan combines three removal constraints: temperature margin, part life and the health scenario. The earliest one wins. Review the reason, workscope
+
+00:00:44.455 --> 00:00:53.843
+and cost band, then use Download plan to export a CSV. The public health values are authored fixtures, not a trained health model.
+
+00:00:53.843 --> 00:01:03.116
+Open Calendar to see clustered removals, annual budget ranges and spare coverage. Coverage extends through the last planned turnaround. More spares improve
+
+00:01:03.116 --> 00:01:12.389
+coverage; they do not change the underlying wear forecast. These are each engine's next visits, rather than a complete repeated maintenance schedule.
+
+00:01:12.389 --> 00:01:20.387
+Engine support adds a named engine register. Expand the editors to review ownership, serviceability, fictional configuration approvals and owner pooling
+
+00:01:20.387 --> 00:01:28.386
+permission. Third party use requires an allowed agreement, an eligible customer and validity covering the full reservation. Unknown or prohibited consent blocks
+
+00:01:28.386 --> 00:01:36.384
+allocation. These are entered demo records, not an automatic legal or OEM approval.
+
+00:01:36.384 --> 00:01:44.404
+A support contract can require a particular engine serial number, or any eligible replacement. This customer requires POOL zero zero one. Its earliest removal
+
+00:01:44.404 --> 00:01:52.424
+is the first of April twenty twenty seven. With thirty days for inspection, transport and preparation, the engine must return by the second of March. Its
+
+00:01:52.424 --> 00:02:00.444
+current lease returns on the eleventh of April, so the requirement is uncovered.
+
+00:02:00.444 --> 00:02:06.886
+In the actual lease date editor, we change the scheduled return to the second of March twenty twenty seven. The requirement becomes a proposed allocation
+
+00:02:06.886 --> 00:02:13.328
+because this date meets the preparation deadline and the other checks pass. This is a planning assumption. The software does not renegotiate the lease or prove
+
+00:02:13.328 --> 00:02:19.770
+that the engine has physically returned.
+
+00:02:19.770 --> 00:02:27.620
+Review the proposal and eligibility reasons, then select Confirm proposed engine reservations. The application saves the edited records and proposed commitments
+
+00:02:27.620 --> 00:02:35.470
+locally. It reserves preparation time before the early removal through the late removal, shop turnaround and recovery. Specific engine obligations remain
+
+00:02:35.470 --> 00:02:43.320
+protected even if a return is late. No lease is issued and no customer is notified.
+
+00:02:43.320 --> 00:02:51.421
+After reloading the app, the thirteen confirmed reservations remain and the seven uncovered requirements are still visible. The planner never substitutes an
+
+00:02:51.421 --> 00:02:59.523
+engine silently when a specific serial number is required. Cancel and save a reservation to release its capacity. Export support JSON separately from baseline
+
+00:02:59.523 --> 00:03:07.624
+assumptions. This local single user prototype is not a dispatch or contract execution system.
+
+00:03:07.624 --> 00:03:16.645
+Engine detail traces a forecast back to its inputs. Compare the competing constraints, examine the temperature trend and inspect life remaining on each part.
+
+00:03:16.645 --> 00:03:25.665
+Replacement flags use exact remaining cycles. The early and late dates are scenario ranges, not calibrated confidence intervals.
+
+00:03:25.665 --> 00:03:34.818
+Spend versus last year compares customers and planning levers. A customer without a visit last year may use its three year average as reference. Read the effect
+
+00:03:34.818 --> 00:03:43.971
+and risk columns. Moving a visit outside twelve months can defer spend without eliminating it. None of these figures establishes airline savings.
+
+00:03:43.971 --> 00:03:52.744
+Structure risk uses synthetic inspection cards to identify frequent findings. Read the sample size and probability range with each flag. The next induction
+
+00:03:52.744 --> 00:04:01.517
+table suggests work to prepare. A flag shows an association in these generated records, not the physical cause of damage.
+
+00:04:01.517 --> 00:04:08.321
+In Stress scenarios, we changed the fleet multiplier from one to one point two. The learned layer adjusts wear driven dates and ranks structure inspection
+
+00:04:08.321 --> 00:04:15.124
+priorities. Hard part life limits still cap the result. The synthetic generator deliberately contains a stress effect, so learning it demonstrates the
+
+00:04:15.124 --> 00:04:21.927
+mechanism, not real engine behaviour.
+
+00:04:21.927 --> 00:04:29.592
+We logged twenty predictions for each layer, then selected Simulate outcomes in the Prediction log. These forty outcomes are fabricated and labeled simulated.
+
+00:04:29.592 --> 00:04:37.257
+Each scenario now saves its stress inputs and synthetic truth, so reopening the app cannot mix scenarios. Changed windows and probabilities remain separate
+
+00:04:37.257 --> 00:04:44.922
+predictions. Outcome corrections retain timestamped revision history.
+
+00:04:44.922 --> 00:04:52.127
+The Walk forward tab uses a separate frozen history of eighty fictional engines. At each checkpoint, only earlier years are available for training. Compare the
+
+00:04:52.127 --> 00:04:59.333
+historical baseline, stress, cohort and survival versions. The recorded language model judge failed its improvement rule and was not adopted. Passing code
+
+00:04:59.333 --> 00:05:06.538
+checks does not guarantee useful predictions.
+
+00:05:06.538 --> 00:05:14.726
+The previously scored sealed synthetic fleet gives an honest mixed result. Survival improved twelve month removal probability: Brier score fell from zero point
+
+00:05:14.726 --> 00:05:22.914
+one zero four to zero point zero eight four. Date error increased from about one hundred twenty two to one hundred thirty three days. Calibrated window coverage
+
+00:05:22.914 --> 00:05:31.103
+was seventy one percent, below the nominal eighty percent. The holdout was not rescored for this video.
+
+00:05:31.103 --> 00:05:38.084
+The optional copilot explains the baseline Python forecast. It does not generate the maintenance calculations, and it is not automatically connected to every
+
+00:05:38.084 --> 00:05:45.066
+research scenario. Here the application asks for an Anthropic key. No live answer is invented. Six read only MCP tools also expose the shared baseline plan to
+
+00:05:45.066 --> 00:05:52.048
+an agent.
+
+00:05:52.048 --> 00:06:00.148
+Open the supplied demo data zip. It includes the twenty engine fleet, part and temperature records, visit history, inspection cards and the unchanged five year
+
+00:06:00.148 --> 00:06:08.247
+development workbook. The new engine support JSON contains eight fictional pool engines, permissions and twenty customer support contracts. Import it in Engine
+
+00:06:08.247 --> 00:06:16.347
+support to practice the flow. The spent sealed holdout is deliberately excluded.
+
+00:06:16.347 --> 00:06:25.355
+The updated application passed one hundred forty eight tests, with four optional NASA tests skipped, and two hundred mock harness checks. Twenty new tests cover
+
+00:06:25.355 --> 00:06:34.363
+engine support, including the real confirmation and reopening flow. Share this as a synthetic data portfolio and research demo. The design guide explains all
+
+00:06:34.363 --> 00:06:43.371
+eleven tabs, AI roles and limitations. Independent operational validation and hosted deployment hardening remain future work.

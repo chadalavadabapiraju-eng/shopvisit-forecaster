@@ -47,6 +47,19 @@ def sync_chat_scenario(state, identity: str) -> bool:
     return changed
 
 
+def analysis_scenario(base_id: str, **controls) -> tuple[str, dict]:
+    """Identify the full analysis inputs independently of baseline copilot context."""
+    def canonical(value):
+        if isinstance(value, dict):
+            return {key: canonical(v) for key, v in sorted(value.items())}
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return float(value)
+        return value
+    manifest = canonical({"base_scenario": base_id, "controls": controls})
+    payload = json.dumps(manifest, sort_keys=True, allow_nan=False)
+    return hashlib.sha256(payload.encode()).hexdigest(), manifest
+
+
 @dataclass
 class Snapshot:
     today: date

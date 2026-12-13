@@ -14,10 +14,10 @@ import streamlit as st
 from svf import copilot
 from svf.fleet import ENGINE_TYPE, OPERATOR
 from svf.forecast import Params, params_dict, spare_coverage
-from svf.service import build_snapshot, default_plan_date, default_params, sync_chat_scenario, scenario_id
+from svf.service import build_snapshot, default_plan_date, default_params, sync_chat_scenario, scenario_id, analysis_scenario
 from svf.rul_model import SENSOR_LABELS
 from svf.health import health_source, health_bundle, health_features
-from svf import damage, fiveyear, savings, stress, walkforward
+from svf import damage, fiveyear, savings, stress, walkforward, support
 from svf.history import baseline_stress, build_log_cards, build_visit_history
 from svf.predlog import PredictionLog
 
@@ -67,7 +67,8 @@ with st.sidebar:
         tat = st.slider("Shop turnaround (days)", 0, max(120, defaults.shop_tat_days), defaults.shop_tat_days, 5,
                         key=widget_prefix + ":tat")
         spares = st.slider("Spare engines", 0, max(4, defaults.spare_engines), defaults.spare_engines,
-                           key=widget_prefix + ":spares")
+                           key=widget_prefix + ":spares",
+                           help="Aggregate interchangeable-engine assumption only. Use Engine support for named assets, contracts and reservations.")
     with st.expander("Health model"):
         scale = st.number_input("Flight cycles per simulated cycle", min_value=0.000001,
                                 value=float(defaults.health_scale), step=10.0, key=widget_prefix + ":scale",
@@ -119,12 +120,98 @@ k4.caption(f"{first.esn} · {first.aircraft} · {first.driver}")
 
 if gaps:
     g = gaps[0]
-    st.warning(f"**Spare engine shortfall:** {len(gaps)} window(s). First: {g['start']:%d %b %Y} – {g['end']:%d %b %Y}, "
-               f"up to {g['max_aog_risk_engines']} engine(s) short. Consider leasing a spare or moving a shop slot.")
+    st.warning(f"**Aggregate replacement-engine coverage gap:** {len(gaps)} window(s). First: {g['start']:%d %b %Y} – {g['end']:%d %b %Y}, "
+               f"up to {g['max_aog_risk_engines']} engine(s) short under the interchangeable-pool assumption. "
+               "Use Engine support to check named assets and contractual eligibility.")
 
-tab_plan, tab_cal, tab_eng, tab_spend, tab_risk, tab_stress, tab_wf, tab_log, tab_ai, tab_model = st.tabs(
-    ["Fleet plan", "Calendar", "Engine detail", "Spend vs last year", "Structure risk", "Stress scenarios",
+tab_plan, tab_cal, tab_support, tab_eng, tab_spend, tab_risk, tab_stress, tab_wf, tab_log, tab_ai, tab_model = st.tabs(
+    ["Fleet plan", "Calendar", "Engine support", "Engine detail", "Spend vs last year", "Structure risk", "Stress scenarios",
      "Walk-forward test", "Prediction log", "Copilot", "Model & method"])
+
+# ---------------- Contract-aware engine support ----------------
+with tab_support:
+    st.subheader("Ownership, pooling agreements and engine reservations")
+    st.caption("Fictional assets and approved-configuration labels. Permission is entered from an agreement; "
+               "the app does not interpret legal documents or certify interchangeability. The named pool is separate "
+               "from the sidebar's aggregate spare count. This tab uses the baseline fleet forecast, not stress-layer dates.")
+    prep_days = st.number_input("Return inspection, transport and preparation (days)", 0, 180, 30, key="support_prep")
+    recovery_days = st.number_input("Recovery buffer after customer shop support (days)", 0, 180, 7, key="support_recovery")
+    support_path = Path(os.environ.get("SVF_SUPPORT_FILE", "var/engine_support.json"))
+    if st.button("Reload saved engine-support records"):
+        st.session_state.pop("support_loaded", None)
+        st.session_state["support_generation"] = st.session_state.get("support_generation", 0) + 1
+    uploaded_support = st.file_uploader("Import engine-support configuration (JSON)", type=["json"], key="support_upload")
+    apply_support = st.button("Apply imported support configuration", disabled=uploaded_support is None)
+    if st.session_state.get("support_notice"):
+        st.success(st.session_state.pop("support_notice"))
+    try:
+        if "support_loaded" not in st.session_state or st.session_state["support_loaded"]["path"] != str(support_path):
+            if support_path.exists():
+                loaded_records, revision = support.load_config(support_path)
+            else:
+                loaded_records, revision = support.demo_config(fc, today), None
+            st.session_state["support_loaded"] = {"path": str(support_path), "payload": support.encode_config(loaded_records), "revision": revision}
+        loaded = st.session_state["support_loaded"]
+        if apply_support:
+            imported = support.parse_config(json.loads(uploaded_support.getvalue().decode("utf-8")))
+            loaded["payload"] = support.encode_config(imported)
+            st.session_state["support_generation"] = st.session_state.get("support_generation", 0) + 1
+        source_text = loaded["payload"]
+        draft = support.parse_config(json.loads(source_text))
+        editor_id = support.inputs_identity(source_text, snapshot.scenario_id, st.session_state.get("support_generation", 0))
+        edited = {"version": 1}
+        for table, cls in support.TABLES.items():
+            with st.expander({"assets": "Engine ownership and technical eligibility", "agreements": "Owner pooling permissions",
+                              "contracts": "Customer support obligations", "leases": "Committed leases and return dates",
+                              "reservations": "Confirmed reservations (cancel to release capacity)"}[table]):
+                st.caption("Use semicolons between configuration labels or permitted customers. Dates are ISO calendar dates. "
+                           "Pooling: allowed / prohibited / unverified. Obligation: eligible / specific. Status: confirmed / cancelled.")
+                frame = pd.DataFrame([support.asdict(r) for r in draft[table]], columns=[f.name for f in support.fields(cls)])
+                column_config = {name: st.column_config.DateColumn(format="YYYY-MM-DD", required=True)
+                                 for name in frame.columns if name in support.DATE_FIELDS}
+                for name, options in {"pooling": ["allowed", "prohibited", "unverified"],
+                                      "obligation": ["eligible", "specific"], "status": ["confirmed", "cancelled"]}.items():
+                    if name in frame:
+                        column_config[name] = st.column_config.SelectboxColumn(options=options, required=True)
+                value = st.data_editor(frame, key=f"support:{editor_id}:{table}", num_rows="dynamic", hide_index=True,
+                                       column_config=column_config, width="stretch")
+                edited[table] = value.to_dict("records")
+        records = support.parse_config(edited)
+        support_id, _ = analysis_scenario(snapshot.scenario_id, support=json.loads(support.encode_config(records)),
+                                          preparation_days=prep_days, recovery_days=recovery_days)
+        allocation = support.plan_support(fc, records, today, tat, prep_days, recovery_days, support_id)
+        plan = allocation["plan"][["customer", "supported_esn", "status", "allocated_esn", "reason", "visit_early",
+                                   "visit_late", "start", "end", "obligation", "required_spec", "required_pool_esn", "request_id"]]
+        st.caption("Reserve from earliest removal minus preparation through latest removal plus shop turnaround and recovery. "
+                   "Specific-engine obligations are planned first. This conservative first-fit planner is not a global optimizer.")
+        a1, a2, a3 = st.columns(3)
+        a1.metric("Proposed allocations", int((plan.status == "proposed").sum()))
+        a2.metric("Verified existing reservations", int((plan.status == "confirmed").sum()))
+        a3.metric("Uncovered requirements", int((plan.status == "gap").sum()))
+        st.dataframe(plan, hide_index=True, width="stretch")
+        st.subheader("Specific-engine lease-return deadlines")
+        deadlines = allocation["lease_deadlines"]
+        if not deadlines.empty:
+            deadlines = deadlines[["esn", "latest_return", "scheduled_return", "days_late", "customer", "lease_id", "request_id"]]
+        st.dataframe(deadlines, hide_index=True, width="stretch")
+        with st.expander("Why an engine is eligible or blocked"):
+            st.dataframe(allocation["eligibility"], hide_index=True, width="stretch")
+        st.download_button("Download engine-support plan (CSV)", plan.to_csv(index=False), "engine_support_plan.csv", "text/csv")
+        st.download_button("Export engine-support records (JSON)", support.encode_config(records), "engine_support.json", "application/json")
+        save_records = st.button("Save edited engine-support records")
+        confirm = st.button("Confirm proposed engine reservations", disabled=not allocation["proposals"])
+        if save_records or confirm:
+            if confirm:
+                records = {**records, "reservations": records["reservations"] + allocation["proposals"]}
+            revision = support.save_config(support_path, records, loaded["revision"])
+            st.session_state["support_loaded"] = {"path": str(support_path), "payload": support.encode_config(records), "revision": revision}
+            st.session_state["support_generation"] = st.session_state.get("support_generation", 0) + 1
+            st.session_state["support_notice"] = "Saved locally. Confirmed reservations now block conflicting allocations."
+            st.rerun()
+        st.info("Scheduled lease returns and entered serviceability are planning assumptions, not proof of physical readiness. "
+                "No lease is issued or customer notified. Local single-user records are stored outside Git; export a copy for handover.")
+    except (ValueError, TypeError, OSError) as exc:
+        st.error(f"Engine-support records need attention: {exc}")
 
 # ---------------- Fleet plan ----------------
 with tab_plan:
@@ -380,9 +467,13 @@ with tab_stress:
     st.download_button("Download stress scenario (CSV)", scen.to_csv(index=False), "stress_scenario.csv", "text/csv")
     if st.button("Log layer 1 and layer 2 predictions"):
         a = PredictionLog()
-        n1 = a.log_plan(fc, today, "layer1-computation-v1", snapshot.scenario_id)
-        n2 = a.log_plan(stress.as_forecast(scen), today, "layer2-stress-v1", snapshot.scenario_id)
-        st.session_state["stress_truth"] = stress.simulate_true_dates(fc, ratings)
+        stress_id, stress_manifest = analysis_scenario(
+            snapshot.scenario_id, planning_date=str(today), baseline_parameters=params_dict(p),
+            health_source=snapshot.source, ratings=ratings, module_multipliers=mod_mult)
+        truth = stress.simulate_true_dates(fc, ratings)
+        n1 = a.log_plan(fc, today, "layer1-computation-v1", stress_id, manifest=stress_manifest, truth_dates=truth)
+        n2 = a.log_plan(stress.as_forecast(scen), today, "layer2-stress-v1", stress_id,
+                        manifest=stress_manifest, truth_dates=truth)
         a.close()
         st.success(f"Logged {n1} layer-1 and {n2} layer-2 prediction(s) (repeats are ignored). "
                    "Open the Prediction log tab to score them.")
@@ -442,13 +533,17 @@ with tab_log:
                "var/prediction_log.sqlite (not committed).")
     plog = PredictionLog()
     if st.button("Log this plan's predictions"):
-        added = plog.log_plan(fc, today, "rules-v1", snapshot.scenario_id,
-                              pred_ops)
+        log_id, log_manifest = analysis_scenario(
+            snapshot.scenario_id, planning_date=str(today), baseline_parameters=params_dict(p),
+            health_source=snapshot.source, finding_threshold=thr, minimum_inductions=min_n)
+        added = plog.log_plan(fc, today, "rules-v1", log_id, pred_ops, manifest=log_manifest)
         st.success(f"{added} new prediction(s) logged (repeats are ignored).")
     if st.button("Simulate outcomes (demo only)"):
-        n_sim = plog.simulate_outcomes(truth_dates=st.session_state.get("stress_truth"))
+        n_sim = plog.simulate_outcomes()
         st.warning(f"{n_sim} FABRICATED outcome(s) written, tagged 'simulated'. They show the mechanism, "
                    "not real accuracy.")
+    st.caption("Simulation uses each logged scenario's persisted inputs and synthetic truth. "
+               "Scenarios are scored separately; outcome corrections retain their prior revisions.")
     st.subheader("Accuracy summary")
     st.dataframe(plog.summary(), hide_index=True, width="stretch")
     st.subheader("Calibration of finding probabilities")
@@ -457,6 +552,9 @@ with tab_log:
     st.dataframe(plog.deviations(), hide_index=True, width="stretch")
     with st.expander("All predictions"):
         st.dataframe(plog.table(), hide_index=True, width="stretch")
+    with st.expander("Scenario inputs and outcome revision history"):
+        st.dataframe(plog.scenarios(), hide_index=True, width="stretch")
+        st.dataframe(plog.history(), hide_index=True, width="stretch")
     plog.close()
 
 # ---------------- Model & method ----------------

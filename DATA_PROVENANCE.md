@@ -72,3 +72,13 @@ The 20-engine interactive planning fixture and the 80-engine research history ar
 separate demonstrations. Multiple seeds and the holdout still use the same simulator;
 reported results are not evidence of accuracy on real operators or independent data.
 The NASA exclusions and separate research setup above remain unchanged.
+
+## Engine-support ownership and agreement examples
+
+`svf/support.py` authors eight fictional pool engines, ownership/consent records, twenty
+customer support contracts and a deliberately late scheduled lease return. `DEMO-CFG-A`
+and `DEMO-CFG-B` are authored eligibility labels, not OEM interchangeability evidence.
+Names, permissions, dates and obligations are illustrative and are not taken from legal
+agreements or real customers. These original fixtures use the repository MIT license.
+Local support edits and confirmed reservations live in ignored `var/engine_support.json`;
+they are not included in the public practice pack or committed automatically.
